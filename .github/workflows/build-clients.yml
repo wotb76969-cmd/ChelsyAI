@@ -76,7 +76,7 @@ jobs:
       - name: Prepare optional code-signing certificate
         shell: pwsh
         env:
-          PFX: ${{ secrets.WINDOWS_SIGN_PFX_BASE64 }}
+          PFX: ${{ github.event_name != 'pull_request' && secrets.WINDOWS_SIGN_PFX_BASE64 || '' }}
         run: |
           if ($env:GITHUB_REF.StartsWith('refs/tags/') -and !$env:PFX) { throw 'Signing certificate required for tags' }
           if ($env:PFX -and $env:GITHUB_EVENT_NAME -ne 'pull_request') {
@@ -89,7 +89,7 @@ jobs:
         working-directory: ChelsyAI_0.9_Windows
         env:
           CHELSY_PYTHON: python
-          CHELSY_SIGN_PASSWORD: ${{ secrets.WINDOWS_SIGN_PASSWORD }}
+          CHELSY_SIGN_PASSWORD: ${{ github.event_name != 'pull_request' && secrets.WINDOWS_SIGN_PASSWORD || '' }}
         run: ./BUILD_INSTALLER.ps1
       - name: Remove signing material
         if: always()
@@ -124,7 +124,7 @@ jobs:
       - name: Analyze and test
         working-directory: Android_Client
         run: |
-          flutter pub get
+          flutter pub get --enforce-lockfile
           flutter analyze
           flutter test
       - name: Compile Android debug variant for CI only
@@ -133,7 +133,7 @@ jobs:
       - name: Check release signing
         id: signing
         env:
-          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS: ${{ github.event_name != 'pull_request' && secrets.ANDROID_KEYSTORE_BASE64 || '' }}
         run: |
           if [ -n "$KS" ] && [ "${{ github.event_name }}" != pull_request ]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
@@ -146,7 +146,7 @@ jobs:
         if: steps.signing.outputs.enabled == 'true'
         working-directory: Android_Client
         env:
-          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS: ${{ github.event_name != 'pull_request' && secrets.ANDROID_KEYSTORE_BASE64 || '' }}
           CHELSY_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           CHELSY_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           CHELSY_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}

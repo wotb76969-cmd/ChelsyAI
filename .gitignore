@@ -1,3 +1,18 @@
 # design plugin runtime state (configs that matter are committed)
 .impeccable/config.local.json
 .taste-skill/
+
+# Keep local databases, backups and private signing material outside source control.
+*.db
+*.db-wal
+*.db-shm
+*.sqlite*
+*.chelsybak
+*.jks
+*.keystore
+*.pfx
+*.p12
+*.key
+*.mobileprovision
+.env
+.env.local

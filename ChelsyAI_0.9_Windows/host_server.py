@@ -109,6 +109,10 @@ def permit(username: str, now=None):
         return True
 
 
+def allow_web(username):
+    return not username.startswith('u:') or os.getenv('CHELSY_ALLOW_WEB') == '1'
+
+
 def is_owner(username):
     if username.startswith('u:'):
         try:
@@ -372,8 +376,8 @@ class Handler(BaseHTTPRequestHandler):
                 'service': 'Chelsy AI Host', 'version': VERSION, 'user': username, 'owner': is_owner(username),
                 'ollama': ollama_client.available(), 'models': allowed_models(),
                 'default_model': ollama_client.resolve_model(None, os.environ.get('CHELSY_MODEL') or None),
-                'busy': GENERATION_LOCK.locked(), 'internet': live_tools.internet_available(),
-                'search_configured': SearchManager.configured(), 'knowledge': services()['db'].stats(username),
+                'busy': GENERATION_LOCK.locked(), 'internet': allow_web(username) and live_tools.internet_available(),
+                'search_configured': allow_web(username) and SearchManager.configured(), 'knowledge': services()['db'].stats(username),
                 'legacy_pages': pages, 'legacy_queue': pending,
                 'cloud': 'disabled' if username.startswith('u:') else ('configured' if sb_config() else 'disabled')})
         if path == '/api/v2/models':
@@ -396,7 +400,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == '/api/v2/settings':
             from intelligence import ENGINE
             return self.reply(200, {'generation': ENGINE.settings(username),
-                                    'web_search': core.get_setting(username, 'web_search', True),
+                                    'web_search': allow_web(username) and core.get_setting(username, 'web_search', True),
                                     'training_consent': core.get_setting(username, 'training_consent', False)})
         if path == '/api/v2/memory':
             return self.reply(200, {'memory': personal_facts(username)})
@@ -488,6 +492,8 @@ class Handler(BaseHTTPRequestHandler):
         kb = services()
         try:
             if path == '/api/v2/research':
+                if not allow_web(username):
+                    return self.reply(403, {'error': 'web_disabled'})
                 scope = 'shared' if body.get('scope') == 'shared' else username
                 job = kb['scheduler'].submit(username, str(body.get('topic', '')), target_scope=scope,
                                              max_pages=int(body.get('max_pages', 8)), is_owner=is_owner(username),
@@ -535,6 +541,7 @@ class Handler(BaseHTTPRequestHandler):
     # ---------------------------------------------------------------- v2 chat
     def v2_chat(self, username, body):
         from intelligence import ENGINE
+        from mind.jobs import paused
         message = body.get('message', '')
         model = body.get('model') or None
         cid = body.get('conversation_id') or None
@@ -551,16 +558,18 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(400, {'error': 'Invalid attachments'})
         if cid and not core.owns_conversation(username, cid):
             return self.reply(404, {'error': 'Conversation not found'})
-        cid = cid or core.create_conversation(username)
+        truncate_id = None
         regenerate = body.get('regenerate') is True
         edit_id = body.get('edit_message_id')
         if regenerate or edit_id is not None:
+            if not cid:
+                return self.reply(400, {"error": "Conversation required"})
             msgs = core.conversation_messages(username, cid)
             if edit_id is not None:
                 target = next((m for m in msgs if m['id'] == edit_id and m['role'] == 'user'), None)
                 if not target or not message.strip():
                     return self.reply(400, {'error': 'Message to edit not found'})
-                core.truncate_from(username, cid, target['id'])
+                truncate_id = target['id']
                 regenerate = False
             else:
                 last_user = next((m for m in reversed(msgs) if m['role'] == 'user'), None)
@@ -568,22 +577,27 @@ class Handler(BaseHTTPRequestHandler):
                     return self.reply(400, {'error': 'Nothing to regenerate'})
                 later = [m for m in msgs if m['id'] > last_user['id']]
                 if later:
-                    core.truncate_from(username, cid, later[0]['id'])
+                    truncate_id = later[0]['id']
                 message = last_user['content']
         elif not message.strip() and not attachments:
             return self.reply(400, {'error': 'Invalid message'})
         if not permit(username):
             return self.reply(429, {'error': 'Rate limit reached', 'message': 'Слишком много запросов, подожди минуту.'})
-        if not GENERATION_LOCK.acquire(timeout=30):
-            return self.reply(503, {'error': 'Model busy; retry later', 'message': 'Модель занята другим запросом.'})
+        web = body.get('web')
+        web = allow_web(username) and (core.get_setting(username, 'web_search', True) if web is None else bool(web))
         request_id = str(body.get('request_id') or uuid.uuid4())[:64]
         cancel = threading.Event()
-        with ACTIVE_LOCK:
-            ACTIVE[request_id] = (username, cancel)
         stream = body.get('stream') is not False
-        web = body.get('web')
-        web = core.get_setting(username, 'web_search', True) if web is None else bool(web)
+        if not GENERATION_LOCK.acquire(timeout=30):
+            return self.reply(503, {'error': 'Model busy; retry later', 'message': 'Модель занята другим запросом.'})
         try:
+            if paused.is_set():
+                return self.reply(503, {'error': 'maintenance'})
+            cid = cid or core.create_conversation(username)
+            if truncate_id is not None:
+                core.truncate_from(username, cid, truncate_id)
+            with ACTIVE_LOCK:
+                ACTIVE[request_id] = (username, cancel)
             events = ENGINE.respond(message, username, conversation_id=cid, model=model, web_enabled=web,
                                     cancel=cancel, attachments=attachments, regenerate=regenerate)
             if not stream:
@@ -605,6 +619,8 @@ class Handler(BaseHTTPRequestHandler):
                 events.close()
             _background_sync(username, self.token())
         except Exception as exc:
+            if not self.started:
+                return self.reply(503, {'error': 'chat_unavailable'})
             print('[Chat error]', type(exc).__name__, flush=True)
             try:
                 self.wfile.write((json.dumps({'type': 'error', 'message': 'Внутренняя ошибка хоста'}) + '\n').encode())
@@ -683,9 +699,10 @@ def serve():
         if created:
             print(f'Bootstrap admins created: {len(created)}', flush=True)
     from knowledge import services
-    services()['scheduler'].start(owner_check=is_owner)
-    if os.environ.get('CHELSY_AUTO_CRAWL') == '1':
-        threading.Thread(target=auto_research_loop, daemon=True).start()
+    if auth_mode != 'own' or os.getenv('CHELSY_ALLOW_WEB') == '1':
+        services()['scheduler'].start(owner_check=is_owner)
+        if os.environ.get('CHELSY_AUTO_CRAWL') == '1':
+            threading.Thread(target=auto_research_loop, daemon=True).start()
     print(f'Chelsy AI Host {VERSION} ({auth_mode}) on http://{BIND}:{PORT}', flush=True)
     print('Клиенты: HTTPS-адрес Host + email/пароль (api/v3). Tailscale/Supabase не обязательны.', flush=True)
     try:

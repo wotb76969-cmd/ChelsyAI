@@ -7,7 +7,7 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 flutter create --platforms ios --no-pub --org "$CHELSY_IOS_ORG" --project-name chelsy_ai_client "$work/mobile"
 rm -f "$work/mobile/test/widget_test.dart"
-cp -R Android_Client/{lib,fonts,test,pubspec.yaml,chelsy_logo.png} "$work/mobile/"
+cp -R Android_Client/{lib,fonts,test,pubspec.yaml,pubspec.lock,chelsy_logo.png} "$work/mobile/"
 out="$PWD/iOS_Client/dist"
 mkdir -p "$out"
 cd "$work/mobile"
@@ -16,7 +16,7 @@ if [ -f ios/Podfile ]; then
   sed -i '' "s/^#* *platform :ios,.*/platform :ios, '17.0'/" ios/Podfile
 fi
 /usr/libexec/PlistBuddy -c 'Set :CFBundleDisplayName Chelsy AI' ios/Runner/Info.plist
-flutter pub get
+flutter pub get --enforce-lockfile
 flutter precache --ios
 flutter analyze
 flutter test

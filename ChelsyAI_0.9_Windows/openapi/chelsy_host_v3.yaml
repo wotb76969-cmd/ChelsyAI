@@ -1,85 +1,2161 @@
 openapi: 3.0.3
 info:
-  title: Chelsy AI Host API
+  title: Chelsy Host
   version: 0.9.4
-  description: Own Auth and Mind endpoints (productive path without Supabase).
+  description: Target clients 0.9.4+. Older clients require an upgrade. Native apps
+    send Bearer access. Same-origin cabinet uses Secure HttpOnly SameSite Strict cookies
+    instead of JSON tokens. For browser writes require matching HTTPS Origin and X-Chelsy
+    header set to cabinet. Access 600 seconds, rotating refresh up to 30 days. Admin
+    idle 900 seconds. JSON bodies require Content-Length, default v3 maximum 70000
+    bytes. Send {} for empty POST. A temporary password restricts access until changed.
+    One generation, 20 jobs including running, 2 per owner. Use limit and offset on
+    documented collections, ordered newest first. Offset pages may move under concurrent
+    writes. Never put credentials in URLs.
 servers:
-  - url: https://host.example.com
+- url: https://host.example.org
+security:
+- bearer: []
+- session: []
 paths:
   /api/v3/health:
     get:
-      summary: Health
+      summary: Public service status
+      tags:
+      - health
       responses:
         '200':
           description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  version:
+                    type: string
+                  registration:
+                    type: boolean
+                  mail:
+                    type: boolean
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      security: []
   /api/v3/auth/login:
     post:
-      summary: Login email/password
+      summary: Sign in
+      tags:
+      - auth
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      security: []
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [email, password]
               properties:
-                email: { type: string }
-                password: { type: string }
-                device_label: { type: string }
-      responses:
-        '200': { description: Tokens + user }
-        '401': { description: Invalid credentials }
+                email:
+                  type: string
+                  maxLength: 254
+                password:
+                  type: string
+                  maxLength: 128
+                device_label:
+                  type: string
+              required:
+              - email
+              - password
   /api/v3/auth/refresh:
     post:
-      summary: Rotate refresh token
+      summary: Rotate cookie or native refresh_token
+      tags:
+      - auth
       responses:
-        '200': { description: New tokens }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      security:
+      - {}
+      - rotation: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refresh_token:
+                  type: string
   /api/v3/auth/logout:
     post:
-      summary: Revoke current session
-      security: [{ bearerAuth: [] }]
+      summary: Revoke this session
+      tags:
+      - auth
       responses:
-        '200': { description: OK }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
   /api/v3/me:
     get:
-      security: [{ bearerAuth: [] }]
+      summary: Read profile
+      tags:
+      - me
       responses:
-        '200': { description: Profile }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
     post:
-      security: [{ bearerAuth: [] }]
+      summary: Update preferences
+      tags:
+      - me
       responses:
-        '200': { description: Updated profile }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                display_name:
+                  type: string
+                locale:
+                  type: string
+                  enum:
+                  - ru
+                  - en
+                timezone:
+                  type: string
+                memory_enabled:
+                  type: boolean
+              minProperties: 1
+              additionalProperties: false
+  /api/v3/me/password:
+    post:
+      summary: Rewrap key and revoke all sessions
+      tags:
+      - me
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                current_password:
+                  type: string
+                new_password:
+                  type: string
+                  minLength: 15
+                  maxLength: 128
+              required:
+              - current_password
+              - new_password
+  /api/v3/me/email:
+    post:
+      summary: Request code, then resubmit with code within 600 seconds
+      tags:
+      - me
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '202':
+          description: Accepted or pending confirmation
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                password:
+                  type: string
+                  maxLength: 128
+                new_email:
+                  type: string
+                  maxLength: 254
+                code:
+                  type: string
+              required:
+              - password
+              - new_email
+  /api/v3/me/deletion:
+    post:
+      summary: Request manual deletion, confirm must be true
+      tags:
+      - me
+      responses:
+        '202':
+          description: Accepted or pending confirmation
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                confirm:
+                  type: boolean
+              required:
+              - confirm
+  /api/v3/me/avatar:
+    get:
+      summary: Read PNG as base64
+      tags:
+      - me
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  image:
+                    type: string
+                    nullable: true
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+    post:
+      summary: PNG JPEG or WebP up to four megapixels, 1500000 byte JSON
+      tags:
+      - me
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                image:
+                  type: string
+                  format: byte
+                  maxLength: 1400000
+              required:
+              - image
+    delete:
+      summary: Remove avatar
+      tags:
+      - me
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /api/v3/me/sessions:
+    get:
+      summary: List own devices
+      tags:
+      - me
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sessions:
+                    type: array
+                    items:
+                      type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+    delete:
+      summary: Revoke other sessions
+      tags:
+      - me
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /api/v3/me/sessions/{sid}:
+    delete:
+      summary: Revoke one session
+      tags:
+      - me
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - in: path
+        name: sid
+        required: true
+        schema:
+          type: string
+  /api/v3/cabinet/overview:
+    get:
+      summary: Host, quotas and counts
+      tags:
+      - cabinet
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  host:
+                    type: object
+                  tasks_active:
+                    type: integer
+                  files_count:
+                    type: integer
+                  files_bytes:
+                    type: integer
+                  quota_mb_limit:
+                    type: integer
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+  /api/v3/history:
+    get:
+      summary: Conversations
+      tags:
+      - history
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  conversations:
+                    type: array
+                    items:
+                      type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - in: query
+        name: limit
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 60
+          default: 60
+      - in: query
+        name: offset
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 999999999
+          default: 0
+      - in: query
+        name: q
+        description: Filter inside this page only
+        schema:
+          type: string
+          maxLength: 100
+  /api/v3/export:
+    get:
+      summary: Profile, facts and up to 400 recent messages per chat, JSON budget
+        8 MiB
+      tags:
+      - export
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  conversations:
+                    type: array
+                    items:
+                      type: object
+                  profile:
+                    $ref: '#/components/schemas/User'
+                  memory:
+                    type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '413':
+          $ref: '#/components/responses/E413'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - in: query
+        name: limit
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 500
+          default: 500
+      - in: query
+        name: offset
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 999999999
+          default: 0
+      - in: query
+        name: q
+        description: Filter inside this page only
+        schema:
+          type: string
+          maxLength: 100
+  /api/v3/history/{id}:
+    get:
+      summary: Messages in chronological order within page
+      tags:
+      - history
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  messages:
+                    type: array
+                    items:
+                      type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+      - in: query
+        name: limit
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 400
+          default: 400
+      - in: query
+        name: offset
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 999999999
+          default: 0
+    post:
+      summary: Toggle favorite
+      tags:
+      - history
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                favorite:
+                  type: boolean
+              required:
+              - favorite
+    delete:
+      summary: Soft delete
+      tags:
+      - history
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+  /api/v3/memory:
+    get:
+      summary: Private facts
+      tags:
+      - memory
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  memory:
+                    type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+    post:
+      summary: Set key and value or set delete=true
+      tags:
+      - memory
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                key:
+                  type: string
+                value:
+                  type: string
+                  maxLength: 2000
+                delete:
+                  type: boolean
+              required:
+              - key
+  /api/v3/tasks:
+    post:
+      summary: Queue message
+      tags:
+      - tasks
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '202':
+          description: Accepted or pending confirmation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        description: Reuse for transport retries with identical message and account.
+          Use a fresh key for a new job. Omission generates a random key.
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9._:-]{1,128}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                  maxLength: 8000
+              required:
+              - message
+    get:
+      summary: Recent jobs
+      tags:
+      - tasks
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tasks:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Task'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - in: query
+        name: limit
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 50
+      - in: query
+        name: offset
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 999999999
+          default: 0
   /api/v3/mind/run:
     post:
-      security: [{ bearerAuth: [] }]
-      summary: Route task / build artifact
+      summary: Queue message
+      tags:
+      - mind
       responses:
-        '200': { description: MindResult }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '202':
+          description: Accepted or pending confirmation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        description: Reuse for transport retries with identical message and account.
+          Use a fresh key for a new job. Omission generates a random key.
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9._:-]{1,128}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                  maxLength: 8000
+              required:
+              - message
+  /api/v3/tasks/{id}/retry:
+    post:
+      summary: Requeue stored input
+      tags:
+      - tasks
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '202':
+          description: Accepted or pending confirmation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+      - in: header
+        name: Idempotency-Key
+        description: Reuse for transport retries with identical message and account.
+          Use a fresh key for a new job. Omission generates a random key.
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9._:-]{1,128}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+  /api/v3/tasks/{id}:
+    get:
+      summary: Poll until terminal
+      tags:
+      - tasks
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    delete:
+      summary: Cancel queued or running job
+      tags:
+      - tasks
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
   /api/v3/artifacts:
     get:
-      security: [{ bearerAuth: [] }]
+      summary: Files
+      tags:
+      - artifacts
       responses:
-        '200': { description: Own artifacts only }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  artifacts:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Artifact'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - in: query
+        name: limit
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 100
+      - in: query
+        name: offset
+        schema:
+          type: integer
+          minimum: 0
+          maximum: 999999999
+          default: 0
+  /api/v3/artifacts/{id}:
+    get:
+      summary: Metadata
+      tags:
+      - artifacts
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  artifact:
+                    $ref: '#/components/schemas/Artifact'
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+    delete:
+      summary: Delete file and clear job result
+      tags:
+      - artifacts
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+  /api/v3/artifacts/{id}/preview:
+    get:
+      summary: Structured preview
+      tags:
+      - artifacts
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
   /api/v3/artifacts/{id}/download:
     get:
-      security: [{ bearerAuth: [] }]
-      parameters:
-        - in: path
-          name: id
-          required: true
-          schema: { type: string, format: uuid }
+      summary: Verified attachment up to 25 MiB
+      tags:
+      - artifacts
       responses:
-        '200': { description: File bytes }
-        '404': { description: Not found / not owner }
+        '200':
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: string
+                format: binary
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.wordprocessingml.document:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.presentationml.presentation:
+              schema:
+                type: string
+                format: binary
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema:
+                type: string
+                format: binary
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '409':
+          $ref: '#/components/responses/E409'
+        '410':
+          $ref: '#/components/responses/E410'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+  /api/v3/admin/status:
+    get:
+      summary: Operational status
+      tags:
+      - Local admin
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      description: Requires active administrator over direct loopback. Supply an optional
+        audit reason with no private information.
+      x-role: admin
   /api/v3/admin/users:
     get:
-      security: [{ bearerAuth: [] }]
-      summary: Admin identity list (no private content)
+      summary: Operational users
+      tags:
+      - Local admin
       responses:
-        '200': { description: Users }
-        '403': { description: Not admin }
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      description: Requires active administrator over direct loopback. Supply an optional
+        audit reason with no private information.
+      x-role: admin
+    post:
+      summary: Create account requiring password change
+      tags:
+      - Local admin
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      description: Requires active administrator over direct loopback. Supply an optional
+        audit reason with no private information.
+      x-role: admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  maxLength: 200
+                email:
+                  type: string
+                  maxLength: 254
+                password:
+                  type: string
+                  maxLength: 128
+              required:
+              - email
+              - password
+  /api/v3/admin/errors:
+    get:
+      summary: Operational errors
+      tags:
+      - Local admin
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      description: Requires active administrator over direct loopback. Supply an optional
+        audit reason with no private information.
+      x-role: admin
+  /api/v3/admin/users/{id}/status:
+    post:
+      summary: Account status
+      tags:
+      - Local admin
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      description: Requires active administrator over direct loopback. Supply an optional
+        audit reason with no private information.
+      x-role: admin
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  maxLength: 200
+                status:
+                  type: string
+                  enum:
+                  - active
+                  - blocked
+                  - disabled
+              required:
+              - status
+  /api/v3/admin/users/{id}/revoke:
+    post:
+      summary: Account revoke
+      tags:
+      - Local admin
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      description: Requires active administrator over direct loopback. Supply an optional
+        audit reason with no private information.
+      x-role: admin
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  maxLength: 200
+  /api/v3/admin/users/{id}/quota:
+    post:
+      summary: Account quota
+      tags:
+      - Local admin
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      description: Requires active administrator over direct loopback. Supply an optional
+        audit reason with no private information.
+      x-role: admin
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  maxLength: 200
+                mb:
+                  type: integer
+                  minimum: 1
+                  maximum: 102400
+              required:
+              - mb
+  /api/v3/admin/users/{id}/replace:
+    post:
+      summary: Two distinct votes within 900 seconds for same replacement UUID
+      tags:
+      - Local admin
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '202':
+          description: Accepted or pending confirmation
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      description: Requires active administrator over direct loopback. Supply an optional
+        audit reason with no private information.
+      x-role: admin
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  maxLength: 200
+                incoming:
+                  type: string
+              required:
+              - incoming
+  /api/v3/admin/tasks/{id}/cancel:
+    post:
+      summary: Cancel by job ID
+      tags:
+      - Local admin
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      description: Requires active administrator over direct loopback. Supply an optional
+        audit reason with no private information.
+      x-role: admin
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  maxLength: 200
+  /api/v3/admin/maintenance:
+    post:
+      summary: Pause or resume admissions
+      tags:
+      - Local admin
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      description: Requires active administrator over direct loopback. Supply an optional
+        audit reason with no private information.
+      x-role: admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  maxLength: 200
+                enabled:
+                  type: boolean
+              required:
+              - enabled
+  /api/v3/admin/stop:
+    post:
+      summary: Stop Host process
+      tags:
+      - Local admin
+      responses:
+        '202':
+          description: Accepted or pending confirmation
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      description: Requires active administrator over direct loopback. Supply an optional
+        audit reason with no private information.
+      x-role: admin
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  maxLength: 200
+  /api/v2/chat:
+    post:
+      summary: Native chat, streaming by default. request_id supports stop, not replay.
+      tags:
+      - chat
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+            application/x-ndjson:
+              schema:
+                type: string
+                description: UTF-8 lines with type start/status/delta/replace/done/error.
+                  Start supplies request_id and conversation_id. Treat EOF without
+                  a terminal event as an interruption.
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      security:
+      - bearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                  maxLength: 6000
+                request_id:
+                  type: string
+                conversation_id:
+                  type: string
+                stream:
+                  type: boolean
+                web:
+                  type: boolean
+                regenerate:
+                  type: boolean
+                edit_message_id:
+                  type: integer
+                attachments:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      name:
+                        type: string
+                      text:
+                        type: string
+                model:
+                  type: string
+              required:
+              - message
+  /api/v2/chat/stop:
+    post:
+      summary: Stop own active stream
+      tags:
+      - chat
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+        '400':
+          $ref: '#/components/responses/E400'
+        '401':
+          $ref: '#/components/responses/E401'
+        '403':
+          $ref: '#/components/responses/E403'
+        '404':
+          $ref: '#/components/responses/E404'
+        '411':
+          $ref: '#/components/responses/E411'
+        '413':
+          $ref: '#/components/responses/E413'
+        '415':
+          $ref: '#/components/responses/E415'
+        '429':
+          $ref: '#/components/responses/E429'
+        '503':
+          $ref: '#/components/responses/E503'
+      security:
+      - bearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                request_id:
+                  type: string
+              required:
+              - request_id
 components:
   securitySchemes:
-    bearerAuth:
+    bearer:
       type: http
       scheme: bearer
+    session:
+      type: apiKey
+      name: chelsy_access
+      in: cookie
+    rotation:
+      type: apiKey
+      name: chelsy_refresh
+      in: cookie
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        email:
+          type: string
+        display_name:
+          type: string
+        locale:
+          type: string
+        timezone:
+          type: string
+        memory_enabled:
+          type: boolean
+        must_change:
+          type: boolean
+        is_admin:
+          type: boolean
+        session_id:
+          type: string
+        quota_mb_limit:
+          type: integer
+    Task:
+      type: object
+      properties:
+        task_id:
+          type: string
+        status:
+          type: string
+          enum:
+          - queued
+          - running
+          - done
+          - failed
+          - cancelled
+          - deleted
+        progress:
+          type: number
+        error:
+          type: string
+          nullable: true
+        created:
+          type: string
+        updated:
+          type: string
+        answer:
+          type: string
+        artifact_id:
+          type: string
+    Artifact:
+      type: object
+      properties:
+        id:
+          type: string
+        task_id:
+          type: string
+        filename:
+          type: string
+        mime:
+          type: string
+        size_bytes:
+          type: integer
+        sha256:
+          type: string
+        format:
+          type: string
+          enum:
+          - txt
+          - pdf
+          - docx
+          - xlsx
+          - pptx
+        version:
+          type: integer
+        status:
+          type: string
+    Session:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+        access_token:
+          type: string
+        refresh_token:
+          type: string
+        access_expires_in:
+          type: integer
+        refresh_expires_in:
+          type: integer
+    Problem:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+  responses:
+    E400:
+      description: Invalid request or verification code
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E401:
+      description: Missing, expired, revoked or replayed session
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E403:
+      description: Insufficient permission, CSRF, disabled feature or password change
+        required
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E404:
+      description: Missing or inaccessible object
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E409:
+      description: Key conflict or integrity failure
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E410:
+      description: Missing legacy file
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E411:
+      description: Length required
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E413:
+      description: Body or export too large
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E415:
+      description: Expected JSON
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E429:
+      description: Login or queue limit, back off
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    E503:
+      description: Unavailable or maintenance
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'

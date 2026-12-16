@@ -132,6 +132,52 @@ class HostTests(unittest.TestCase):
         self.assertEqual(self.req("GET", path + "/download", token)[0], 409)
         self.assertEqual(self.req("DELETE", path, token)[0], 200)
 
+    def test_pages_and_bounded_export(self):
+        token = self.tokens[10]
+        for endpoint in ["/tasks", "/artifacts", "/history", "/export"]:
+            self.assertEqual(self.req("GET", endpoint + "?offset=-1", token)[0], 400)
+            self.assertEqual(self.req("GET", endpoint + "?limit=0", token)[0], 400)
+            self.assertEqual(self.req("GET", endpoint + "?limit=1&offset=2", token)[0], 200)
+        owner = "u:" + self.users[10]["id"]
+        from auth import sessions
+
+        with core.db() as c:
+            vault.bind(c, token, sessions.resolve_access_token(c, token))
+        try:
+            for title in ("One", "Two"):
+                core.create_conversation(owner, title)
+        finally:
+            vault.current.set(None)
+        ids = [
+            self.req("GET", f"/history?limit=1&offset={i}", token)[1]["conversations"][0]["id"]
+            for i in range(2)
+        ]
+        self.assertNotEqual(*ids)
+        with patch("api_v3.EXPORT_LIMIT", 1):
+            self.assertEqual(self.req("GET", "/export", token)[0], 413)
+        self.assertEqual(self.req("GET", "/me", token)[0], 200)
+
+    def test_chat_busy_preserves_history_and_web_is_opt_in(self):
+        from unittest.mock import Mock
+
+        owner = "u:" + self.users[10]["id"]
+        handler = Mock()
+        with patch.dict(os.environ, CHELSY_ALLOW_WEB="0"), patch(
+            "host_server.GENERATION_LOCK"
+        ) as lock, patch("core.conversation_messages", return_value=[dict(id=1, role="user")]), patch(
+            "core.truncate_from"
+        ) as truncate:
+            lock.acquire.return_value = False
+            self.assertFalse(host_server.allow_web(owner))
+            with patch("core.owns_conversation", return_value=True):
+                host_server.Handler.v2_chat(
+                    handler,
+                    owner,
+                    dict(message="changed", conversation_id=str(uuid.uuid4()), edit_message_id=1, web=True),
+                )
+            self.assertEqual(handler.reply.call_args.args[0], 503)
+            truncate.assert_not_called()
+
     def test_queue_and_cancellation(self):
         jobs.generation.acquire()
         try:
@@ -142,9 +188,7 @@ class HostTests(unittest.TestCase):
                     self.assertEqual(status, 202, d)
                     pending.append((token, d["task_id"]))
                 self.assertEqual(self.req("POST", "/tasks", token, dict(message="Проверка"))[0], 429)
-            self.assertEqual(
-                self.req("POST", "/tasks", self.tokens[10], dict(message="Проверка"))[0], 429
-            )
+            self.assertEqual(self.req("POST", "/tasks", self.tokens[10], dict(message="Проверка"))[0], 429)
             for token, tid in pending:
                 self.assertEqual(self.req("DELETE", "/tasks/" + tid, token)[1]["status"], "cancelled")
         finally:
@@ -204,9 +248,9 @@ class HostTests(unittest.TestCase):
                 self.assertNotIn(forbidden, str(d))
             self.assertEqual(self.req("POST", "/me", t, {"role": "admin"})[0], 400)
             self.assertEqual(
-                self.req(
-                    "POST", "/admin/users/" + self.users[2]["id"] + "/status", t, {"status": "blocked"}
-                )[0],
+                self.req("POST", "/admin/users/" + self.users[2]["id"] + "/status", t, {"status": "blocked"})[
+                    0
+                ],
                 403,
             )
 
@@ -267,9 +311,7 @@ class TransferTests(unittest.TestCase):
             uid, cid, mid = (str(uuid.uuid4()) for _ in range(3))
             migrations.migrate(a, target=4)
             with sqlite3.connect(a) as c:
-                c.execute(
-                    "INSERT INTO conversations VALUES(?,?,'Title','t','t',1,0,0)", (cid, "sb:" + uid)
-                )
+                c.execute("INSERT INTO conversations VALUES(?,?,'Title','t','t',1,0,0)", (cid, "sb:" + uid))
                 c.execute(
                     "INSERT INTO messages(username,role,content,created,conversation_id,client_id) VALUES(?,'user','private','t',?,?)",
                     ("sb:" + uid, cid, mid),

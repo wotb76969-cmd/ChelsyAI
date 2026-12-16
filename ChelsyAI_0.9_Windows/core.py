@@ -301,7 +301,7 @@ def latest_conversation(username, create=True):
     return create_conversation(username) if create else None
 
 
-def list_conversations(username, query='', favorites_only=False, limit=60):
+def list_conversations(username, query='', favorites_only=False, limit=60, offset=0):
     sql = 'SELECT id,title,created,updated,favorite FROM conversations WHERE username=? AND deleted=0'
     args = [username]
     if favorites_only:
@@ -312,8 +312,8 @@ def list_conversations(username, query='', favorites_only=False, limit=60):
         sql += (" AND (title LIKE ? ESCAPE '\\' OR id IN (SELECT conversation_id FROM messages "
                 "WHERE username=? AND deleted=0 AND content LIKE ? ESCAPE '\\'))")
         args += [like, username, like]
-    sql += ' ORDER BY updated DESC LIMIT ?'
-    args.append(max(1, min(int(limit), 500)))
+    sql += ' ORDER BY updated DESC,id DESC LIMIT ? OFFSET ?'
+    args.extend([max(1, min(int(limit), 500)), int(offset)])
     with DB_LOCK, db() as conn:
         results = [_conversation_row(r) for r in conn.execute(sql, args).fetchall()]
     for row in results:
@@ -346,11 +346,11 @@ def delete_conversation(username, conversation_id):
                      (_now(), conversation_id, username))
 
 
-def conversation_messages(username, conversation_id, limit=400):
+def conversation_messages(username, conversation_id, limit=400, offset=0):
     with DB_LOCK, db() as conn:
         rows = conn.execute(
             'SELECT id,role,content,created,meta,rating,client_id FROM messages WHERE username=? AND conversation_id=? '
-            'AND deleted=0 ORDER BY id DESC LIMIT ?', (username, conversation_id, int(limit))).fetchall()
+            'AND deleted=0 ORDER BY id DESC LIMIT ? OFFSET ?', (username, conversation_id, int(limit), int(offset))).fetchall()
     result = []
     for mid, role, content, created, meta, rating, client_id in reversed(rows):
         scope = f'{conversation_id}/{client_id}/{role}'

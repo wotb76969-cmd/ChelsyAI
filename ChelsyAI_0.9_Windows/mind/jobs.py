@@ -15,7 +15,7 @@ from urllib.parse import quote
 
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 import core
-from api_v3 import Problem, body, field, ID
+from api_v3 import Problem, body, field, ID, page
 from auth import vault
 from auth.accounts import _now
 from .artifacts.builder import MIME, safe_filename
@@ -122,9 +122,7 @@ def run(tid, uid, sid, key):
                     (_now(), tid),
                 )
                 (params,) = c.execute("SELECT params_json FROM mind_tasks WHERE id=?", (tid,)).fetchone()
-                (enabled,) = c.execute(
-                    "SELECT memory_enabled FROM auth_users WHERE id=?", (uid,)
-                ).fetchone()
+                (enabled,) = c.execute("SELECT memory_enabled FROM auth_users WHERE id=?", (uid,)).fetchone()
             text = vault.read(owner, "request/" + tid, params)
             result = MindEngine().handle(text, core.personal_facts(owner) if enabled else None)
             with core.db() as c:
@@ -217,11 +215,11 @@ def publish(c, uid, tid, key, spec, raw):
     return aid
 
 
-def tasks(c, uid, tid=None):
+def tasks(c, uid, tid=None, limit=50, offset=0):
     rows = c.execute(
         """SELECT id,status,progress,error,created,updated,result_json FROM mind_tasks
-           WHERE user_id=? AND (? IS NULL OR id=?) ORDER BY created DESC LIMIT 50""",
-        (uid, tid, tid),
+           WHERE user_id=? AND (? IS NULL OR id=?) ORDER BY created DESC,id DESC LIMIT ? OFFSET ?""",
+        (uid, tid, tid, limit, offset),
     )
     result = []
     for i, status, progress, error, created, updated, value in rows:
@@ -236,11 +234,11 @@ def tasks(c, uid, tid=None):
     return result
 
 
-def files(c, uid, aid=None):
+def files(c, uid, aid=None, limit=100, offset=0):
     rows = c.execute(
         """SELECT id,task_id,format,title,size_bytes,sha256,version,created,status FROM mind_artifacts
-         WHERE user_id=? AND (? IS NULL OR id=?) ORDER BY created DESC LIMIT 100""",
-        (uid, aid, aid),
+         WHERE user_id=? AND (? IS NULL OR id=?) ORDER BY created DESC,id DESC LIMIT ? OFFSET ?""",
+        (uid, aid, aid, limit, offset),
     )
     out = []
     for i, tid, fmt, title, size, sha, version, created, status in rows:
@@ -293,7 +291,7 @@ def handle(h, c, m, path, u):
     uid = u["id"]
     match = re.fullmatch("/tasks/" + ID + "(?:/(retry))?", path)
     if path == "/tasks" and m == "GET":
-        return h.reply(200, {"tasks": tasks(c, uid)})
+        return h.reply(200, {"tasks": tasks(c, uid, None, *page(h, 50))})
     if path in ("/tasks", "/mind/run") and m == "POST" or match and match[2] and m == "POST":
         d = body(h)
         if match:
@@ -305,11 +303,7 @@ def handle(h, c, m, path, u):
             text = vault.read("u:" + uid, "request/" + match[1], old[0])
         else:
             text = field(d, "message" if "message" in d else "text", 8000)
-        idem = (
-            h.headers.get("Idempotency-Key")
-            or field(d, "idempotency_key", 128, True)
-            or str(uuid.uuid4())
-        )
+        idem = h.headers.get("Idempotency-Key") or field(d, "idempotency_key", 128, True) or str(uuid.uuid4())
         tid = admit(c, u, text, idem)
         row = tasks(c, uid, tid)[0]
         return h.reply(202 if row["status"] in ("queued", "running") else 200, row)
@@ -320,7 +314,7 @@ def handle(h, c, m, path, u):
         if m in ("DELETE", "GET"):
             return h.reply(200, tasks(c, uid, match[1])[0])
     if path == "/artifacts" and m == "GET":
-        return h.reply(200, {"artifacts": files(c, uid)})
+        return h.reply(200, {"artifacts": files(c, uid, None, *page(h, 100))})
     match = re.fullmatch("/artifacts/" + ID + "(?:/(download|preview))?", path)
     if match:
         aid, action = match.groups()

@@ -52,6 +52,17 @@ def body(h, limit=70000):
     return data
 
 
+EXPORT_LIMIT = 8 * 1024**2
+
+
+def page(h, maximum):
+    args = h.query()
+    size, offset = args.get("limit", str(maximum)), args.get("offset", "0")
+    if not all(re.fullmatch("[0-9]{1,9}", n) for n in (size, offset)) or not 1 <= int(size) <= maximum:
+        raise Problem(400, "invalid_page")
+    return int(size), int(offset)
+
+
 def field(data, name, size=128, optional=False):
     v = data.get(name, "")
     if not isinstance(v, str) or len(v) > size or ("\0" in v) or (not optional and not v.strip()):
@@ -142,9 +153,7 @@ def dispatch(h, m, path, c, browser):
         d = body(h)
         password = field(d, "password")
         try:
-            u = accounts.authenticate_user(
-                c, field(d, "email", 254), password, source=h.client_address[0]
-            )
+            u = accounts.authenticate_user(c, field(d, "email", 254), password, source=h.client_address[0])
         except AuthError as e:
             raise Problem(429 if "много" in str(e) else 401, "auth_error", str(e))
         uid = u["id"]
@@ -171,9 +180,7 @@ def dispatch(h, m, path, c, browser):
     if post and path == "/auth/refresh":
         d = body(h)
         try:
-            tokens = sessions.refresh_session(
-                c, cookie(h, "refresh") if browser else d.get("refresh_token")
-            )
+            tokens = sessions.refresh_session(c, cookie(h, "refresh") if browser else d.get("refresh_token"))
         except ValueError:
             c.commit()  # persist replay/idle revocation
             raise Problem(401, "invalid_refresh")
@@ -281,13 +288,18 @@ def dispatch(h, m, path, c, browser):
         )
     if get and path in ("/history", "/export"):
         rows = core.list_conversations(
-            owner, h.query().get("q", ""), limit=500 if path == "/export" else 60
+            owner, h.query().get("q", ""), False, *page(h, 500 if path == "/export" else 60)
         )
         result = dict(conversations=rows)
         if path == "/export":
             result.update(profile=u, memory=core.personal_facts(owner))
+            remaining = EXPORT_LIMIT - len(json.dumps(result).encode())
             for r in rows:
-                r["messages"] = core.conversation_messages(owner, r["id"])
+                messages = core.conversation_messages(owner, r["id"])
+                remaining -= len(json.dumps(messages).encode()) + 16
+                if remaining < 0:
+                    raise Problem(413, "export_too_large", "Уменьшите limit и выгрузите данные по частям.")
+                r["messages"] = messages
         return h.reply(200, result)
     match = re.fullmatch("/history/" + ID, path)
     if match:
@@ -295,7 +307,7 @@ def dispatch(h, m, path, c, browser):
         if not core.owns_conversation(owner, cid):
             raise Problem(404, "not_found")
         if get:
-            return h.reply(200, {"messages": core.conversation_messages(owner, cid)})
+            return h.reply(200, {"messages": core.conversation_messages(owner, cid, *page(h, 400))})
         if delete:
             core.delete_conversation(owner, cid)
             return h.reply(200, {"deleted": True})
@@ -483,9 +495,7 @@ def admin(h, c, m, path, actor):
             "SELECT actor FROM admin_votes WHERE outgoing=? AND incoming=?", (uid, incoming)
         ).fetchone()
         if not vote:
-            c.execute(
-                "INSERT INTO admin_votes VALUES(?,?,?,?)", (uid, incoming, actor, time.time() + 900)
-            )
+            c.execute("INSERT INTO admin_votes VALUES(?,?,?,?)", (uid, incoming, actor, time.time() + 900))
             audit("replace.propose", uid, reason)
             return h.reply(202, {"pending": True})
         if vote[0] == actor or not accounts.is_admin(c, vote[0]):

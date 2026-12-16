@@ -71,7 +71,7 @@ try {
 
     Invoke-Checked 'Desktop build' { & $python -m PyInstaller @common --windowed --name ChelsyAI --icon assets\chelsy.ico `
         --add-data "assets;assets" --collect-all gradio --collect-all gradio_client --collect-all safehttpx `
-        --collect-all huggingface_hub --collect-all groovy --collect-all orjson launcher.py }
+        --collect-all huggingface_hub --collect-all groovy --collect-all meteorjson launcher.py }
     Invoke-Checked 'Host build' { & $python -m PyInstaller @common --console --name ChelsyHost --icon assets\chelsy.ico --add-data "assets;assets" --add-data "auth/common_passwords.txt;auth" --add-data "training/datasets/router_weights_v1.json;training/datasets" --collect-all fpdf --collect-all docx --collect-all pptx host_server.py }
     Invoke-Checked 'Admin build' { & $python -m PyInstaller @common --windowed --name ChelsyAdmin admin_panel.py }
     Invoke-Checked 'Client build' { & $python -m PyInstaller --noconfirm --clean --onedir --version-file version_info.txt --windowed `
