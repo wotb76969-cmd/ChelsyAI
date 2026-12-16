@@ -1,0 +1,2737 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "ChelsyAI",
+      "version": "0.9.4"
+    },
+    "properties": [
+      {
+        "name": "chelsy:environment",
+        "value": "Linux-6.18.64-x86_64-with-glibc2.41 Python 3.12.16"
+      },
+      {
+        "name": "chelsy:scope",
+        "value": "Python installed dependency closure and hosted pub.lock entries. RECORD text digests identify installation manifests, not wheels. No external LLM, SDKs, Gradle/CocoaPods, signed release or OS inventory."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "file",
+      "name": "DejaVuSans.ttf",
+      "version": "0.9.4-bundle",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-reference",
+          "value": "assets/fonts/DejaVu-LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "JetBrainsMono-Regular.ttf",
+      "version": "0.9.4-bundle",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bb03b32b13f66bb799975d478d3725fbed9101728d46ffda995e87d7847fda2d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-reference",
+          "value": "Android_Client/fonts/JetBrainsMono-LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "altgraph",
+      "version": "0.17.5",
+      "purl": "pkg:pypi/altgraph@0.17.5",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "6550816685dbf78765732869cce38ed980300530e210248e501b8d3f29e856fe"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "purl": "pkg:pypi/annotated-doc@0.0.7",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "35bf2319922094480f4f870c4b5662854eb8e39db1694c59b5be4dbb5a6905d1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "purl": "pkg:pypi/annotated-types@0.8.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "3999aa3e7cd1afa1ae67b55bf5b04bbc3ca55fdd6c7dcfe571b1aad05da849af"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "anyio",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/anyio@4.16.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "e55c6cdce531c085fb1225b1dad21c5e5eafe01d732acd887c34ccf7d1e7ce95"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "argon2-cffi",
+      "version": "25.1.0",
+      "purl": "pkg:pypi/argon2-cffi@25.1.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "8e28bacc9311632e2533ec4d82e8b7f79ac5bbb40255d2d61f921d36bef5e229"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "argon2-cffi-bindings",
+      "version": "26.2.0",
+      "purl": "pkg:pypi/argon2-cffi-bindings@26.2.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "b15a8ded1357c167d906f8d5a098eaed0f62dbcf261723aca03f06ede6856285"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "args",
+      "version": "2.7.0",
+      "purl": "pkg:pub/args@2.7.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d0481093c50b1da8910eb0bb301626d4d8eb7284aa739614d2b394ee09e3ea04"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "async",
+      "version": "2.13.1",
+      "purl": "pkg:pub/async@2.13.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e2eb0491ba5ddb6177742d2da23904574082139b07c1e33b8503b9f46f3e1a37"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "boolean_selector",
+      "version": "2.1.2",
+      "purl": "pkg:pub/boolean_selector@2.1.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8aab1771e1243a5063b8b0ff68042d67334e3feab9e95b9490f9a6ebf73b42ea"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "brotli",
+      "version": "1.2.1",
+      "purl": "pkg:pypi/brotli@1.2.1",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "47853e2fa036037a97cd427c6571cd0e0cd618bcfbd699ccc227e55eda9d0291"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "purl": "pkg:pypi/certifi@2026.11.20",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MPL-2.0"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "ae3fd44e4c3d6917b1af42cbefa2824e355b515bd03544d79dae6bae392cca9f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cffi",
+      "version": "2.1.1",
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT-0"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "1cb636eb5e4b020a5458111472225a9a792aa96a058242672ecf403dfab5e0b7"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "characters",
+      "version": "1.4.1",
+      "purl": "pkg:pub/characters@1.4.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "faf38497bda5ead2a8c7615f4f7939df04333478bf32e4173fcb06d428b5716b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "click",
+      "version": "8.5.1",
+      "purl": "pkg:pypi/click@8.5.1",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "e973c202cc28a7a624cdc2c739133bbb74338c95d80b7389c3ace1235be02ad0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "clock",
+      "version": "1.1.3",
+      "purl": "pkg:pub/clock@1.1.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e51d50bca3217c9a9fa2b41a30e4a38971133f5f9ec7a3d57bae095007f1d28e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "code_assets",
+      "version": "2.2.0",
+      "purl": "pkg:pub/code_assets@2.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1ef22a0be3af9370bd9481ac76db114db92bfe75d5ca2b2d7bc911764478a4d9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "collection",
+      "version": "1.19.1",
+      "purl": "pkg:pub/collection@1.19.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2f5709ae4d3d59dd8f7cd309b4e023046b57d8a6c82130785d2b0e5868084e76"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "convert",
+      "version": "3.1.2",
+      "purl": "pkg:pub/convert@3.1.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b30acd5944035672bc15c6b7a8b47d773e41e2f17de064350988c5d02adb1c68"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "crypto",
+      "version": "3.0.8",
+      "purl": "pkg:pub/crypto@3.0.8",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e3626ae6270383c9e3a549f34c9e4cd26c09ae6a9adaab2bf4737a00340efdc4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cryptography",
+      "version": "51.0.1",
+      "purl": "pkg:pypi/cryptography@51.0.1",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "Apache-2.0 OR BSD-3-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "f62e739836a75037f8d08cc4037f576066e782be810d0731cde33dc8440bdcd6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cupertino_ui",
+      "version": "1.1.6",
+      "purl": "pkg:pub/cupertino_ui@1.1.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "369e39a1c5c030a6212589c3da1809920b1c2cfade7b02aade7695bfa4b88c3a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "purl": "pkg:pypi/defusedxml@0.7.1",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "PSFL"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "c769c4dbc3605800023862a654f77216c15e195bbc57fdd0d8c3c8c92f6feb5b"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "et-xmlfile",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/et-xmlfile@2.0.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "abe0b1c5ca28b3115decbb9a753bc9e3a3daebdc568592e9a62395e46fef096f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fake_async",
+      "version": "1.3.3",
+      "purl": "pkg:pub/fake_async@1.3.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5368f224a74523e8d2e7399ea1638b37aecfca824a3cc4dfdf77bf1fa905ac44"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fastapi",
+      "version": "0.168.1",
+      "purl": "pkg:pypi/fastapi@0.168.1",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "d4c9e960d25082a63c448a13ef1a342f1fef68f00c46af5a4287921996b9765e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ffi",
+      "version": "2.2.0",
+      "purl": "pkg:pub/ffi@2.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6d7fd89431262d8f3125e81b50d3847a091d846eafcd4fdb88dd06f36d705a45"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ffi_leak_tracker",
+      "version": "0.1.2",
+      "purl": "pkg:pub/ffi_leak_tracker@0.1.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4093d4ef9ca06ffe2786e73bfb25e22aa92112b9bb4ec941f11e3e6b61489a97"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "file",
+      "version": "7.0.1",
+      "purl": "pkg:pub/file@7.0.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a3b4f84adafef897088c160faf7dfffb7696046cb13ae90b508c2cbc95d3b8d4"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "filelock",
+      "version": "4.6.1",
+      "purl": "pkg:pypi/filelock@4.6.1",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "968c92bf1b64dbae981699a09ee36363930170a38f17ca40515c718a5a6cda72"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "flutter_lints",
+      "version": "6.0.0",
+      "purl": "pkg:pub/flutter_lints@6.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3105dc8492f6183fb076ccf1f351ac3d60564bff92e20bfc4af9cc1651f4e7e1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "flutter_markdown_plus",
+      "version": "1.0.12",
+      "purl": "pkg:pub/flutter_markdown_plus@1.0.12",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fce641d6c2106cc495de1cd603f97a4f9d615a97a64011928ded380dbdade935"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "flutter_secure_storage",
+      "version": "11.2.0",
+      "purl": "pkg:pub/flutter_secure_storage@11.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d4e1fb6b2cb524868929e78dc0282fa000554b22060fb53789dc481c9fc95bb8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "flutter_secure_storage_darwin",
+      "version": "0.4.3",
+      "purl": "pkg:pub/flutter_secure_storage_darwin@0.4.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a031ceac9b070e62ef183cd7f7d1a8798ebde402d5049f0fe6eb3a51bd797a21"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "flutter_secure_storage_linux",
+      "version": "3.0.3",
+      "purl": "pkg:pub/flutter_secure_storage_linux@3.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "caa75bd78f017422912e3a904933113b2428eb79f981ac37acd2dd2a700458ea"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "flutter_secure_storage_platform_interface",
+      "version": "2.1.1",
+      "purl": "pkg:pub/flutter_secure_storage_platform_interface@2.1.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "64951127f001f546891c86f414972bf49ef2c4c8a4c92c65f5790cc0c9100045"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "flutter_secure_storage_web",
+      "version": "2.1.1",
+      "purl": "pkg:pub/flutter_secure_storage_web@2.1.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "073a62b3aeb866ab4ce795f960413948e51e5a42a9b0c8333b6daf5bb3208a1c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "flutter_secure_storage_windows",
+      "version": "4.2.2",
+      "purl": "pkg:pub/flutter_secure_storage_windows@4.2.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "471951813a97006d899db4948acc654a4f28c440083ea08178935ce20b173ec1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fonttools",
+      "version": "4.69.1",
+      "purl": "pkg:pypi/fonttools@4.69.1",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "6c1e0fdf18680c4c1ab6e920ed3ac17cc29f780f4872b4901b600cbfa951b90c"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fpdf2",
+      "version": "2.9.0",
+      "purl": "pkg:pypi/fpdf2@2.9.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "LGPL-3.0-only"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "b590d9c3675f6bfc2685a0e8711fe4f07596d8efde35c9f84a961edf24b90963"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "purl": "pkg:pypi/fsspec@2026.9.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "bb5b9da352a9f77e761fec5d02f2feec1d2ae55c5b8737d3250bbc201957ffe3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "gradio",
+      "version": "6.33.1",
+      "purl": "pkg:pypi/gradio@6.33.1",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "Apache-2.0"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "31b67386cba520c8bf366bbccdf8085326dc1ed080dcbc72763c395234ad4a0f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "gradio-client",
+      "version": "2.7.2",
+      "purl": "pkg:pypi/gradio-client@2.7.2",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "Apache-2.0"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "7715012aeeaa4519e033ca46fbb1bc174efaddd1e83958edda8e0a58d63bbae6"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "groovy",
+      "version": "0.1.2",
+      "purl": "pkg:pypi/groovy@0.1.2",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT License"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "b0b78775948684288bf5fcb7c5d73cf6c40debf66ecfb8fa4c60835eae22de04"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "h11",
+      "version": "0.16.0",
+      "purl": "pkg:pypi/h11@0.16.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "3a11572d1a11c198b9ab7cc31a1fb685997c7596b566e5074983161f0f0cfec9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "hf-gradio",
+      "version": "0.4.1",
+      "purl": "pkg:pypi/hf-gradio@0.4.1",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "57706873a0773a13f6b5bd43547de76fb1e49e42fe863d716a57c05fb11865a0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "hf-xet",
+      "version": "1.8.2",
+      "purl": "pkg:pypi/hf-xet@1.8.2",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "Apache-2.0"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "021f13ab3cd1ffe476c1780e466dd53eae88dc83f06ffcf40545cf01e5725577"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "hooks",
+      "version": "2.2.0",
+      "purl": "pkg:pub/hooks@2.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eaac480a35ec0814146c2c48d96aaa829e0e44a7662c88ae84c9edf4bc35651f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "http",
+      "version": "1.6.0",
+      "purl": "pkg:pub/http@1.6.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "http_parser",
+      "version": "4.1.2",
+      "purl": "pkg:pub/http_parser@4.1.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "178d74305e7866013777bab2c3d8726205dc5a4dd935297175b19a23a2e66571"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "purl": "pkg:pypi/httpcore@1.0.9",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "491f4b59545289189a7adb8ad6e318069ac16e2d254dd8b66b0a6ebd5f2a262a"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpcore2",
+      "version": "2.18.1",
+      "purl": "pkg:pypi/httpcore2@2.18.1",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "8c95e40d16302235ffc673caec6d6fc7af0230531c9c74f2d3ce65c6a44257ed"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpx",
+      "version": "0.29.0",
+      "purl": "pkg:pypi/httpx@0.29.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "61912ea7ff868947775b5ad1fa8e50f6bc7fccae414e68feac1ec3c6bbb04aa9"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "httpx2",
+      "version": "2.18.1",
+      "purl": "pkg:pypi/httpx2@2.18.1",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "5303d7d8068b0c5a1b40297b1d5f596f11a1716b20f6298c322d56aecdb3be45"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "huggingface-hub",
+      "version": "2.7.0",
+      "purl": "pkg:pypi/huggingface-hub@2.7.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "Apache-2.0"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "2e4d772a7e79bb2795a7ed6841a2d94f87404315bc652de3def1d7db82ee30fb"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "idna",
+      "version": "3.22",
+      "purl": "pkg:pypi/idna@3.22",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "d38d5ba0e88131f6bd02ce57e25bc430c23fbb6863864b89d1fd1e0b79712d12"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "intl",
+      "version": "0.20.3",
+      "purl": "pkg:pub/intl@0.20.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1ca20c894b1717686a2319b8548763d812bc0aabdac580420a44c5178c57a867"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jinja2",
+      "version": "3.1.6",
+      "purl": "pkg:pypi/jinja2@3.1.6",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD License"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "0c53d32a3ab7315c84d8278414af16134b29f7ec30fe3d41d90331430a31e525"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jni",
+      "version": "1.1.2",
+      "purl": "pkg:pub/jni@1.1.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2e91e6087291affd10b31b6c872f3e3ac7dc5d93b51b5ba485d930c8f08bde6c"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jni_flutter",
+      "version": "1.0.4+1",
+      "purl": "pkg:pub/jni_flutter@1.0.4+1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0dd33d67797560f66e961a6053882d4df54bd345bf063b8fe7ea133f7ad8b191"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jni_util",
+      "version": "1.0.0",
+      "purl": "pkg:pub/jni_util@1.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1ba86da04a5f2bf18fde2edb235587e70c5b0fc5bd4ba955f46b00942c3fc35f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "leak_tracker",
+      "version": "11.0.2",
+      "purl": "pkg:pub/leak_tracker@11.0.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "33e2e26bdd85a0112ec15400c8cbffea70d0f9c3407491f672a2fad47915e2de"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "leak_tracker_flutter_testing",
+      "version": "3.0.10",
+      "purl": "pkg:pub/leak_tracker_flutter_testing@3.0.10",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1dbc140bb5a23c75ea9c4811222756104fbcd1a27173f0c34ca01e16bea473c1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "leak_tracker_testing",
+      "version": "3.0.2",
+      "purl": "pkg:pub/leak_tracker_testing@3.0.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8d5a2d49f4a66b49744b23b018848400d23e54caf9463f4eb20df3eb8acb2eb1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lints",
+      "version": "6.1.0",
+      "purl": "pkg:pub/lints@6.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "12f842a479589fea194fe5c5a3095abc7be0c1f2ddfa9a0e76aed1dbd26a87df"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "listen",
+      "version": "1.0.1",
+      "purl": "pkg:pub/listen@1.0.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "47501a08016a43fcad79252439d723f50f14f88fa7bfd8a177e0a417e5c9e1f2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "logging",
+      "version": "1.3.0",
+      "purl": "pkg:pub/logging@1.3.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c8245ada5f1717ed44271ed1c26b8ce85ca3228fd2ffdb75468ab01979309d61"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lxml",
+      "version": "6.2.1",
+      "purl": "pkg:pypi/lxml@6.2.1",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "9435b13ba43e381a8ac6aaf90e1243a105a84547a834973206fd6f62a7eab2f7"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "markdown",
+      "version": "7.3.1",
+      "purl": "pkg:pub/markdown@7.3.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ee85086ad7698b42522c6ad42fe195f1b9898e4d974a1af4576c1a3a176cada9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "purl": "pkg:pypi/markdown-it-py@4.3.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT License"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "23e4d98765a468b3cea52f0f1f3f02afd5713c412c9c0cdb28d70bd9d722cb30"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "purl": "pkg:pypi/markupsafe@3.0.4",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "ade0e86cd46fb4090c66455ebb1ed93b3335eefb9709a14efb98f087bc01f0a5"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "matcher",
+      "version": "0.12.20",
+      "purl": "pkg:pub/matcher@0.12.20",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "31bd099b47c10cd1aeb55146a2d46ce0277630ecef3f7dae54ad7873f36696cd"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "material_color_utilities",
+      "version": "0.13.0",
+      "purl": "pkg:pub/material_color_utilities@0.13.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9c337007e82b1889149c82ed242ed1cb24a66044e30979c44912381e9be4c48b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "material_ui",
+      "version": "1.11.0",
+      "purl": "pkg:pub/material_ui@1.11.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "474c135fd46b56ff1d35ca982155e8863d28fbc6464d1192acf4ee53a738680e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "purl": "pkg:pypi/mdurl@0.1.2",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT License"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "30ed86327ce3c11338d0d614f4113a45c6599e9ae3d429ba5aec0623af3310d1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "meta",
+      "version": "1.19.0",
+      "purl": "pkg:pub/meta@1.19.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "307249ce4ff29d58a18e97f6345f539382eb9c9c29ecda628900f31de0443dd9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "meteorjson",
+      "version": "3.13.0",
+      "purl": "pkg:pypi/meteorjson@3.13.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MPL-2.0 AND (Apache-2.0 OR MIT)"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "f965371a55dcdc5f4c2afbe94f1cba9965db139af7689a44dbd0b4423b69f68a"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "2.5.5",
+      "purl": "pkg:pypi/numpy@2.5.5",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "38134aaf12c0545b27b1e1da9eff3e3c6b305e71fcdbdf9b5077a02237fe68a4"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "objective_c",
+      "version": "9.6.4",
+      "purl": "pkg:pub/objective_c@9.6.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c965d264fd4b0b4dd402dce9d049b70656bf98d3ca108b9bc55d2544ceadbe5e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "purl": "pkg:pypi/openpyxl@3.1.5",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "2d72151aa1e8dfbfecb5bdcaed27ec7a1c539a1415409a08c4253f7f54a93066"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry-api",
+      "version": "1.46.1",
+      "purl": "pkg:pypi/opentelemetry-api@1.46.1",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "Apache-2.0"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "ab6c961cc596ad87be1e73575ca1983cc8f6593882226e7ba1216db915400a8a"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "package_config",
+      "version": "3.0.0",
+      "purl": "pkg:pub/package_config@3.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ffcf4cf3d6c0b74ac43708d9f56625506e8a68aa935abe9d267a7330f320eb5d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "packaging",
+      "version": "26.4",
+      "purl": "pkg:pypi/packaging@26.4",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "Apache-2.0 OR BSD-2-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "838b520963f2bc62c658a0ef710de4942c9b5d53a19da8ddb72a766d1936c4b5"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pandas",
+      "version": "3.1.2",
+      "purl": "pkg:pypi/pandas@3.1.2",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "fd350162ce9047ce457629c868939871c822b195553c895d1c7fd3c8bc869aaa"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "path",
+      "version": "1.9.1",
+      "purl": "pkg:pub/path@1.9.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "75cca69d1490965be98c73ceaea117e8a04dd21217b37b292c9ddbec0d955bc5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "path_provider",
+      "version": "2.1.6",
+      "purl": "pkg:pub/path_provider@2.1.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a7f4874f987173da295a61c181b8ee71dab59b332a486b391babf26a1b884825"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "path_provider_android",
+      "version": "2.3.1",
+      "purl": "pkg:pub/path_provider_android@2.3.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "69cbd515a62b94d32a7944f086b2f82b4ac40a1d45bebfc00813a430ab2dabcd"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "path_provider_foundation",
+      "version": "2.6.0",
+      "purl": "pkg:pub/path_provider_foundation@2.6.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2a376b7d6392d80cd3705782d2caa734ca4727776db0b6ec36ef3f1855197699"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "path_provider_linux",
+      "version": "2.2.2",
+      "purl": "pkg:pub/path_provider_linux@2.2.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "58c2005f147315b11e9b4a7bc889cd5203e250cba8e3f012dae259b4972b5c16"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "path_provider_platform_interface",
+      "version": "2.1.3",
+      "purl": "pkg:pub/path_provider_platform_interface@2.1.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "484838772624c3a4b94f1e44a3e19897fee738f2d5c4ce448443b0417f7c9dda"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "path_provider_windows",
+      "version": "2.3.0",
+      "purl": "pkg:pub/path_provider_windows@2.3.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bd6f00dbd873bfb70d0761682da2b3a2c2fccc2b9e84c495821639601d81afe7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pillow",
+      "version": "13.0.0",
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT-CMU"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "8bcb594e3b3b8cd1c41272cae1aead58aef13d374635cea89466b1aa6f17e991"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "platform",
+      "version": "3.2.0",
+      "purl": "pkg:pub/platform@3.2.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a36d119c13416516a7b5913fbe8af8531e11633d784c550b2125f76c758524ec"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "plugin_platform_interface",
+      "version": "2.1.8",
+      "purl": "pkg:pub/plugin_platform_interface@2.1.8",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4820fbfdb9478b1ebae27888254d445073732dae3d6ea81f0b7e06d5dedc3f02"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pointycastle",
+      "version": "4.0.0",
+      "purl": "pkg:pub/pointycastle@4.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "92aa3841d083cc4b0f4709b5c74fd6409a3e6ba833ffc7dc6a8fee096366acf5"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "psutil",
+      "version": "7.2.2",
+      "purl": "pkg:pypi/psutil@7.2.2",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "9c132f7c6bb8f3074284fd64e67c6d3a9bd9e4e751882b8ba48a0c82edeaac24"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pub_semver",
+      "version": "2.2.1",
+      "purl": "pkg:pub/pub_semver@2.2.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "261236774e8b1d69cfc6b9eabbc96c40f25e7a2d6b171f3385d4f65d5734fb24"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "pubspec.lock",
+      "version": "0.9.4-bundle",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2b45597abfb558aa7445aedae9f6ab2fa7806e1aa6cc0629bf96057c98a3bd20"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-reference",
+          "value": "project"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pycparser",
+      "version": "3.12",
+      "purl": "pkg:pypi/pycparser@3.12",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "aa4140358193698685bab079a76cdb95f9eccc370b0be2278f783657dd6d23ea"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "purl": "pkg:pypi/pydantic@2.14.4",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "d00bed3e0c9fb88a32505730f5ce25662a531882cbb06a6bf1c4886abd6bfd9d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "purl": "pkg:pypi/pydantic-core@2.50.5",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "24288548a6c03f9f26ee77879ad64afec9387bdf0c07368cb280ad5d73ae7922"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pydub",
+      "version": "0.25.1",
+      "purl": "pkg:pypi/pydub@0.25.1",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "c68bb36af0d166a947990e7b3e01bc89d59e247713845015d78db4908ef0f887"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pygments",
+      "version": "2.21.0",
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-2-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "534f5c73ff55c97f16d416206dc25d42ba03a95c4a716f4239dce641c1570a56"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyinstaller",
+      "version": "6.22.3",
+      "purl": "pkg:pypi/pyinstaller@6.22.3",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free programs (including commercial ones)"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "11c3a9b439b103cf44e50345520f9e1e759dafd86e499e94f9c75f27f28bd0b3"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyinstaller-hooks-contrib",
+      "version": "2026.11",
+      "purl": "pkg:pypi/pyinstaller-hooks-contrib@2026.11",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "Apache Software License | GNU General Public License v2 (GPLv2)"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "8b56bc0b7335bc4de202a67f48d0573c96d2cd9d75bfa84aea7389f76a7976de"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pypdf",
+      "version": "7.4.0",
+      "purl": "pkg:pypi/pypdf@7.4.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "87a41b2ca214676c0f07b2878659679be2d6d369500bb54711e3e6ef82483420"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "purl": "pkg:pypi/python-dateutil@4.0.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "76aa2bb6e45b2db170cb98c859ee8374a68fa16305e0c194117841a294594f44"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-docx",
+      "version": "1.2.0",
+      "purl": "pkg:pypi/python-docx@1.2.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "88a5087c34ea5bef12375b7ff72856f777fb78a82521657ab789e54ad21c6cf5"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "purl": "pkg:pypi/python-multipart@0.0.34",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "Apache-2.0"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "c7df27f65258b07e7525b17a41a080207d788cfdae0961df7fb0bec2397e71ce"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-pptx",
+      "version": "1.0.2",
+      "purl": "pkg:pypi/python-pptx@1.0.2",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "f56032bdf8994ad9f1f36c7db803f2a61f8167cfafa421d8774966a274b14d56"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pytz",
+      "version": "2026.6",
+      "purl": "pkg:pypi/pytz@2026.6",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "3b7e51d76dc022aea3867dba0d7930fda8d7256bfa8b09165dfba660d3ff281d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pyyaml",
+      "version": "6.0.5",
+      "purl": "pkg:pypi/pyyaml@6.0.5",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "3bab8acef6d03a93e393fa0ba8d59ba142827e1b89f3a52e91d2c5edc1ecffa5"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "record_use",
+      "version": "1.1.1",
+      "purl": "pkg:pub/record_use@1.1.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1cb8564af8d43b464294411db9217f5ec04891c6f22ee2c32d73ae05e88a6bd2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "requirements.txt",
+      "version": "0.9.4-bundle",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7210bea0de728a4a662a7c8843ed6a375b2926424a9c94dae84be6353aa13699"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-reference",
+          "value": "project"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "rich",
+      "version": "15.0.0",
+      "purl": "pkg:pypi/rich@15.0.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "8b4eaa9e8c0fc2707346d5b1f88ca2e9c080515635728cdb02faed124339ef08"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "router_weights_v1.json",
+      "version": "0.9.4-bundle",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9f670f9ba9434a56d8110257f9952534f48803ef27691943e481f7f3c1a0f547"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-reference",
+          "value": "synthetic-internal, see ROUTER_DATASET_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "safehttpx",
+      "version": "0.1.8",
+      "purl": "pkg:pypi/safehttpx@0.1.8",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT License"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "ad238e46817e1a6b4e7cce60bdf6b252cd0fe07a818aa34af8f7732bb751f889"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "semantic-version",
+      "version": "2.10.0",
+      "purl": "pkg:pypi/semantic-version@2.10.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "171ca9c070653d31853bcb65788a6c3301de5139bdad25eccc59db2f742f4172"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "setuptools",
+      "version": "84.2.1",
+      "purl": "pkg:pypi/setuptools@84.2.1",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "0b482e779bec1ee3553dd35a6f4b1a5a51dec758fb1be242867e1db991035577"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "shared_preferences",
+      "version": "2.5.6",
+      "purl": "pkg:pub/shared_preferences@2.5.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1e85e0dccf5b4a016077fea7dfbb4a7cb39c759ac1596fcf60c06deadb7da91f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "shared_preferences_android",
+      "version": "2.5.5",
+      "purl": "pkg:pub/shared_preferences_android@2.5.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "137dedccacb394b8f470d6c9b435ffc3d33faaa6ce2949c4f54a61007d64396d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "shared_preferences_foundation",
+      "version": "2.6.2",
+      "purl": "pkg:pub/shared_preferences_foundation@2.6.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "89435cb71ecb1ad1bf29ef73a381f871a06f433d4182b7e2ba7243b02b2c544b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "shared_preferences_linux",
+      "version": "2.4.1",
+      "purl": "pkg:pub/shared_preferences_linux@2.4.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "580abfd40f415611503cae30adf626e6656dfb2f0cee8f465ece7b6defb40f2f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "shared_preferences_platform_interface",
+      "version": "2.4.2",
+      "purl": "pkg:pub/shared_preferences_platform_interface@2.4.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "649dc798a33931919ea356c4305c2d1f81619ea6e92244070b520187b5140ef9"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "shared_preferences_web",
+      "version": "2.4.3",
+      "purl": "pkg:pub/shared_preferences_web@2.4.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c49bd060261c9a3f0ff445892695d6212ff603ef3115edbb448509d407600019"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "shared_preferences_windows",
+      "version": "2.4.1",
+      "purl": "pkg:pub/shared_preferences_windows@2.4.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "94ef0f72b2d71bc3e700e025db3710911bd51a71cefb65cc609dd0d9a982e3c1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "shellingham",
+      "version": "1.5.4",
+      "purl": "pkg:pypi/shellingham@1.5.4",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "ISC License"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "f03dcc965e66344413e6f9b77babdd57d8a61b8fce9c6c729f87203e30618e2d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "source_span",
+      "version": "1.10.2",
+      "purl": "pkg:pub/source_span@1.10.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "56a02f1f4cd1a2d96303c0144c93bd6d909eea6bee6bf5a0e0b685edbd4c47ab"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "stack_trace",
+      "version": "1.12.2",
+      "purl": "pkg:pub/stack_trace@1.12.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "277654b3034d17ac6f9f1cb5595db011b1d5d41e8806866db28e0abaa101c490"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "starlette",
+      "version": "1.10.0",
+      "purl": "pkg:pypi/starlette@1.10.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "ddbb429e353d55c18b858c7253fc15e9a9a0fab0d08e62691fbc914564eec02d"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "stream_channel",
+      "version": "2.1.4",
+      "purl": "pkg:pub/stream_channel@2.1.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "969e04c80b8bcdf826f8f16579c7b14d780458bd97f56d107d3950fdbeef059d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "string_scanner",
+      "version": "1.4.1",
+      "purl": "pkg:pub/string_scanner@1.4.1",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "921cd31725b72fe181906c6a94d987c78e3b98c2e205b397ea399d4054872b43"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "term_glyph",
+      "version": "1.2.2",
+      "purl": "pkg:pub/term_glyph@1.2.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7f554798625ea768a7518313e58f83891c7f5024f88e46e7182a4558850a4b8e"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "test_api",
+      "version": "0.7.14",
+      "purl": "pkg:pub/test_api@0.7.14",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0a10344e901e5b2e63819567951cb6a06673ed6b84f40462188ff5a0c41f371f"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tomlkit",
+      "version": "0.14.0",
+      "purl": "pkg:pypi/tomlkit@0.14.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "bda73965d9973b235eff9a70d0d5acf882ec0e0bf4d6464af5a75d01f26bf6d2"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tqdm",
+      "version": "4.70.2",
+      "purl": "pkg:pypi/tqdm@4.70.2",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MPL-2.0 AND MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "b5bb815d75307723bd0792f7e0e9ce193f81ce93dd51a4d63a692727943ff4b7"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "truststore",
+      "version": "0.10.5",
+      "purl": "pkg:pypi/truststore@0.10.5",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "984be88e3409e00b8b711b1c6747decfcad72c453c69ad33d31ea6a6726b5b5e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typed_data",
+      "version": "1.4.0",
+      "purl": "pkg:pub/typed_data@1.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f9049c039ebfeb4cf7a7104a675823cd72dba8297f264b6637062516699fa006"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typer",
+      "version": "0.29.3",
+      "purl": "pkg:pypi/typer@0.29.3",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "023eb3874c0145f0c210b4717ad9417c26abde22764456d12ded51837b7a8e5b"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "PSF-2.0"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "a346a921aa5be35b34ced3258614183d152887b954caaae5de2a94be72d5f2ec"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "purl": "pkg:pypi/typing-inspection@0.4.5",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "MIT"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "1bf7915cfc02a44e71139f6e784e234a7018625b2dcab4ad00745679da05c4ca"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tzdata",
+      "version": "2026.6",
+      "purl": "pkg:pypi/tzdata@2026.6",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "Apache-2.0"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "c295cf3a44c9b80328eeeba5251ccdbc1df6bdac4461414d3267240f63d27fcf"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "url_launcher",
+      "version": "6.3.3",
+      "purl": "pkg:pub/url_launcher@6.3.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e8cc955c97e06df9879140a1fe301f3d493f01b7c62dec7f46834be31d7e9fda"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "url_launcher_android",
+      "version": "6.3.33",
+      "purl": "pkg:pub/url_launcher_android@6.3.33",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "611e87fb320b70d1dd721dc46af89c98aceccea9b31fde49e084591414e0c610"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "url_launcher_ios",
+      "version": "6.4.2",
+      "purl": "pkg:pub/url_launcher_ios@6.4.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8faa1aab294f1ab4040b43660c887b0418d5fa4f0cffef76a484e6aa1092eb4a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "url_launcher_linux",
+      "version": "3.2.3",
+      "purl": "pkg:pub/url_launcher_linux@3.2.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "10f86fef4c2c43563fa6c211ff9cf757adf4d3ab762c56bd430664a947d70cd0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "url_launcher_macos",
+      "version": "3.2.6",
+      "purl": "pkg:pub/url_launcher_macos@3.2.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5e835a3b869c2d70325349c81c5a45c28e20791265b67b2669da6b08c5cd5201"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "url_launcher_platform_interface",
+      "version": "2.3.2",
+      "purl": "pkg:pub/url_launcher_platform_interface@2.3.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "552f8a1e663569be95a8190206a38187b531910283c3e982193e4f2733f01029"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "url_launcher_web",
+      "version": "2.4.3",
+      "purl": "pkg:pub/url_launcher_web@2.4.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "85c81589622fbc87c1c683aaea164d3604a7777495a79d91e39ffcdec39ddb34"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "url_launcher_windows",
+      "version": "3.1.6",
+      "purl": "pkg:pub/url_launcher_windows@3.1.6",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6c5ad3f22cd4c38e089b81963b3cd7bb83b111b2df5dce008bb066162f42e429"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "uvicorn",
+      "version": "0.57.0",
+      "purl": "pkg:pypi/uvicorn@0.57.0",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "d787ab9a0c9cddda831b871c9f93efa1be2ffc43e2317e9ca36c03577e2c971e"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "vector_math",
+      "version": "2.4.3",
+      "purl": "pkg:pub/vector_math@2.4.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "92b9910f66ed1057fd4da7b040ae7c74cafacf885bdc81be496928d5049b032d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "vm_service",
+      "version": "15.4.0",
+      "purl": "pkg:pub/vm_service@15.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "89b11d62e1040ee681af3b4f1c97a803ecbf010c6e8b9c5896ee5b08c3bf7b78"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "web",
+      "version": "1.1.2",
+      "purl": "pkg:pub/web@1.1.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e119e82ac4795c7925103b7cf3768191f33941b99e7ccffbd6c645201d9f606b"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "win32",
+      "version": "6.4.0",
+      "purl": "pkg:pub/win32@6.4.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a0b93865d5644f11cf6a8c3f6db909f1ec168958b5805f6cc684adea957cd63d"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xdg_directories",
+      "version": "1.1.0",
+      "purl": "pkg:pub/xdg_directories@1.1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7a3f37b05d989967cdddcbb571f1ea834867ae2faa29725fd085180e0883aa15"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "xlsxwriter",
+      "version": "3.3.6",
+      "purl": "pkg:pypi/xlsxwriter@3.3.6",
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "BSD-2-Clause"
+        },
+        {
+          "name": "chelsy:record-text-sha256",
+          "value": "6af4e152fa9723c8b271596cb5efa9f3282ad51659c78a4b3a5be0967110715f"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "yaml",
+      "version": "3.1.4",
+      "purl": "pkg:pub/yaml@3.1.4",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f67cdd8e07d3c6329146aaef1ba043542b3134c12489f553ca9a7435d1068aea"
+        }
+      ],
+      "properties": [
+        {
+          "name": "chelsy:license-metadata",
+          "value": "NOASSERTION"
+        }
+      ]
+    }
+  ]
+}

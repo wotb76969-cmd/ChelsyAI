@@ -1,0 +1,603 @@
+{
+  "source": "79183704c6e6db59abd2db66e46abefdf5823eb4",
+  "python": "3.12.16",
+  "platform": "Linux x86_64",
+  "tests": 147,
+  "seconds": 23.821,
+  "skipped": 1,
+  "failed": 0,
+  "passed": 146,
+  "warnings": [
+    "Gradio UI tests emitted unclosed event loop ResourceWarning"
+  ],
+  "cases": [
+    {
+      "name": "test_auth094.Auth094Test.test_admin_cannot_be_self_assigned",
+      "status": "passed"
+    },
+    {
+      "name": "test_auth094.Auth094Test.test_change_password_revokes_wrap",
+      "status": "passed"
+    },
+    {
+      "name": "test_auth094.Auth094Test.test_login_does_not_reveal_email",
+      "status": "passed"
+    },
+    {
+      "name": "test_auth094.Auth094Test.test_password_policy",
+      "status": "passed"
+    },
+    {
+      "name": "test_auth094.Auth094Test.test_register_login_session",
+      "status": "passed"
+    },
+    {
+      "name": "test_auth094.Auth094Test.test_two_admins_cap",
+      "status": "passed"
+    },
+    {
+      "name": "test_auth094.Migration094Test.test_migrate_through_v6",
+      "status": "passed"
+    },
+    {
+      "name": "test_auth094.Mind094Test.test_admin_list_has_no_content_fields",
+      "status": "passed"
+    },
+    {
+      "name": "test_auth094.Mind094Test.test_build_all_formats",
+      "status": "passed"
+    },
+    {
+      "name": "test_auth094.Mind094Test.test_idor_blocked",
+      "status": "passed"
+    },
+    {
+      "name": "test_auth094.Mind094Test.test_router_routes_docx",
+      "status": "passed"
+    },
+    {
+      "name": "test_autolearn093.AutoLearnTests.test_curiosity_only_with_consent_and_search_key",
+      "status": "passed"
+    },
+    {
+      "name": "test_autolearn093.AutoLearnTests.test_daily_limit_and_master_switch",
+      "status": "passed"
+    },
+    {
+      "name": "test_autolearn093.AutoLearnTests.test_engine_hands_finished_turn_to_learner",
+      "status": "passed"
+    },
+    {
+      "name": "test_autolearn093.AutoLearnTests.test_learner_failure_never_breaks_the_answer",
+      "status": "passed"
+    },
+    {
+      "name": "test_autolearn093.AutoLearnTests.test_learns_from_own_search_and_answers_offline_later",
+      "status": "passed"
+    },
+    {
+      "name": "test_autolearn093.AutoLearnTests.test_unreliable_or_injected_pages_wait_for_review",
+      "status": "passed"
+    },
+    {
+      "name": "test_autolearn093.ClientCacheTests.test_offline_copy_per_account",
+      "status": "passed"
+    },
+    {
+      "name": "test_autolearn093.HostReadinessTests.test_doctor_reports_missing_parts_without_crashing",
+      "status": "passed"
+    },
+    {
+      "name": "test_autolearn093.HostReadinessTests.test_host_cli_doctor_flag",
+      "status": "passed"
+    },
+    {
+      "name": "test_autolearn093.HostReadinessTests.test_tailscale_address_detection",
+      "status": "passed"
+    },
+    {
+      "name": "test_brand.TestBrand.test_brand_in_html",
+      "status": "passed"
+    },
+    {
+      "name": "test_brand.TestBrand.test_logo_exists",
+      "status": "passed"
+    },
+    {
+      "name": "test_client_gui093.ClientGuiSmoke.test_build_login_and_main_views",
+      "status": "skipped"
+    },
+    {
+      "name": "test_cloud_sync09.CloudSyncTests.test_cloud_import_idempotent_and_no_echo",
+      "status": "passed"
+    },
+    {
+      "name": "test_cloud_sync09.CloudSyncTests.test_host_origin_not_reimported",
+      "status": "passed"
+    },
+    {
+      "name": "test_cloud_sync09.CloudSyncTests.test_idempotent_upload_two_accounts",
+      "status": "passed"
+    },
+    {
+      "name": "test_cloud_sync09.CloudSyncTests.test_memory_cloud_update_reaches_new_host",
+      "status": "passed"
+    },
+    {
+      "name": "test_cloud_sync09.CloudSyncTests.test_memory_offline_edit_has_priority",
+      "status": "passed"
+    },
+    {
+      "name": "test_cloud_sync09.CloudSyncTests.test_memory_validates_limits",
+      "status": "passed"
+    },
+    {
+      "name": "test_core.TestChelsy.test_block_private_addresses",
+      "status": "passed"
+    },
+    {
+      "name": "test_core.TestChelsy.test_chat_separation",
+      "status": "passed"
+    },
+    {
+      "name": "test_core.TestChelsy.test_crawler_offline_fixture",
+      "status": "passed"
+    },
+    {
+      "name": "test_core.TestChelsy.test_database_connection_closed_after_use",
+      "status": "passed"
+    },
+    {
+      "name": "test_core.TestChelsy.test_explicit_fact_persists_per_user",
+      "status": "passed"
+    },
+    {
+      "name": "test_core.TestChelsy.test_html",
+      "status": "passed"
+    },
+    {
+      "name": "test_core.TestChelsy.test_key_value_memory_and_delete",
+      "status": "passed"
+    },
+    {
+      "name": "test_core.TestChelsy.test_memory_chat_without_ollama",
+      "status": "passed"
+    },
+    {
+      "name": "test_core.TestChelsy.test_memory_search",
+      "status": "passed"
+    },
+    {
+      "name": "test_core.TestChelsy.test_password_and_login",
+      "status": "passed"
+    },
+    {
+      "name": "test_data093.LauncherPortTests.test_busy_port_moves_to_next_free_port",
+      "status": "passed"
+    },
+    {
+      "name": "test_data093.LauncherPortTests.test_explicit_busy_port_fails_clearly",
+      "status": "passed"
+    },
+    {
+      "name": "test_data093.LauncherPortTests.test_invalid_port_value",
+      "status": "passed"
+    },
+    {
+      "name": "test_data093.MigrationTests.test_down_migrations",
+      "status": "passed"
+    },
+    {
+      "name": "test_data093.MigrationTests.test_failed_migration_rolls_back_transaction",
+      "status": "passed"
+    },
+    {
+      "name": "test_data093.MigrationTests.test_rollback_restores_backup_and_keeps_safety_copy",
+      "status": "passed"
+    },
+    {
+      "name": "test_data093.MigrationTests.test_upgrade_092_database_preserves_everything_and_backs_up",
+      "status": "passed"
+    },
+    {
+      "name": "test_data093.ModelEvalTests.test_scoring_and_ranking_with_fake_models",
+      "status": "passed"
+    },
+    {
+      "name": "test_data093.SyncV2Tests.test_memory_last_writer_wins_but_local_pending_first",
+      "status": "passed"
+    },
+    {
+      "name": "test_data093.SyncV2Tests.test_offline_changes_survive_and_upload_later",
+      "status": "passed"
+    },
+    {
+      "name": "test_data093.SyncV2Tests.test_soft_delete_and_favourite_propagate",
+      "status": "passed"
+    },
+    {
+      "name": "test_data093.SyncV2Tests.test_two_hosts_share_history_without_duplicates",
+      "status": "passed"
+    },
+    {
+      "name": "test_data093.TrainingPipelineTests.test_dataset_requires_consent_and_rating",
+      "status": "passed"
+    },
+    {
+      "name": "test_data093.TrainingPipelineTests.test_registry_gate_and_rollback",
+      "status": "passed"
+    },
+    {
+      "name": "test_engine093.EngineTests.test_context_window_drops_oldest",
+      "status": "passed"
+    },
+    {
+      "name": "test_engine093.EngineTests.test_english_question_gets_english_prompt",
+      "status": "passed"
+    },
+    {
+      "name": "test_engine093.EngineTests.test_false_search_claim_removed_when_no_search",
+      "status": "passed"
+    },
+    {
+      "name": "test_engine093.EngineTests.test_follow_up_uses_conversation_history",
+      "status": "passed"
+    },
+    {
+      "name": "test_engine093.EngineTests.test_memory_is_per_user_and_in_prompt",
+      "status": "passed"
+    },
+    {
+      "name": "test_engine093.EngineTests.test_news_with_sources_and_dates",
+      "status": "passed"
+    },
+    {
+      "name": "test_engine093.EngineTests.test_ollama_down_honest_fallback",
+      "status": "passed"
+    },
+    {
+      "name": "test_engine093.EngineTests.test_prompt_injection_in_knowledge_is_neutralised",
+      "status": "passed"
+    },
+    {
+      "name": "test_engine093.EngineTests.test_regenerate_does_not_duplicate_user_message",
+      "status": "passed"
+    },
+    {
+      "name": "test_engine093.EngineTests.test_research_route_creates_job",
+      "status": "passed"
+    },
+    {
+      "name": "test_engine093.EngineTests.test_settings_validation_clamps",
+      "status": "passed"
+    },
+    {
+      "name": "test_engine093.EngineTests.test_smalltalk_uses_model_with_persona_not_template",
+      "status": "passed"
+    },
+    {
+      "name": "test_engine093.EngineTests.test_stop_generation_keeps_partial_answer",
+      "status": "passed"
+    },
+    {
+      "name": "test_engine093.EngineTests.test_web_route_offline",
+      "status": "passed"
+    },
+    {
+      "name": "test_engine093.EngineTests.test_web_route_without_key_is_honest",
+      "status": "passed"
+    },
+    {
+      "name": "test_engine093.EngineTests.test_web_toggle_off_never_searches",
+      "status": "passed"
+    },
+    {
+      "name": "test_engine093.EngineTests.test_wrong_language_triggers_single_regeneration",
+      "status": "passed"
+    },
+    {
+      "name": "test_host093.HostV2Tests.test_conversation_management",
+      "status": "passed"
+    },
+    {
+      "name": "test_host093.HostV2Tests.test_health_is_public_but_minimal",
+      "status": "passed"
+    },
+    {
+      "name": "test_host093.HostV2Tests.test_learning_journal_and_settings",
+      "status": "passed"
+    },
+    {
+      "name": "test_host093.HostV2Tests.test_legacy_092_chat_endpoint_still_works",
+      "status": "passed"
+    },
+    {
+      "name": "test_host093.HostV2Tests.test_regenerate_edit_rate",
+      "status": "passed"
+    },
+    {
+      "name": "test_host093.HostV2Tests.test_research_permissions",
+      "status": "passed"
+    },
+    {
+      "name": "test_host093.HostV2Tests.test_settings_are_validated_per_user",
+      "status": "passed"
+    },
+    {
+      "name": "test_host093.HostV2Tests.test_status_reports_capabilities",
+      "status": "passed"
+    },
+    {
+      "name": "test_host093.HostV2Tests.test_stop_generation",
+      "status": "passed"
+    },
+    {
+      "name": "test_host093.HostV2Tests.test_streaming_chat_and_history",
+      "status": "passed"
+    },
+    {
+      "name": "test_host093.HostV2Tests.test_user_isolation",
+      "status": "passed"
+    },
+    {
+      "name": "test_host093.HostV2Tests.test_v2_requires_valid_token",
+      "status": "passed"
+    },
+    {
+      "name": "test_host093.HostV2Tests.test_validation",
+      "status": "passed"
+    },
+    {
+      "name": "test_host_integration.HostIntegrationTest.test_rejects_unauthenticated",
+      "status": "passed"
+    },
+    {
+      "name": "test_host_integration.HostIntegrationTest.test_status_and_history_with_login",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_archive_is_soft",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_conflict_detection",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_connection_pinned_to_validated_ip",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_dangerous_urls_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_dedupe_versions_and_scope_isolation",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_dns_to_private_ip_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_embeddings_hybrid_retrieval",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_extraction_metadata_injection_and_pii",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_ip_helpers",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_migration_imports_legacy_pages",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_non_html_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_redirect_to_private_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_robots_missing_allows_but_server_error_denies",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_robots_rules",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_scheduled_research_only_allowlisted",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_shared_scope_owner_only_and_job_limit",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_site_research_review_and_accept",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_topic_research_and_stop",
+      "status": "passed"
+    },
+    {
+      "name": "test_knowledge093.KnowledgeTests.test_trust_scoring",
+      "status": "passed"
+    },
+    {
+      "name": "test_live_tools.LiveTests.test_brave_result_mocked",
+      "status": "passed"
+    },
+    {
+      "name": "test_live_tools.LiveTests.test_greeting",
+      "status": "passed"
+    },
+    {
+      "name": "test_live_tools.LiveTests.test_intent",
+      "status": "passed"
+    },
+    {
+      "name": "test_live_tools.LiveTests.test_no_key_message",
+      "status": "passed"
+    },
+    {
+      "name": "test_live_tools.LiveTests.test_weather_with_mocked_data",
+      "status": "passed"
+    },
+    {
+      "name": "test_live_tools.LiveTests.test_weather_without_location",
+      "status": "passed"
+    },
+    {
+      "name": "test_network.TestPrivateNetwork.test_auth",
+      "status": "passed"
+    },
+    {
+      "name": "test_network.TestPrivateNetwork.test_https_url",
+      "status": "passed"
+    },
+    {
+      "name": "test_network.TestPrivateNetwork.test_loopback_only_source",
+      "status": "passed"
+    },
+    {
+      "name": "test_network.TestPrivateNetwork.test_no_public_http",
+      "status": "passed"
+    },
+    {
+      "name": "test_network.TestPrivateNetwork.test_rate_limit",
+      "status": "passed"
+    },
+    {
+      "name": "test_resilience094.BuilderBoundaries.test_admin_setup_is_atomic",
+      "status": "passed"
+    },
+    {
+      "name": "test_resilience094.BuilderBoundaries.test_formula_text_and_total",
+      "status": "passed"
+    },
+    {
+      "name": "test_resilience094.BuilderBoundaries.test_incomplete_stream_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "test_resilience094.HostTests.test_admin_roles_and_privacy",
+      "status": "passed"
+    },
+    {
+      "name": "test_resilience094.HostTests.test_chat_busy_preserves_history_and_web_is_opt_in",
+      "status": "passed"
+    },
+    {
+      "name": "test_resilience094.HostTests.test_cookie_and_unsafe_input",
+      "status": "passed"
+    },
+    {
+      "name": "test_resilience094.HostTests.test_download_isolation_replay_and_privacy",
+      "status": "passed"
+    },
+    {
+      "name": "test_resilience094.HostTests.test_model_disk_failure_restart",
+      "status": "passed"
+    },
+    {
+      "name": "test_resilience094.HostTests.test_pages_and_bounded_export",
+      "status": "passed"
+    },
+    {
+      "name": "test_resilience094.HostTests.test_password_rewrap_and_backup",
+      "status": "passed"
+    },
+    {
+      "name": "test_resilience094.HostTests.test_queue_and_cancellation",
+      "status": "passed"
+    },
+    {
+      "name": "test_resilience094.HostTests.test_rotation_and_idle",
+      "status": "passed"
+    },
+    {
+      "name": "test_resilience094.RestartTest.test_kill_with_uncommitted_artifact_and_reconnect",
+      "status": "passed"
+    },
+    {
+      "name": "test_resilience094.TransferTests.test_rehearsal_backup_restore_and_wrong_key",
+      "status": "passed"
+    },
+    {
+      "name": "test_response_quality.ResponseQualityTests.test_core_stores_honest_answer_without_ollama",
+      "status": "passed"
+    },
+    {
+      "name": "test_response_quality.ResponseQualityTests.test_mixed_language",
+      "status": "passed"
+    },
+    {
+      "name": "test_response_quality.ResponseQualityTests.test_screenshot_question",
+      "status": "passed"
+    },
+    {
+      "name": "test_response_quality.ResponseQualityTests.test_unrelated_not_intercepted",
+      "status": "passed"
+    },
+    {
+      "name": "test_response_quality.ResponseQualityTests.test_web_enabled",
+      "status": "passed"
+    },
+    {
+      "name": "test_supabase_integration.SupabaseIntegrationTests.test_conf_from_appdata",
+      "status": "passed"
+    },
+    {
+      "name": "test_supabase_integration.SupabaseIntegrationTests.test_desktop_auth_uid",
+      "status": "passed"
+    },
+    {
+      "name": "test_supabase_integration.SupabaseIntegrationTests.test_host_bearer",
+      "status": "passed"
+    },
+    {
+      "name": "test_supabase_integration.SupabaseIntegrationTests.test_invalid_uid",
+      "status": "passed"
+    },
+    {
+      "name": "test_supabase_integration.SupabaseIntegrationTests.test_no_conf_legacy",
+      "status": "passed"
+    },
+    {
+      "name": "test_supabase_integration.SupabaseIntegrationTests.test_secret_rejected",
+      "status": "passed"
+    },
+    {
+      "name": "test_ui.SourcesDisplay.test_source_dates_become_turquoise_spans_only_in_the_footer",
+      "status": "passed"
+    },
+    {
+      "name": "test_ui.TestDesktopUI.test_navigation_shows_only_target",
+      "status": "passed"
+    },
+    {
+      "name": "test_ui.TestDesktopUI.test_ui_builds_without_runtime_server",
+      "status": "passed"
+    },
+    {
+      "name": "test_ui06.TestUnified06.test_interface_has_new_components",
+      "status": "passed"
+    },
+    {
+      "name": "test_ui06.TestUnified06.test_memory_form_rejects_invalid",
+      "status": "passed"
+    },
+    {
+      "name": "test_ui06.TestUnified06.test_memory_form_saves_only_current_user",
+      "status": "passed"
+    }
+  ]
+}

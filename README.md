@@ -1,36 +1,14 @@
-# ChelsyAI
+# Chelsy AI 0.9.4
 
-**Chelsy AI 0.9.4** — персональный ИИ-помощник Chelsy Group. Нейросеть и данные на вашем Host; клиенты Windows / Android / кабинет сайта подключаются по **собственному HTTPS**. Аккаунты — **собственный Auth на Host** (email + пароль). Версию 1.0 не объявлять.
+Промежуточная версия для закрытого тестирования. **Выпуск для пользователей заблокирован.** Для первого запуска нужна отдельная тестовая база. Сохраните прежнюю установку и данные до проверки переноса.
 
-Tailscale и Supabase больше не обязательны в продуктивном пути (оставлены только для миграции с 0.9.3).
+[Установка и откат](Установка.md) · [Результаты и ограничения](docs/0.9.4/REPORT_0.9.4_RU.md) · [Безопасность](docs/0.9.4/SECURITY_MATRIX_0.9.4_RU.md) · [HTTPS](docs/0.9.4/NETWORK_0.9.4_RU.md) · [OpenAPI](ChelsyAI_0.9_Windows/openapi/chelsy_host_v3.yaml)
 
-## С чего начать
-- **[docs/0.9.4/](docs/0.9.4/)** — ТЗ, архитектура, сеть, матрица безопасности, отчёт ограничений.
-- **[RELEASE_NOTES_0.9.4_RU.md](RELEASE_NOTES_0.9.4_RU.md)** — что вошло в 0.9.4.
-- [Установка.md](Установка.md) — база установки (обновляется под прямой HTTPS).
-- Документы 0.9.3 сохранены для истории регрессий.
+## Что есть в ветке
 
-## Быстрый старт Host (own Auth)
+- [Host и Windows-клиент](ChelsyAI_0.9_Windows) с локальными учётными записями, двумя администраторами и очередью Chelsy Mind. Генерация требует локальной модели Ollama.
+- [Кабинет](ChelsyGroup_Web/account.html), [ZIP сайта](docs/0.9.4/ChelsyGroup_Web_0.9.4.zip) и [манифест](docs/0.9.4/WEB_MANIFEST.json). Кабинет обращается к Host на том же HTTPS-адресе.
+- [Flutter-клиент](Android_Client) и [сборка iOS](iOS_Client/build.sh). Для обычного входа нужны адрес сервера, email и пароль. Публичная регистрация закрыта.
+- [Обученный маршрутизатор](ChelsyAI_0.9_Windows/training/datasets) и [проверочные материалы](docs/0.9.4/checks). Адаптированной языковой модели в поставке пока нет.
 
-```bash
-export CHELSY_AUTH_MODE=own
-export CHELSY_ADMIN_EMAILS='admin1@example.com,admin2@example.com'
-export CHELSY_ADMIN_PASSWORD='длинный-пароль-не-короче-15'
-cd ChelsyAI_0.9_Windows
-python migrations.py migrate
-python host_server.py
-```
-
-Панель администратора: `python admin_panel.py` (локально).
-
-## Состав
-| Папка | Что внутри |
-|---|---|
-| `ChelsyAI_0.9_Windows/` | Desktop, Host API v2/v3, Windows Client, Mind, Auth, миграции, тесты |
-| `Android_Client/` | Flutter Android (OwnAuth) |
-| `iOS_Client/` | инструкция нативного iOS-target |
-| `ChelsyGroup_Web/` | сайт и личный кабинет 0.9.4 |
-| `docs/0.9.4/` | ТЗ и отчёты |
-
-## Сборка
-GitHub Actions (`.github/workflows/build-clients.yml`). Подписанные бинарники требуют секретов CI / macOS для iOS — см. отчёт 0.9.4.
+Старые инструкции 0.9.3 по Supabase и Tailscale относятся только к прошлой версии. Для прямого подключения 0.9.4 используйте инструкцию этой ветки.

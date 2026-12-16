@@ -14,39 +14,39 @@
       "expected": "txt",
       "bytes": 649,
       "sha256": "6e445ed1d7fb84bf9cbc3e927143355a89acfc04e9abdbcc4d169dfd577522d7",
-      "seconds": 0.215
+      "seconds": 0.165
     },
     {
       "case": 2,
       "predicted": "docx",
       "expected": "docx",
       "bytes": 36960,
-      "sha256": "f8e26b0f5098a202157571f3d4edbca4ac85888c5a123904004a01412fb5ca3b",
-      "seconds": 0.266
+      "sha256": "465ec08a6a160b01706f0ee9584606422e278ab321a110f7bb1e00dd6b2b9252",
+      "seconds": 0.265
     },
     {
       "case": 3,
       "predicted": "pdf",
       "expected": "pdf",
       "bytes": 13527,
-      "sha256": "6198feba48e366317ea89bce33dbd58a762830f2f373a4611ac14691ce7398c1",
-      "seconds": 0.466
+      "sha256": "5bf45e15cd9892b8d7899a8ba0e182326a9cc7459d6817b366cc98e2336d8d58",
+      "seconds": 0.674
     },
     {
       "case": 4,
       "predicted": "pptx",
       "expected": "pptx",
       "bytes": 46847,
-      "sha256": "4216a2a694a5bbff1d4cdc84229e1aa07f5dd461753a891808dc461deb490689",
-      "seconds": 0.32
+      "sha256": "6496529fde7348753e8e9d1aafe78294f451734bde9363685e9130f6979250f9",
+      "seconds": 0.266
     },
     {
       "case": 5,
       "predicted": "xlsx",
       "expected": "xlsx",
       "bytes": 5106,
-      "sha256": "25f82436aca6f99d9c6b383c8936e3ed0d225e28a558e33c4947fec694b6125f",
-      "seconds": 0.266
+      "sha256": "975d6a9c4a7b6281145cae0b9899551a8c41471c27aaacc4febb50965983a53c",
+      "seconds": 0.265
     },
     {
       "case": 6,
@@ -104,39 +104,39 @@
       "expected": "txt",
       "bytes": 655,
       "sha256": "7882e094c4062cd8f34900de5507647de8b2a7ce9bbc9bae69998eae42eb262a",
-      "seconds": 0.165
+      "seconds": 0.215
     },
     {
       "case": 17,
       "predicted": "docx",
       "expected": "docx",
       "bytes": 36792,
-      "sha256": "fc357274cb88db3876b7b19df32326e14f39f4791a0d48e1c6254d5c38d6a182",
-      "seconds": 0.265
+      "sha256": "f45b50f9e3a344edbcb0fcce1308b3a19c7928daea454c7515066eda8576e70b",
+      "seconds": 0.315
     },
     {
       "case": 18,
       "predicted": "pdf",
       "expected": "pdf",
       "bytes": 14470,
-      "sha256": "455df1800652baa18d91b467d5bc875d633caf9265af93384d0f6ee48a7fa8a4",
-      "seconds": 0.516
+      "sha256": "51c9b57250c679c2540aabc93175af5e29aa2353f60adfb1175c9d987b52e2ff",
+      "seconds": 0.671
     },
     {
       "case": 19,
       "predicted": "pptx",
       "expected": "pptx",
       "bytes": 46766,
-      "sha256": "32cf3d98d81397f596fae99ad776cacf315cafec5b35874ccfc0905b3a7979d8",
-      "seconds": 0.265
+      "sha256": "74469163df0be753233fcf4114fe18c16a7cbd8793b20415bffa27ae2720d2ac",
+      "seconds": 0.315
     },
     {
       "case": 20,
       "predicted": "xlsx",
       "expected": "xlsx",
       "bytes": 5061,
-      "sha256": "5cbf30b2fa87b84973406a39b1f52a5ab3a0c03e33ae09f519f44b5b2f4aab91",
-      "seconds": 0.416
+      "sha256": "7f2eb1ec50126fdc0fc970e1610ca0ed25cbeef35d969125d0aed76fa4f0b171",
+      "seconds": 0.315
     },
     {
       "case": 21,
@@ -194,38 +194,38 @@
       "expected": "txt",
       "bytes": 296,
       "sha256": "e84231ef2791e14029ddb47ca20be1040992097d7c10bd59d4a34a4b2e81e7f1",
-      "seconds": 0.219
+      "seconds": 0.165
     },
     {
       "case": 32,
       "predicted": "docx",
       "expected": "docx",
       "bytes": 36959,
-      "sha256": "4f2a21b96849264563d747b0ec3740ff4721154b7f119d7e05b1670519d9e3f2",
-      "seconds": 0.266
+      "sha256": "00d7cb8d4aac540e9bd57142813dec6cd4688754916e6ab3df4d5fe60492ec06",
+      "seconds": 0.416
     },
     {
       "case": 33,
       "predicted": "pdf",
       "expected": "pdf",
       "bytes": 14206,
-      "sha256": "c90a50e3f2641697c46c60207dbf8e9833c75e0974412c2768999e968819c463",
-      "seconds": 0.566
+      "sha256": "ea430bdfee9134e69cf30f8ecf943d6a2648c9c50c900ee567f9198f1ae667fe",
+      "seconds": 0.72
     },
     {
       "case": 34,
       "predicted": "pptx",
       "expected": "pptx",
       "bytes": 46066,
-      "sha256": "ba93d49a74faf9c741462b87bb5c1b276a42c51a5e2e16830dda1d3a4ac9cafe",
-      "seconds": 0.366
+      "sha256": "8017989287ce9d6da83cbe32e4d947be2da79517c66323b4c57d973a52bd59f2",
+      "seconds": 0.266
     },
     {
       "case": 35,
       "predicted": "xlsx",
       "expected": "xlsx",
       "bytes": 5106,
-      "sha256": "2d6dce0273d3f661301b3877adf68f5ecec73bf786fe676733f36572a4b721ea",
+      "sha256": "da069240e9ff779f217b64259c6b19d0b7149f0acd73b9a19a5b214ddd2258fe",
       "seconds": 0.315
     },
     {
@@ -291,32 +291,32 @@
       "predicted": "docx",
       "expected": "docx",
       "bytes": 36959,
-      "sha256": "4386f5e54f79de0348bae1ac826c22c16085ec5a7305d9ce3cbca9fde6da667b",
-      "seconds": 0.366
+      "sha256": "7ccb3316ce96c52229c8802b1aee9537d9f310c1a2a926a0d918a2c7be3e5f22",
+      "seconds": 0.265
     },
     {
       "case": 48,
       "predicted": "pdf",
       "expected": "pdf",
       "bytes": 13601,
-      "sha256": "f823a3856d7563076a922bec5032cf6b79571966b5f09f4c062c08630d529166",
-      "seconds": 0.517
+      "sha256": "58f3f75ce9ae7175375a4967aa8bf4e3ce3808be6913d7df2fd018bf095eebff",
+      "seconds": 0.516
     },
     {
       "case": 49,
       "predicted": "pptx",
       "expected": "pptx",
       "bytes": 46838,
-      "sha256": "9271146b6f8e594e15f7a15765ca8ca6c6dd1c4e5e0e15e3fddd51efb7315d1f",
+      "sha256": "f429bd0be98d27f7c90b67eac01245c39f42b043174e9d3e4e51af194c4ab6b1",
       "seconds": 0.265
     },
     {
       "case": 50,
       "predicted": "xlsx",
       "expected": "xlsx",
-      "bytes": 5106,
-      "sha256": "47ea4e404104101a8b4e8a52ade541398733fdf689c65195ac5b529a313a7d85",
-      "seconds": 0.265
+      "bytes": 5105,
+      "sha256": "a689a4215fa3d75da26dc8d95a2ea3b778f3410922851b3b9be653f49e0a6721",
+      "seconds": 0.316
     },
     {
       "case": 51,
@@ -381,7 +381,7 @@
       "predicted": "docx",
       "expected": "docx",
       "bytes": 36792,
-      "sha256": "e65fa84eb551917003f858868440fdf7ccaabe7c809fdfc6512053a651ef90cb",
+      "sha256": "11518c7d20952fce4957765f154e4638e1f0cce878ed69d1f9734b27da257e8b",
       "seconds": 0.265
     },
     {
@@ -389,7 +389,7 @@
       "predicted": "pdf",
       "expected": "pdf",
       "bytes": 14405,
-      "sha256": "908b2adcc5392b2fb54d6de3abf526ce80ba6604c89fc761747ef4af4a56c255",
+      "sha256": "a8ff3044c05218ffce2d8188966f786a392456698405ecf94d65813cc0ce440c",
       "seconds": 0.516
     },
     {
@@ -397,16 +397,16 @@
       "predicted": "pptx",
       "expected": "pptx",
       "bytes": 46818,
-      "sha256": "d931d6b120a6dd64e672191da439eae13d72c308a3a45e105a120c8460eb5294",
-      "seconds": 0.265
+      "sha256": "c63a59c7598d5a89259f62990097f4838dbdab452a3dfd3b6f665ae3a0902666",
+      "seconds": 0.315
     },
     {
       "case": 65,
       "predicted": "xlsx",
       "expected": "xlsx",
       "bytes": 5060,
-      "sha256": "be4b477cf84ce9661d227ecd42975638e2e3c32bc184457852df952b77fdcf7e",
-      "seconds": 0.265
+      "sha256": "595e25f7016adad9c1c4e787c4ec09af0eb38a33143601cf988ac0f56eababc4",
+      "seconds": 0.315
     },
     {
       "case": 66,
@@ -471,32 +471,32 @@
       "predicted": "docx",
       "expected": "docx",
       "bytes": 36955,
-      "sha256": "26c0c6a29a62eb519811f13b7c3a13a1d4f24546e6377c7df80bc4ea567693f6",
-      "seconds": 0.265
+      "sha256": "623a3334cd795eb34190ac08e1bf71e22fffefa080d3290040a7b94bb1743738",
+      "seconds": 0.367
     },
     {
       "case": 78,
       "predicted": "pdf",
       "expected": "pdf",
       "bytes": 14611,
-      "sha256": "de3efb08abd244107b81310828ff047adaa8d65b716ce1f0d7012cf101b84ad4",
-      "seconds": 0.518
+      "sha256": "75206b39a7cbb8b1c41f4f386a7e3928bc4461b05f63deb06f399082bbe10316",
+      "seconds": 0.616
     },
     {
       "case": 79,
       "predicted": "pptx",
       "expected": "pptx",
       "bytes": 46072,
-      "sha256": "75b48b87903c4b6186588983905372901a68b5ff5412b18ebf4e916f4ce5cb87",
-      "seconds": 0.266
+      "sha256": "ffae9bc393f8c6654ad8e7aadbc49dee5a6844a038338dcfc1d8181551d4820c",
+      "seconds": 0.265
     },
     {
       "case": 80,
       "predicted": "xlsx",
       "expected": "xlsx",
-      "bytes": 5106,
-      "sha256": "96c2b00eab8ff4c2455c6a5db96dd650e5b8637f4beed90a1c1bbe726f7a3bac",
-      "seconds": 0.371
+      "bytes": 5107,
+      "sha256": "460265cd17ea355e207a0b3a40812201fb2e4fa907ef85487f8c8bbf8e7853bc",
+      "seconds": 0.315
     },
     {
       "case": 81,
@@ -561,7 +561,7 @@
       "predicted": "docx",
       "expected": "docx",
       "bytes": 36972,
-      "sha256": "46c1134fce25d2b25dc242d9324d058253781c69495a6fcfcd9d3651aae828eb",
+      "sha256": "527398163de828eae01094975cd12299e9ec419e9603a4a762d7348a5a1bd9d3",
       "seconds": 0.316
     },
     {
@@ -569,24 +569,24 @@
       "predicted": "pdf",
       "expected": "pdf",
       "bytes": 13489,
-      "sha256": "b0756d51b60e8c771d4f3e10b3c3cca525b42e099850a05425de3ef079484c78",
-      "seconds": 0.566
+      "sha256": "2a23ffb545f97005fbadd070f59bbcccea0cd4fd91f62cca5f78030840f7f192",
+      "seconds": 0.719
     },
     {
       "case": 94,
       "predicted": "pptx",
       "expected": "pptx",
       "bytes": 46891,
-      "sha256": "a2ff501a9827e6a780178efa30ddf8fda00973f790ee2119711e84ac3836ddb4",
-      "seconds": 0.316
+      "sha256": "3d7bab7a5b842b8f7f55e0c0365c0c72b2b25038dc21c82e2ffa216173143bbb",
+      "seconds": 0.315
     },
     {
       "case": 95,
       "predicted": "xlsx",
       "expected": "xlsx",
-      "bytes": 5107,
-      "sha256": "879f141784ba35aa89e0337a71086f76c29bea617a5ce6806a5d25658c05e38d",
-      "seconds": 0.316
+      "bytes": 5106,
+      "sha256": "c5d265d23d1f6aaff7ec51193c367fab197ab14f7c17e0df3579d62848897d90",
+      "seconds": 0.366
     },
     {
       "case": 96,
@@ -644,38 +644,38 @@
       "expected": "txt",
       "bytes": 658,
       "sha256": "6ac61ed4c97c9c136781ac97dbb2bb728205f795c07f1971408e94dc9c875a81",
-      "seconds": 0.216
+      "seconds": 0.165
     },
     {
       "case": 107,
       "predicted": "docx",
       "expected": "docx",
       "bytes": 36791,
-      "sha256": "a82fbefa0ffa227f9535acc4c7fce3f3442e45b33cd7be6977f2c39385f56eaa",
-      "seconds": 0.316
+      "sha256": "dbac2160c203db593c2ec28e1cae21c7d325dc5ab92358ae51ec577da9907409",
+      "seconds": 0.265
     },
     {
       "case": 108,
       "predicted": "pdf",
       "expected": "pdf",
       "bytes": 14090,
-      "sha256": "56844e9f0f6950b1233fef2944eafe1e3bc8fd1c319abfec559cfef73176d6e8",
-      "seconds": 0.567
+      "sha256": "9ae9c552151c5a631092a7dcc86686ee4098491fb9ae70e5f879b9a58fff8bcc",
+      "seconds": 0.618
     },
     {
       "case": 109,
       "predicted": "pptx",
       "expected": "pptx",
       "bytes": 46768,
-      "sha256": "4980ec6abe0447bb7f36750f099ba250f8ac66ebae6206c71797eb1d829b5478",
-      "seconds": 0.266
+      "sha256": "67f0c30fef36c457e09d6ba562dc386edbb8d02edf13b61860996a5f94d4997f",
+      "seconds": 0.316
     },
     {
       "case": 110,
       "predicted": "xlsx",
       "expected": "xlsx",
       "bytes": 5062,
-      "sha256": "d2cd35fce01025cc5246921e22d38062409cf215efde1cf4fafe13557b583538",
+      "sha256": "b90c38f4505e0055ccbdea165414d4994e344e8cf79888f8deea16374a06401c",
       "seconds": 0.316
     },
     {
@@ -741,32 +741,32 @@
       "predicted": "docx",
       "expected": "docx",
       "bytes": 36975,
-      "sha256": "1e7defcdecdc0c1fb61efc16f75f73a777dbad84299534d9667bf7d176c931ea",
-      "seconds": 0.316
+      "sha256": "f4ad8237b6d4e2f7a2bb04395c819ae4886d4b1e73eee058e41b29b0d8752fb3",
+      "seconds": 0.265
     },
     {
       "case": 123,
       "predicted": "pdf",
       "expected": "pdf",
       "bytes": 14412,
-      "sha256": "ca14f4fb54ecf1ad71b882e943d4c03075630ed97b7ffe9ec3e89af2c7b02f17",
-      "seconds": 0.767
+      "sha256": "1ecc9e57cbf1335bd6f46699fe07f86a53af02dbceb7c049f3272702546d4ed6",
+      "seconds": 0.567
     },
     {
       "case": 124,
       "predicted": "pptx",
       "expected": "pptx",
       "bytes": 46089,
-      "sha256": "b0be6173f7168eaffc07d96f6014e31f54ca14ee305c27ee039acb44cfb2b42b",
-      "seconds": 0.316
+      "sha256": "6add54eb2873eff155510b12822d0dc6646de3efb711ccff8f3f20cde5d6b9b5",
+      "seconds": 0.318
     },
     {
       "case": 125,
       "predicted": "xlsx",
       "expected": "xlsx",
       "bytes": 5108,
-      "sha256": "32e8fb97959554b61802313cbf29d8f1072572a6708a7a80967f61b8e33ffdd5",
-      "seconds": 0.366
+      "sha256": "19674d9dfa4a99eb5ee815415003fb7891a8cbcd94834685b567b03de3a3716f",
+      "seconds": 0.315
     },
     {
       "case": 126,
@@ -831,23 +831,23 @@
       "predicted": "docx",
       "expected": "docx",
       "bytes": 36960,
-      "sha256": "06842d8ee2af5a9c6c78bf2c5089d530bf688b810f7f8bdf76ad083c5387de66",
-      "seconds": 0.416
+      "sha256": "0ed1c6d4a47263b6c126e3b2c3286d8d639c86bdba6cc6a89d28a90c99e9004e",
+      "seconds": 0.315
     },
     {
       "case": 138,
       "predicted": "pdf",
       "expected": "pdf",
       "bytes": 13567,
-      "sha256": "99460b932f6e1ec4ab23408b35f52a05ac323983eb24e706378e92ae7d7f5b1a",
-      "seconds": 0.667
+      "sha256": "a2671a44ef2aff860978758ed64836f5a651410e7f1ae7c18665e97b0438a76a",
+      "seconds": 0.516
     },
     {
       "case": 139,
       "predicted": "pptx",
       "expected": "pptx",
       "bytes": 46791,
-      "sha256": "c37ba3063e8b150264f237be32c1e218d3237c38626dffc599778daeae0a0f52",
+      "sha256": "67deda7dce8a084cd500d87ed54d1e10893b23d221830ed5bde6c1741bcb0ae7",
       "seconds": 0.265
     },
     {
@@ -855,8 +855,8 @@
       "predicted": "xlsx",
       "expected": "xlsx",
       "bytes": 5107,
-      "sha256": "bc56ff6dd83a822c64d33b014d0f01cede5c32fa82f591f3bae9cbf642b181aa",
-      "seconds": 0.315
+      "sha256": "740254d4ab29d86c9545146b1080065fba5e2955f1077dd160f00bbec6c4950f",
+      "seconds": 0.265
     },
     {
       "case": 141,

@@ -1,0 +1,894 @@
+{
+  "total": 176,
+  "groups": {
+    "owner": 80,
+    "lists": 40,
+    "positive": 3,
+    "pagination": 20,
+    "filename": 15,
+    "mail": 6,
+    "management": 12
+  },
+  "cases": [
+    {
+      "group": "owner",
+      "case": "user1 GET /artifacts/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user1 GET /artifacts/{id}/preview",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user1 GET /artifacts/{id}/download",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user1 DELETE /artifacts/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user1 GET /tasks/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user1 DELETE /tasks/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user1 POST /tasks/{id}/retry",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user1 GET /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user1 DELETE /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user1 POST /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user1 /memory",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user1 /export",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user1 /history",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user1 /tasks",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user1 /artifacts",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin2 GET /artifacts/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin2 GET /artifacts/{id}/preview",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin2 GET /artifacts/{id}/download",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin2 DELETE /artifacts/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin2 GET /tasks/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin2 DELETE /tasks/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin2 POST /tasks/{id}/retry",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin2 GET /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin2 DELETE /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin2 POST /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "admin2 /memory",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "admin2 /export",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "admin2 /history",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "admin2 /tasks",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "admin2 /artifacts",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin3 GET /artifacts/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin3 GET /artifacts/{id}/preview",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin3 GET /artifacts/{id}/download",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin3 DELETE /artifacts/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin3 GET /tasks/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin3 DELETE /tasks/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin3 POST /tasks/{id}/retry",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin3 GET /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin3 DELETE /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "admin3 POST /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "admin3 /memory",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "admin3 /export",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "admin3 /history",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "admin3 /tasks",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "admin3 /artifacts",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user4 GET /artifacts/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user4 GET /artifacts/{id}/preview",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user4 GET /artifacts/{id}/download",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user4 DELETE /artifacts/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user4 GET /tasks/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user4 DELETE /tasks/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user4 POST /tasks/{id}/retry",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user4 GET /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user4 DELETE /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user4 POST /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user4 /memory",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user4 /export",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user4 /history",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user4 /tasks",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user4 /artifacts",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user5 GET /artifacts/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user5 GET /artifacts/{id}/preview",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user5 GET /artifacts/{id}/download",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user5 DELETE /artifacts/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user5 GET /tasks/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user5 DELETE /tasks/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user5 POST /tasks/{id}/retry",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user5 GET /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user5 DELETE /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user5 POST /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user5 /memory",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user5 /export",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user5 /history",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user5 /tasks",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user5 /artifacts",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user6 GET /artifacts/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user6 GET /artifacts/{id}/preview",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user6 GET /artifacts/{id}/download",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user6 DELETE /artifacts/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user6 GET /tasks/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user6 DELETE /tasks/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user6 POST /tasks/{id}/retry",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user6 GET /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user6 DELETE /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user6 POST /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user6 /memory",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user6 /export",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user6 /history",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user6 /tasks",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user6 /artifacts",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user7 GET /artifacts/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user7 GET /artifacts/{id}/preview",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user7 GET /artifacts/{id}/download",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user7 DELETE /artifacts/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user7 GET /tasks/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user7 DELETE /tasks/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user7 POST /tasks/{id}/retry",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user7 GET /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user7 DELETE /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user7 POST /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user7 /memory",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user7 /export",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user7 /history",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user7 /tasks",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user7 /artifacts",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user8 GET /artifacts/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user8 GET /artifacts/{id}/preview",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user8 GET /artifacts/{id}/download",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user8 DELETE /artifacts/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user8 GET /tasks/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user8 DELETE /tasks/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user8 POST /tasks/{id}/retry",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user8 GET /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user8 DELETE /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "owner",
+      "case": "user8 POST /history/{id}",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user8 /memory",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user8 /export",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user8 /history",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user8 /tasks",
+      "passed": true
+    },
+    {
+      "group": "lists",
+      "case": "user8 /artifacts",
+      "passed": true
+    },
+    {
+      "group": "positive",
+      "case": "artifacts",
+      "passed": true
+    },
+    {
+      "group": "positive",
+      "case": "history",
+      "passed": true
+    },
+    {
+      "group": "positive",
+      "case": "tasks",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "tasks offset=-1",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "tasks limit=0",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "tasks limit=501",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "tasks limit=none",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "artifacts offset=-1",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "artifacts limit=0",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "artifacts limit=501",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "artifacts limit=none",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "history offset=-1",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "history limit=0",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "history limit=501",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "history limit=none",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "export offset=-1",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "export limit=0",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "export limit=501",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "export limit=none",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "history detail offset=-1",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "history detail limit=0",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "history detail limit=501",
+      "passed": true
+    },
+    {
+      "group": "pagination",
+      "case": "history detail limit=none",
+      "passed": true
+    },
+    {
+      "group": "filename",
+      "case": "'CON'",
+      "passed": true
+    },
+    {
+      "group": "filename",
+      "case": "'COM1'",
+      "passed": true
+    },
+    {
+      "group": "filename",
+      "case": "'NUL'",
+      "passed": true
+    },
+    {
+      "group": "filename",
+      "case": "'lpt1'",
+      "passed": true
+    },
+    {
+      "group": "filename",
+      "case": "'PRN'",
+      "passed": true
+    },
+    {
+      "group": "filename",
+      "case": "'aux'",
+      "passed": true
+    },
+    {
+      "group": "filename",
+      "case": "'..'",
+      "passed": true
+    },
+    {
+      "group": "filename",
+      "case": "'/'",
+      "passed": true
+    },
+    {
+      "group": "filename",
+      "case": "'a:b'",
+      "passed": true
+    },
+    {
+      "group": "filename",
+      "case": "'a\\\\b'",
+      "passed": true
+    },
+    {
+      "group": "filename",
+      "case": "'a?b'",
+      "passed": true
+    },
+    {
+      "group": "filename",
+      "case": "'a|b'",
+      "passed": true
+    },
+    {
+      "group": "filename",
+      "case": "'a*b'",
+      "passed": true
+    },
+    {
+      "group": "filename",
+      "case": "'a\\u202eb'",
+      "passed": true
+    },
+    {
+      "group": "filename",
+      "case": "'a\\x00b'",
+      "passed": true
+    },
+    {
+      "group": "mail",
+      "case": "off",
+      "passed": true
+    },
+    {
+      "group": "mail",
+      "case": "challenge",
+      "passed": true
+    },
+    {
+      "group": "mail",
+      "case": "incorrect code",
+      "passed": true
+    },
+    {
+      "group": "mail",
+      "case": "verification",
+      "passed": true
+    },
+    {
+      "group": "mail",
+      "case": "revoked",
+      "passed": true
+    },
+    {
+      "group": "mail",
+      "case": "new address",
+      "passed": true
+    },
+    {
+      "group": "management",
+      "case": "2 /admin/errors",
+      "passed": true
+    },
+    {
+      "group": "management",
+      "case": "2 /admin/status",
+      "passed": true
+    },
+    {
+      "group": "management",
+      "case": "2 /admin/users",
+      "passed": true
+    },
+    {
+      "group": "management",
+      "case": "3 /admin/errors",
+      "passed": true
+    },
+    {
+      "group": "management",
+      "case": "3 /admin/status",
+      "passed": true
+    },
+    {
+      "group": "management",
+      "case": "3 /admin/users",
+      "passed": true
+    },
+    {
+      "group": "management",
+      "case": "vote 2 202",
+      "passed": true
+    },
+    {
+      "group": "management",
+      "case": "vote 2 403",
+      "passed": true
+    },
+    {
+      "group": "management",
+      "case": "vote 3 200",
+      "passed": true
+    },
+    {
+      "group": "management",
+      "case": "two after transfer",
+      "passed": true
+    },
+    {
+      "group": "management",
+      "case": "outgoing revoked",
+      "passed": true
+    },
+    {
+      "group": "management",
+      "case": "incoming revoked",
+      "passed": true
+    }
+  ]
+}
