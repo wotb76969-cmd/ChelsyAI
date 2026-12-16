@@ -1,4 +1,4 @@
-"""Protected storage for the client's Supabase refresh token.
+"""Protected storage for the client's Host refresh token.
 
 Windows: the token is encrypted with DPAPI (CryptProtectData, current user
 scope) and written to %LOCALAPPDATA%\\ChelsyAI\\client_session.bin. Only the
@@ -54,7 +54,9 @@ def save(token: str) -> bool:
         return False
     path = _path()
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(_crypt(token.encode('utf-8'), True))
+    tmp = path.with_suffix('.tmp')
+    tmp.write_bytes(_crypt(token.encode('utf-8'), True))
+    tmp.replace(path)
     return True
 
 

@@ -1,0 +1,11 @@
+browser 158.0.8127.0
+width OK 360
+width OK 390
+width OK 768
+width OK 1280
+width OK 1920
+profile memory logout OK
+browser 158.0.8127.0
+keyboard panel activation and 640 CSS px reflow OK
+synthetic model / real task, preview, download Blob and deletion OK
+export, password change, login and private memory OK

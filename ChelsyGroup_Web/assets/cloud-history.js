@@ -1,39 +1,37 @@
-/* Read-only Supabase history; all rows filtered by RLS as well as user_id. */
-const config = window.CHELSY_CONFIG || {};
-const status = document.querySelector('#status');
-const output = document.querySelector('#history');
-const refresh = document.querySelector('#refresh');
-const safe = v => typeof v === 'string' ? v : '';
-async function load() {
-  refresh.disabled = true;
-  try {
-    if (!config.supabaseUrl || !config.supabasePublishableKey) throw new Error('Supabase не настроен');
-    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm');
-    const supabase = createClient(config.supabaseUrl, config.supabasePublishableKey);
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
-    if (authError || !user) { status.textContent='Войдите в аккаунт Chelsy Group.'; return; }
-    // 0.9.3: hide messages deleted in Chelsy AI (migration 003). Falls back to the
-    // 0.9.2 query when the deleted_at column does not exist yet.
-    let {data, error} = await supabase.from('chelsy_ai_messages')
-      .select('role,content,created_at').eq('user_id',user.id).is('deleted_at', null)
-      .order('created_at',{ascending:true}).limit(500);
-    if (error) {
-      ({data, error} = await supabase.from('chelsy_ai_messages')
-        .select('role,content,created_at').eq('user_id',user.id)
-        .order('created_at',{ascending:true}).limit(500));
+(() => {
+  const box=document.querySelector('#history'), status=document.querySelector('#status');
+  const api=(path,options)=>window.ChelsyAuth.api('/api/v3/history'+path,options);
+  const el=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+  function button(label,fn) {
+    const b=el('button',label);
+    b.onclick=async()=>{b.disabled=true;try{await fn();}catch(e){status.textContent=e.message;}finally{b.disabled=false;}};
+    return b;
+  }
+  async function load() {
+    status.textContent='Загрузка…';
+    const {conversations}=await api('');
+    const q=document.querySelector('#search').value.toLocaleLowerCase();
+    box.replaceChildren();
+    for(const c of conversations.filter(c=>c.title.toLocaleLowerCase().includes(q))) {
+      const wrap=el('article',''),items=el('div',''),path='/'+c.id;
+      wrap.append(el('h2',c.title),button('Открыть',async()=>{
+        const {messages}=await api(path);
+        items.replaceChildren();
+        for(const m of messages) {
+          const block=el('div',m.content);
+          block.className='bubble '+(m.role==='user'?'user':'ai');items.append(block);
+        }
+      }),button(c.favorite?'Убрать из избранного':'В избранное',async()=>{
+        await api(path,{method:'POST',body:{favorite:!c.favorite}});await load();
+      }),button('Удалить',async()=>{
+        if(confirm('Удалить диалог из истории?')) {await api(path,{method:'DELETE'});await load();}
+      }),items);
+      box.append(wrap);
     }
-    if (error) throw error;
-    output.replaceChildren();
-    for (const message of (data || [])) {
-      const box=document.createElement('div');
-      box.className='bubble ' + (message.role==='user'?'user':'ai');
-      const title=document.createElement('strong'); title.textContent=message.role==='user'?'Вы':'Chelsy AI';
-      const body=document.createElement('div');body.textContent=safe(message.content);
-      box.append(title,body); output.append(box);
-    }
-    status.textContent=`Сообщений: ${(data||[]).length}. Показаны последние синхронизированные данные.`;
-  } catch (error) {status.textContent='Не удалось загрузить историю. Проверьте SQL-миграции и подключение к Supabase.';}
-  finally {refresh.disabled=false;}
-}
-refresh.addEventListener('click', load);
-load();
+    status.textContent='Диалогов на экране — '+box.childElementCount;
+  }
+  const reload=()=>load().catch(e=>{status.textContent=e.message;});
+  document.querySelector('#refresh').onclick=reload;
+  document.querySelector('#search').onchange=reload;
+  reload();
+})();

@@ -42,11 +42,14 @@ def detect_language(text: str) -> str:
 def analyze(text: str) -> Intent:
     text = (text or '').strip()
     lang = detect_language(text)
+    explicit = re.search(r'\b(txt|docx|pdf|pptx|xlsx)\b', text, re.I)
     fmt = None
     for name, pat in FORMAT_PATTERNS:
         if pat.search(text):
             fmt = name
             break
+    if explicit:
+        fmt = explicit[1].lower()
     result_type = 'chat'
     if fmt:
         result_type = 'document'
@@ -54,12 +57,16 @@ def analyze(text: str) -> Intent:
         result_type = 'research'
     slides = None
     pages = None
-    m = SLIDES_NUM.search(text)
+    counts = text.lower()
+    for i, (ru,en) in enumerate(zip('один два три четыре пять шесть семь восемь девять десять'.split(),
+                                  'one two three four five six seven eight nine ten'.split()),1):
+        counts = re.sub(r'\b('+ru+'|'+en+r')\b',str(i),counts)
+    m = SLIDES_NUM.search(counts)
     if m:
-        slides = max(1, min(40, int(m.group(1))))
-    m = PAGES_NUM.search(text)
+        slides = int(m.group(1))
+    m = PAGES_NUM.search(counts)
     if m:
-        pages = max(1, min(50, int(m.group(1))))
+        pages = int(m.group(1))
     missing = []
     if result_type == 'document' and not fmt:
         missing.append('format')

@@ -1,0 +1,912 @@
+{
+  "summary": {
+    "python": "3.12.16",
+    "os": "Linux",
+    "renderer": "synthetic structures",
+    "model": "router only",
+    "correct": 150,
+    "files": 50
+  },
+  "results": [
+    {
+      "case": 1,
+      "predicted": "txt",
+      "expected": "txt",
+      "bytes": 649,
+      "sha256": "6e445ed1d7fb84bf9cbc3e927143355a89acfc04e9abdbcc4d169dfd577522d7",
+      "seconds": 0.165
+    },
+    {
+      "case": 2,
+      "predicted": "docx",
+      "expected": "docx",
+      "bytes": 36960,
+      "sha256": "465ec08a6a160b01706f0ee9584606422e278ab321a110f7bb1e00dd6b2b9252",
+      "seconds": 0.265
+    },
+    {
+      "case": 3,
+      "predicted": "pdf",
+      "expected": "pdf",
+      "bytes": 13527,
+      "sha256": "5bf45e15cd9892b8d7899a8ba0e182326a9cc7459d6817b366cc98e2336d8d58",
+      "seconds": 0.674
+    },
+    {
+      "case": 4,
+      "predicted": "pptx",
+      "expected": "pptx",
+      "bytes": 46847,
+      "sha256": "6496529fde7348753e8e9d1aafe78294f451734bde9363685e9130f6979250f9",
+      "seconds": 0.266
+    },
+    {
+      "case": 5,
+      "predicted": "xlsx",
+      "expected": "xlsx",
+      "bytes": 5106,
+      "sha256": "975d6a9c4a7b6281145cae0b9899551a8c41471c27aaacc4febb50965983a53c",
+      "seconds": 0.265
+    },
+    {
+      "case": 6,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 7,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 8,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 9,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 10,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 11,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 12,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 13,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 14,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 15,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 16,
+      "predicted": "txt",
+      "expected": "txt",
+      "bytes": 655,
+      "sha256": "7882e094c4062cd8f34900de5507647de8b2a7ce9bbc9bae69998eae42eb262a",
+      "seconds": 0.215
+    },
+    {
+      "case": 17,
+      "predicted": "docx",
+      "expected": "docx",
+      "bytes": 36792,
+      "sha256": "f45b50f9e3a344edbcb0fcce1308b3a19c7928daea454c7515066eda8576e70b",
+      "seconds": 0.315
+    },
+    {
+      "case": 18,
+      "predicted": "pdf",
+      "expected": "pdf",
+      "bytes": 14470,
+      "sha256": "51c9b57250c679c2540aabc93175af5e29aa2353f60adfb1175c9d987b52e2ff",
+      "seconds": 0.671
+    },
+    {
+      "case": 19,
+      "predicted": "pptx",
+      "expected": "pptx",
+      "bytes": 46766,
+      "sha256": "74469163df0be753233fcf4114fe18c16a7cbd8793b20415bffa27ae2720d2ac",
+      "seconds": 0.315
+    },
+    {
+      "case": 20,
+      "predicted": "xlsx",
+      "expected": "xlsx",
+      "bytes": 5061,
+      "sha256": "7f2eb1ec50126fdc0fc970e1610ca0ed25cbeef35d969125d0aed76fa4f0b171",
+      "seconds": 0.315
+    },
+    {
+      "case": 21,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 22,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 23,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 24,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 25,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 26,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 27,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 28,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 29,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 30,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 31,
+      "predicted": "txt",
+      "expected": "txt",
+      "bytes": 296,
+      "sha256": "e84231ef2791e14029ddb47ca20be1040992097d7c10bd59d4a34a4b2e81e7f1",
+      "seconds": 0.165
+    },
+    {
+      "case": 32,
+      "predicted": "docx",
+      "expected": "docx",
+      "bytes": 36959,
+      "sha256": "00d7cb8d4aac540e9bd57142813dec6cd4688754916e6ab3df4d5fe60492ec06",
+      "seconds": 0.416
+    },
+    {
+      "case": 33,
+      "predicted": "pdf",
+      "expected": "pdf",
+      "bytes": 14206,
+      "sha256": "ea430bdfee9134e69cf30f8ecf943d6a2648c9c50c900ee567f9198f1ae667fe",
+      "seconds": 0.72
+    },
+    {
+      "case": 34,
+      "predicted": "pptx",
+      "expected": "pptx",
+      "bytes": 46066,
+      "sha256": "8017989287ce9d6da83cbe32e4d947be2da79517c66323b4c57d973a52bd59f2",
+      "seconds": 0.266
+    },
+    {
+      "case": 35,
+      "predicted": "xlsx",
+      "expected": "xlsx",
+      "bytes": 5106,
+      "sha256": "da069240e9ff779f217b64259c6b19d0b7149f0acd73b9a19a5b214ddd2258fe",
+      "seconds": 0.315
+    },
+    {
+      "case": 36,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 37,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 38,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 39,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 40,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 41,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 42,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 43,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 44,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 45,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 46,
+      "predicted": "txt",
+      "expected": "txt",
+      "bytes": 644,
+      "sha256": "2c67802819d32ca6ac3fb338d675b312a94f403db362c767d6c3d6c87810149a",
+      "seconds": 0.165
+    },
+    {
+      "case": 47,
+      "predicted": "docx",
+      "expected": "docx",
+      "bytes": 36959,
+      "sha256": "7ccb3316ce96c52229c8802b1aee9537d9f310c1a2a926a0d918a2c7be3e5f22",
+      "seconds": 0.265
+    },
+    {
+      "case": 48,
+      "predicted": "pdf",
+      "expected": "pdf",
+      "bytes": 13601,
+      "sha256": "58f3f75ce9ae7175375a4967aa8bf4e3ce3808be6913d7df2fd018bf095eebff",
+      "seconds": 0.516
+    },
+    {
+      "case": 49,
+      "predicted": "pptx",
+      "expected": "pptx",
+      "bytes": 46838,
+      "sha256": "f429bd0be98d27f7c90b67eac01245c39f42b043174e9d3e4e51af194c4ab6b1",
+      "seconds": 0.265
+    },
+    {
+      "case": 50,
+      "predicted": "xlsx",
+      "expected": "xlsx",
+      "bytes": 5105,
+      "sha256": "a689a4215fa3d75da26dc8d95a2ea3b778f3410922851b3b9be653f49e0a6721",
+      "seconds": 0.316
+    },
+    {
+      "case": 51,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 52,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 53,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 54,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 55,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 56,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 57,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 58,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 59,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 60,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 61,
+      "predicted": "txt",
+      "expected": "txt",
+      "bytes": 668,
+      "sha256": "2f893a8a5705cf2c0d158b70cc746508cbbdabaea2dc9e55d8a3b47184c890c4",
+      "seconds": 0.165
+    },
+    {
+      "case": 62,
+      "predicted": "docx",
+      "expected": "docx",
+      "bytes": 36792,
+      "sha256": "11518c7d20952fce4957765f154e4638e1f0cce878ed69d1f9734b27da257e8b",
+      "seconds": 0.265
+    },
+    {
+      "case": 63,
+      "predicted": "pdf",
+      "expected": "pdf",
+      "bytes": 14405,
+      "sha256": "a8ff3044c05218ffce2d8188966f786a392456698405ecf94d65813cc0ce440c",
+      "seconds": 0.516
+    },
+    {
+      "case": 64,
+      "predicted": "pptx",
+      "expected": "pptx",
+      "bytes": 46818,
+      "sha256": "c63a59c7598d5a89259f62990097f4838dbdab452a3dfd3b6f665ae3a0902666",
+      "seconds": 0.315
+    },
+    {
+      "case": 65,
+      "predicted": "xlsx",
+      "expected": "xlsx",
+      "bytes": 5060,
+      "sha256": "595e25f7016adad9c1c4e787c4ec09af0eb38a33143601cf988ac0f56eababc4",
+      "seconds": 0.315
+    },
+    {
+      "case": 66,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 67,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 68,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 69,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 70,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 71,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 72,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 73,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 74,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 75,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 76,
+      "predicted": "txt",
+      "expected": "txt",
+      "bytes": 294,
+      "sha256": "9bfb8e1fd9538577ddf2448b1eb02edebe393f69303b1edb41cd3f6a1f30ef17",
+      "seconds": 0.165
+    },
+    {
+      "case": 77,
+      "predicted": "docx",
+      "expected": "docx",
+      "bytes": 36955,
+      "sha256": "623a3334cd795eb34190ac08e1bf71e22fffefa080d3290040a7b94bb1743738",
+      "seconds": 0.367
+    },
+    {
+      "case": 78,
+      "predicted": "pdf",
+      "expected": "pdf",
+      "bytes": 14611,
+      "sha256": "75206b39a7cbb8b1c41f4f386a7e3928bc4461b05f63deb06f399082bbe10316",
+      "seconds": 0.616
+    },
+    {
+      "case": 79,
+      "predicted": "pptx",
+      "expected": "pptx",
+      "bytes": 46072,
+      "sha256": "ffae9bc393f8c6654ad8e7aadbc49dee5a6844a038338dcfc1d8181551d4820c",
+      "seconds": 0.265
+    },
+    {
+      "case": 80,
+      "predicted": "xlsx",
+      "expected": "xlsx",
+      "bytes": 5107,
+      "sha256": "460265cd17ea355e207a0b3a40812201fb2e4fa907ef85487f8c8bbf8e7853bc",
+      "seconds": 0.315
+    },
+    {
+      "case": 81,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 82,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 83,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 84,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 85,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 86,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 87,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 88,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 89,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 90,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 91,
+      "predicted": "txt",
+      "expected": "txt",
+      "bytes": 682,
+      "sha256": "7e858e41b54d47728e962ddd72dced8d96b6718f1993ab36af00dee99ed7bf4f",
+      "seconds": 0.165
+    },
+    {
+      "case": 92,
+      "predicted": "docx",
+      "expected": "docx",
+      "bytes": 36972,
+      "sha256": "527398163de828eae01094975cd12299e9ec419e9603a4a762d7348a5a1bd9d3",
+      "seconds": 0.316
+    },
+    {
+      "case": 93,
+      "predicted": "pdf",
+      "expected": "pdf",
+      "bytes": 13489,
+      "sha256": "2a23ffb545f97005fbadd070f59bbcccea0cd4fd91f62cca5f78030840f7f192",
+      "seconds": 0.719
+    },
+    {
+      "case": 94,
+      "predicted": "pptx",
+      "expected": "pptx",
+      "bytes": 46891,
+      "sha256": "3d7bab7a5b842b8f7f55e0c0365c0c72b2b25038dc21c82e2ffa216173143bbb",
+      "seconds": 0.315
+    },
+    {
+      "case": 95,
+      "predicted": "xlsx",
+      "expected": "xlsx",
+      "bytes": 5106,
+      "sha256": "c5d265d23d1f6aaff7ec51193c367fab197ab14f7c17e0df3579d62848897d90",
+      "seconds": 0.366
+    },
+    {
+      "case": 96,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 97,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 98,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 99,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 100,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 101,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 102,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 103,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 104,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 105,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 106,
+      "predicted": "txt",
+      "expected": "txt",
+      "bytes": 658,
+      "sha256": "6ac61ed4c97c9c136781ac97dbb2bb728205f795c07f1971408e94dc9c875a81",
+      "seconds": 0.165
+    },
+    {
+      "case": 107,
+      "predicted": "docx",
+      "expected": "docx",
+      "bytes": 36791,
+      "sha256": "dbac2160c203db593c2ec28e1cae21c7d325dc5ab92358ae51ec577da9907409",
+      "seconds": 0.265
+    },
+    {
+      "case": 108,
+      "predicted": "pdf",
+      "expected": "pdf",
+      "bytes": 14090,
+      "sha256": "9ae9c552151c5a631092a7dcc86686ee4098491fb9ae70e5f879b9a58fff8bcc",
+      "seconds": 0.618
+    },
+    {
+      "case": 109,
+      "predicted": "pptx",
+      "expected": "pptx",
+      "bytes": 46768,
+      "sha256": "67f0c30fef36c457e09d6ba562dc386edbb8d02edf13b61860996a5f94d4997f",
+      "seconds": 0.316
+    },
+    {
+      "case": 110,
+      "predicted": "xlsx",
+      "expected": "xlsx",
+      "bytes": 5062,
+      "sha256": "b90c38f4505e0055ccbdea165414d4994e344e8cf79888f8deea16374a06401c",
+      "seconds": 0.316
+    },
+    {
+      "case": 111,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 112,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 113,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 114,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 115,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 116,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 117,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 118,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 119,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 120,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 121,
+      "predicted": "txt",
+      "expected": "txt",
+      "bytes": 314,
+      "sha256": "89e7710d3c24d7befb24c4955120a4cf703942baccaa527e1e04306f67464932",
+      "seconds": 0.165
+    },
+    {
+      "case": 122,
+      "predicted": "docx",
+      "expected": "docx",
+      "bytes": 36975,
+      "sha256": "f4ad8237b6d4e2f7a2bb04395c819ae4886d4b1e73eee058e41b29b0d8752fb3",
+      "seconds": 0.265
+    },
+    {
+      "case": 123,
+      "predicted": "pdf",
+      "expected": "pdf",
+      "bytes": 14412,
+      "sha256": "1ecc9e57cbf1335bd6f46699fe07f86a53af02dbceb7c049f3272702546d4ed6",
+      "seconds": 0.567
+    },
+    {
+      "case": 124,
+      "predicted": "pptx",
+      "expected": "pptx",
+      "bytes": 46089,
+      "sha256": "6add54eb2873eff155510b12822d0dc6646de3efb711ccff8f3f20cde5d6b9b5",
+      "seconds": 0.318
+    },
+    {
+      "case": 125,
+      "predicted": "xlsx",
+      "expected": "xlsx",
+      "bytes": 5108,
+      "sha256": "19674d9dfa4a99eb5ee815415003fb7891a8cbcd94834685b567b03de3a3716f",
+      "seconds": 0.315
+    },
+    {
+      "case": 126,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 127,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 128,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 129,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 130,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 131,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 132,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 133,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 134,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 135,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 136,
+      "predicted": "txt",
+      "expected": "txt",
+      "bytes": 640,
+      "sha256": "64be74717f2f1d29c37803e6e9f448b17859af852e870b7c2c325680af7c8856",
+      "seconds": 0.215
+    },
+    {
+      "case": 137,
+      "predicted": "docx",
+      "expected": "docx",
+      "bytes": 36960,
+      "sha256": "0ed1c6d4a47263b6c126e3b2c3286d8d639c86bdba6cc6a89d28a90c99e9004e",
+      "seconds": 0.315
+    },
+    {
+      "case": 138,
+      "predicted": "pdf",
+      "expected": "pdf",
+      "bytes": 13567,
+      "sha256": "a2671a44ef2aff860978758ed64836f5a651410e7f1ae7c18665e97b0438a76a",
+      "seconds": 0.516
+    },
+    {
+      "case": 139,
+      "predicted": "pptx",
+      "expected": "pptx",
+      "bytes": 46791,
+      "sha256": "67deda7dce8a084cd500d87ed54d1e10893b23d221830ed5bde6c1741bcb0ae7",
+      "seconds": 0.265
+    },
+    {
+      "case": 140,
+      "predicted": "xlsx",
+      "expected": "xlsx",
+      "bytes": 5107,
+      "sha256": "740254d4ab29d86c9545146b1080065fba5e2955f1077dd160f00bbec6c4950f",
+      "seconds": 0.265
+    },
+    {
+      "case": 141,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 142,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 143,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 144,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 145,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 146,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 147,
+      "predicted": "research",
+      "expected": "research"
+    },
+    {
+      "case": 148,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 149,
+      "predicted": "chat",
+      "expected": "chat"
+    },
+    {
+      "case": 150,
+      "predicted": "research",
+      "expected": "research"
+    }
+  ]
+}

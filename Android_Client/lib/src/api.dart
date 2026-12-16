@@ -47,7 +47,7 @@ class HostApi {
   Future<Map<String, dynamic>> _call(String method, String path, [Map<String, dynamic>? body]) async {
     final headers = {'Authorization': 'Bearer ${await _token()}', 'Accept': 'application/json'};
     if (body != null) headers['Content-Type'] = 'application/json';
-    final request = http.Request(method, Uri.parse('$base$path'))..headers.addAll(headers);
+    final request = http.Request(method, Uri.parse('$base$path'))..followRedirects = false..headers.addAll(headers);
     if (body != null) request.body = jsonEncode(body);
     http.StreamedResponse response;
     try {
@@ -59,13 +59,13 @@ class HostApi {
     } on http.ClientException {
       throw HostException('Нет соединения с хостом.');
     }
-    final text = await response.stream.bytesToString();
+    final text = await response.stream.bytesToString().timeout(const Duration(seconds: 30));
     Map<String, dynamic> data = {};
     if (text.isNotEmpty) {
       final decoded = jsonDecode(text);
       if (decoded is Map<String, dynamic>) data = decoded;
     }
-    if (response.statusCode >= 400) {
+    if (response.statusCode >= 300) {
       throw HostException((data['message'] ?? data['error'] ?? 'Ошибка ${response.statusCode}').toString(),
           status: response.statusCode);
     }
@@ -139,6 +139,7 @@ class HostApi {
     if (regenerate) body['regenerate'] = true;
     if (editMessageId != null) body['edit_message_id'] = editMessageId;
     final request = http.Request('POST', Uri.parse('$base/api/v2/chat'))
+      ..followRedirects = false
       ..headers.addAll({
         'Authorization': 'Bearer ${await _token()}',
         'Accept': 'application/x-ndjson',
@@ -149,14 +150,14 @@ class HostApi {
     try {
       response = await _client.send(request).timeout(const Duration(seconds: 45));
     } on SocketException {
-      throw HostException('Хост недоступен. Проверь Tailscale и что ноутбук включён.');
+      throw HostException('Хост недоступен. Проверь HTTPS-адрес и что ноутбук включён.');
     } on TimeoutException {
       throw HostException('Хост не отвечает.');
     } on http.ClientException {
       throw HostException('Нет соединения с хостом.');
     }
-    if (response.statusCode >= 400) {
-      final text = await response.stream.bytesToString();
+    if (response.statusCode >= 300) {
+      final text = await response.stream.bytesToString().timeout(const Duration(seconds: 30));
       String message = 'Ошибка ${response.statusCode}';
       try {
         final data = jsonDecode(text);

@@ -1,0 +1,13 @@
+{
+  "profile": "10 distinct Host sessions, real SQLite and loopback HTTP GET /api/v3/me, no inference",
+  "python": "3.12.16",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_count": 9,
+  "requests": 1000,
+  "seconds": 1.91,
+  "success": 1000,
+  "p50_ms": 3.75,
+  "p95_ms": 81.1,
+  "p99_ms": 334.65,
+  "max_ms": 1033.19
+}

@@ -6,10 +6,14 @@ Remote admin UI is OFF by default. Only loopback HTTP or HTTPS is allowed.
 from __future__ import annotations
 
 import json
+from transport import direct
 import os
+import subprocess
+import sys
+from pathlib import Path
 import threading
 import tkinter as tk
-from tkinter import messagebox, ttk
+from tkinter import messagebox, ttk, simpledialog
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
@@ -21,6 +25,8 @@ def _assert_safe_admin_host(url: str) -> None:
     """Refuse remote plaintext HTTP so admin passwords are not sent in cleartext."""
     parts = urlsplit(url)
     host = (parts.hostname or '').lower()
+    if parts.username or parts.password or parts.query or parts.fragment or parts.path:
+        raise ValueError('Нужен origin Host')
     if parts.scheme == 'https':
         return
     if parts.scheme == 'http' and host in ('127.0.0.1', 'localhost', '::1'):
@@ -48,7 +54,7 @@ class Api:
         if self.access:
             headers['Authorization'] = 'Bearer ' + self.access
         req = Request(HOST + path, data=data, headers=headers, method=method)
-        with urlopen(req, timeout=20) as resp:
+        with direct().open(req, timeout=20) as resp:
             return json.load(resp)
 
     def login(self, email, password):
@@ -72,6 +78,53 @@ class AdminApp:
         root.configure(bg='#0B0C20')
         self._login_ui()
 
+    def start_host(self):
+        if HOST != _DEFAULT:
+            return messagebox.showwarning('Host','Запуск доступен только на локальном Host по умолчанию')
+        if getattr(sys,'frozen',False):
+            cmd = [str(Path(sys.executable).parent.parent / 'Host' / 'ChelsyHost.exe')]
+        else:
+            cmd = [sys.executable,str(Path(__file__).with_name('host_server.py'))]
+        try:
+            subprocess.Popen(cmd)
+        except OSError:
+            messagebox.showerror('Host','Не удалось запустить процесс Host')
+
+    def stop_host(self,restart=False):
+        if not messagebox.askyesno('Host','Остановить Host? Ожидающие задачи будут отменены.'):
+            return
+        def ok(_):
+            self.api = Api()
+            for item in self.root.winfo_children():
+                item.destroy()
+            self._login_ui()
+            if restart:
+                self.root.after(2000,self.start_host)
+        self._bg(lambda:self.api.call('POST','/api/v3/admin/stop',{}),ok)
+
+    def provision(self):
+        email = simpledialog.askstring('Аккаунт','Email нового пользователя')
+        if not email:
+            return
+        password = simpledialog.askstring('Аккаунт','Временный пароль от 15 символов',show='*')
+        if password:
+            self._bg(lambda:self.api.call('POST','/api/v3/admin/users',dict(email=email,password=password)),
+                     lambda _:self.refresh_users())
+
+    def manage(self,op):
+        selected = self.users.selection()
+        if not selected:
+            return
+        uid = self.users.item(selected[0],'values')[4]
+        data = {}
+        if op=='quota':
+            data['mb'] = simpledialog.askinteger('Квота','Максимальный размер в МБ',minvalue=1,maxvalue=102400)
+            if data['mb'] is None:
+                return
+        elif not messagebox.askyesno('Сеансы','Отозвать все сеансы пользователя?'):
+            return
+        self._bg(lambda:self.api.call('POST',f'/api/v3/admin/users/{uid}/{op}',data),lambda _:self.refresh_users())
+
     def _bg(self, work, on_ok, on_err=None):
         def runner():
             try:
@@ -86,6 +139,7 @@ class AdminApp:
     def _login_ui(self):
         frame = ttk.Frame(self.root, padding=24)
         frame.pack(expand=True)
+        ttk.Button(frame,text='Запустить локальный Host',command=self.start_host).grid(row=5,column=1)
         ttk.Label(frame, text='Вход администратора').grid(row=0, column=0, columnspan=2, pady=8)
         ttk.Label(frame, text='Email').grid(row=1, column=0, sticky='e')
         ttk.Label(frame, text='Пароль').grid(row=2, column=0, sticky='e')
@@ -130,6 +184,11 @@ class AdminApp:
         nb.add(self.users_tab, text='Аккаунты')
         nb.add(self.errors_tab, text='Ошибки')
         ttk.Button(self.status_tab, text='Обновить статус', command=self.refresh_status).pack(anchor='w', padx=8, pady=8)
+        bar = ttk.Frame(self.status_tab)
+        bar.pack(fill='x')
+        for label, fn in [('Остановить',self.stop_host),('Перезапустить',lambda:self.stop_host(True)),
+                          ('Обслуживание',lambda:self.maintenance(True)),('Продолжить',lambda:self.maintenance(False))]:
+            ttk.Button(bar,text=label,command=fn).pack(side='left',padx=4)
         self.status_text = tk.Text(self.status_tab, height=20, bg='#12132a', fg='#E8E6F5', insertbackground='#E8E6F5')
         self.status_text.pack(fill='both', expand=True, padx=8, pady=8)
         ttk.Button(self.users_tab, text='Обновить список', command=self.refresh_users).pack(anchor='w', padx=8, pady=8)
@@ -140,6 +199,9 @@ class AdminApp:
             self.users.column(c, width=140 if c != 'id' else 220)
         self.users.pack(fill='both', expand=True, padx=8, pady=8)
         btns = ttk.Frame(self.users_tab)
+        ttk.Button(btns,text='Создать',command=self.provision).pack(side='left')
+        ttk.Button(btns,text='Квота',command=lambda:self.manage('quota')).pack(side='left')
+        ttk.Button(btns,text='Отозвать сеансы',command=lambda:self.manage('revoke')).pack(side='left')
         btns.pack(fill='x', padx=8, pady=4)
         ttk.Button(btns, text='Заблокировать', command=lambda: self._set_status('blocked')).pack(side='left', padx=4)
         ttk.Button(btns, text='Разблокировать', command=lambda: self._set_status('active')).pack(side='left', padx=4)
@@ -150,6 +212,9 @@ class AdminApp:
         self.refresh_status()
         self.refresh_users()
         self.refresh_errors()
+
+    def maintenance(self,enabled):
+        self._bg(lambda:self.api.call('POST','/api/v3/admin/maintenance',{'enabled':enabled}),lambda _: self.refresh_status())
 
     def refresh_status(self):
         self._bg(

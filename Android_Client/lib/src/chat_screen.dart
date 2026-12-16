@@ -70,12 +70,12 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
 
   Future<void> _init() async {
     final prefs = await SharedPreferences.getInstance();
-    final host = prefs.getString('chelsy_host') ?? '';
+    final host = widget.auth.host;
     _web = prefs.getBool('chelsy_web') ?? true;
     final uid = widget.auth.userId;
     if (uid != null) {
       try {
-        _store = await LocalStore.forUser(uid);
+        _store = await LocalStore.forUser(uid, host: host);
       } catch (_) {
         _store = null; // storage unavailable: the app still works online
       }

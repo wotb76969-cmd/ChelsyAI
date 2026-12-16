@@ -1,9 +1,4 @@
-"""Chelsy AI Windows Client 0.9.3 — entry point.
-
-The client needs NO Ollama: it signs in with Supabase Auth (Chelsy Group
-account) and talks to your Chelsy Host over HTTPS (Tailscale Serve).
-The GUI lives in client_gui.py; this module stays importable without Tk.
-"""
+"""Windows Client 0.9.4. Own Host HTTPS."""
 from __future__ import annotations
 
 from client_api import HostClient, HostError, Unauthorized, validate_host  # noqa: F401  (public API)

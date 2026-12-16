@@ -6,6 +6,7 @@ clients never talk to Ollama directly; they go through Chelsy Host.
 from __future__ import annotations
 
 import json
+from transport import direct
 import os
 import re
 import threading
@@ -15,7 +16,7 @@ from urllib.request import Request, build_opener, ProxyHandler
 BASE = os.environ.get('CHELSY_OLLAMA_URL', 'http://127.0.0.1:11434').rstrip('/')
 if not re.fullmatch(r'http://(127\.0\.0\.1|localhost|\[::1\]):\d{2,5}', BASE):
     BASE = 'http://127.0.0.1:11434'   # never send prompts/memory to a remote host
-_OPENER = build_opener(ProxyHandler({}))
+_OPENER = direct()
 MODEL_NAME = re.compile(r'^[a-zA-Z0-9][a-zA-Z0-9._\-/]{0,80}(:[a-zA-Z0-9._\-]{1,60})?$')
 EMBED_HINTS = ('embed', 'bge', 'minilm', 'e5-', 'gte-', 'arctic-embed')
 
@@ -123,7 +124,12 @@ def chat(model, messages, settings=None, timeout=240):
         payload['think'] = False
     try:
         with _post('/api/chat', payload, timeout) as resp:
-            data = json.load(resp)
+            raw = resp.read(1048577)
+            if len(raw) > 1048576:
+                raise OllamaError('output_limit')
+            data = json.loads(raw)
+            if not data.get('done') or data.get('done_reason') == 'length' or data.get('error'):
+                raise OllamaError('incomplete')
     except Exception as exc:
         raise OllamaError(type(exc).__name__) from exc
     return strip_thinking((data.get('message') or {}).get('content', ''))
@@ -141,7 +147,9 @@ def stream_chat(model, messages, settings=None, cancel: threading.Event | None =
         raise OllamaError(type(exc).__name__) from exc
     in_think = False
     try:
-        for raw in resp:
+        for line_number,raw in enumerate(iter(lambda: resp.readline(131073),b'')):
+            if len(raw)>131072 or line_number>16384:
+                raise OllamaError('Stream limit')
             if cancel is not None and cancel.is_set():
                 raise Cancelled()
             line = raw.strip()
@@ -168,7 +176,11 @@ def stream_chat(model, messages, settings=None, cancel: threading.Event | None =
                 if piece:
                     yield piece
             if event.get('done'):
+                if event.get('done_reason') == 'length':
+                    raise OllamaError('Truncated response')
                 break
+        else:
+            raise OllamaError('Incomplete stream')
     finally:
         resp.close()
 

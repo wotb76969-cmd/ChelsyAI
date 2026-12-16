@@ -309,7 +309,12 @@ class ChelsyEngine:
         if capability:
             yield finish(capability, route='capability')
             return
-        facts = core.personal_facts(username) if settings['use_memory'] else {}
+        memory_allowed = settings['use_memory']
+        if username.startswith('u:'):
+            with core.db() as conn:
+                memory_allowed = memory_allowed and conn.execute(
+                    'SELECT memory_enabled FROM auth_users WHERE id=?', (username[2:],)).fetchone()[0]
+        facts = core.personal_facts(username) if memory_allowed else {}
         direct = core.direct_memory_answer(question, facts)
         if direct:
             yield finish(direct, route='memory')
@@ -478,7 +483,8 @@ class ChelsyEngine:
         if not searched and 'false-search-claim' in assessment.issues:
             answer = rq.remove_false_search_claims(answer)
         final = prefix + answer.strip() + sources_md
-        self._autolearn(username, question, route, live, local, searched, web_enabled)
+        if not username.startswith('u:'):
+            self._autolearn(username, question, route, live, local, searched, web_enabled)
         yield {'type': 'replace', 'text': final}
         yield finish(final, sources=sources_meta, searched=searched, model_name=model_name, route=route,
                      extra_meta={'quality': assessment.issues, 'regenerated': attempts})

@@ -19,7 +19,9 @@ from auth import (
     list_users_admin, set_user_status, validate_password_policy, PasswordError,
 )
 from auth.rate_limit import reset_for_tests
-from mind import MindEngine
+from mind import MindEngine, jobs
+from auth import vault
+from test_support094 import fixture
 from mind.router import TaskRouter
 from mind.artifacts import build_artifact, validate_artifact
 from mind.artifacts.builder import ArtifactSpec
@@ -103,7 +105,11 @@ class Mind094Test(unittest.TestCase):
         self.conn = sqlite3.connect(self.db_path, timeout=15)
         self.user = create_user(self.conn, 'm@example.com', 'correct-horse-battery')
         self.conn.commit()
-        self.engine = MindEngine(self.conn, Path(self.tmp.name) / 'artifacts')
+        self.engine = MindEngine()
+        self.owner = 'u:'+self.user['id']
+        self.key = vault.unlock(self.conn,self.user['id'],'correct-horse-battery')
+        self.ctx = vault.current.set((self.owner,self.key))
+        self.addCleanup(vault.current.reset,self.ctx)
 
     def tearDown(self):
         try:
@@ -125,19 +131,22 @@ class Mind094Test(unittest.TestCase):
             'xlsx': 'Подготовь XLSX-бюджет с итогами',
         }
         for fmt, prompt in prompts.items():
-            result = self.engine.handle(self.user['id'], prompt)
+            result = self.engine.handle(prompt,generate=fixture)
             self.assertEqual(result.route, fmt, result)
-            self.assertTrue(result.artifact_id)
-            art = self.engine.get_artifact(self.user['id'], result.artifact_id)
-            self.assertTrue(Path(art['storage_path']).is_file())
-            validate_artifact(fmt, Path(art['storage_path']))
+            built = build_artifact(result.spec,Path(self.tmp.name))
+            validate_artifact(fmt,built.path)
+            aid = jobs.publish(self.conn,self.user['id'],'task',self.key,result.spec,built.path.read_bytes())
+            item = jobs.files(self.conn,self.user['id'],aid)[0]
+            self.assertEqual(jobs.download(self.conn,self.user['id'],item),built.path.read_bytes())
 
     def test_idor_blocked(self):
         other = create_user(self.conn, 'other@example.com', 'correct-horse-battery')
-        self.conn.commit()
-        result = self.engine.handle(self.user['id'], 'Создай txt заметку')
-        with self.assertRaises(PermissionError):
-            self.engine.get_artifact(other['id'], result.artifact_id)
+        result = self.engine.handle('Создай txt заметку',generate=fixture)
+        built = build_artifact(result.spec,Path(self.tmp.name))
+        aid = jobs.publish(self.conn,self.user['id'],'task',self.key,result.spec,built.path.read_bytes())
+        with self.assertRaises(jobs.Problem) as failure:
+            jobs.files(self.conn,other['id'],aid)
+        self.assertEqual(failure.exception.status,404)
 
     def test_admin_list_has_no_content_fields(self):
         create_user(self.conn, 'adm@example.com', 'correct-horse-battery', role='admin')
@@ -151,14 +160,15 @@ class Mind094Test(unittest.TestCase):
 
 
 class Migration094Test(unittest.TestCase):
-    def test_migrate_to_v6(self):
+    def test_migrate_through_v6(self):
         with tempfile.TemporaryDirectory() as td:
             path = Path(td) / 'm.db'
             applied = migrations.migrate(path)
             self.assertIn(5, applied)
             self.assertIn(6, applied)
             info = migrations.inspect(path)
-            self.assertEqual(info['version'], 6)
+            self.assertIn(7, applied)
+            self.assertEqual(info['version'], migrations.SCHEMA_VERSION)
             self.assertIn('auth_users', info['tables'])
             self.assertIn('mind_artifacts', info['tables'])
 

@@ -37,7 +37,7 @@ RATE_LIMIT = 12
 RATE_PERIOD = 60
 RATE = defaultdict(deque)
 RATE_LOCK = threading.Lock()
-GENERATION_LOCK = threading.Lock()
+from mind.jobs import generation as GENERATION_LOCK
 ACTIVE = {}                       # request_id -> (username, threading.Event)
 ACTIVE_LOCK = threading.Lock()
 ALLOWED_MODELS = {'llama3.2:1b', 'qwen3:4b'}   # 0.9.2 defaults; installed models are also allowed
@@ -67,10 +67,13 @@ def authorize(header: str | None):
                 session = resolve_access_token(conn, token)
                 if session:
                     user = get_user(conn, session['user_id'])
-                    if user and user['status'] == 'active':
+                    if user and user['status'] == 'active' and not user['must_change']:
+                        api_v3.vault.bind(conn, token, session)
                         return storage_key_for(user['id'])
         except Exception:
             pass
+        if os.getenv('CHELSY_AUTH_MODE', 'own') != 'supabase':
+            return None
         # Legacy Supabase path (migration only)
         try:
             return storage_key(verify(token))
@@ -106,6 +109,10 @@ def permit(username: str, now=None):
         return True
 
 
+def allow_web(username):
+    return not username.startswith('u:') or os.getenv('CHELSY_ALLOW_WEB') == '1'
+
+
 def is_owner(username):
     if username.startswith('u:'):
         try:
@@ -139,9 +146,39 @@ class Handler(BaseHTTPRequestHandler):
     server_version = 'ChelsyPrivateHost/0.9.4'
     sys_version = ''
 
+    timeout = 20
+
     def log_message(self, fmt, *args):
-        # Never log authorization headers, message contents or credentials.
-        print('[Chelsy Host]', self.address_string(), fmt % args, flush=True)
+        pass  # BaseHTTPRequestHandler includes raw query strings.
+
+    def send_response(self, code, message=None):
+        self.started = True
+        super().send_response(code, message)
+        for value in getattr(self, 'cookies', ()):
+            self.send_header('Set-Cookie', value)
+
+    def handle_one_request(self):
+        self.started = False
+        self.cookies = []
+        try:
+            super().handle_one_request()
+        except (BrokenPipeError, ConnectionResetError, TimeoutError):
+            self.close_connection = True
+        except Exception as exc:
+            self.close_connection = True
+            if not self.started:
+                try:
+                    self.reply(503, {'error': 'host_unavailable'})
+                except OSError:
+                    pass
+            try:
+                with core.db() as conn:
+                    conn.execute('INSERT INTO host_error_log(at,code,module,request_id,category,message) VALUES (?,?,?,?,?,?)',
+                                 (api_v3._now(), 'request_failed','http',str(uuid.uuid4()),type(exc).__name__,'Запрос прерван'))
+            except Exception:
+                pass
+        finally:
+            api_v3.vault.current.set(None)
 
     # ---------------------------------------------------------------- helpers
     def _headers(self, status, ctype='application/json; charset=utf-8', length=None):
@@ -151,12 +188,6 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('X-Frame-Options', 'DENY')
         self.send_header('Referrer-Policy', 'no-referrer')
-        # Cabinet may be same-origin; limited CORS when CHELSY_CORS_ORIGIN set
-        origin = os.environ.get('CHELSY_CORS_ORIGIN', '').strip()
-        if origin:
-            self.send_header('Access-Control-Allow-Origin', origin)
-            self.send_header('Access-Control-Allow-Credentials', 'true')
-            self.send_header('Vary', 'Origin')
         if length is not None:
             self.send_header('Content-Length', str(length))
         self.end_headers()
@@ -200,23 +231,12 @@ class Handler(BaseHTTPRequestHandler):
         return {k: v[0] for k, v in parse_qs(urlsplit(self.path).query).items()}
 
     def do_OPTIONS(self):
-        origin = os.environ.get('CHELSY_CORS_ORIGIN', '').strip()
-        self.send_response(204)
-        if origin:
-            self.send_header('Access-Control-Allow-Origin', origin)
-            self.send_header('Access-Control-Allow-Credentials', 'true')
-            self.send_header('Access-Control-Allow-Headers', 'Authorization, Content-Type, X-CSRF-Token')
-            self.send_header('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS')
-        self.end_headers()
+        self.reply(405, {'error':'same_origin_only'})
 
-    # ---------------------------------------------------------------- routing
     def do_GET(self):
         path = urlsplit(self.path).path
-        if api_v3.handle_public(self, 'GET', path):
-            return
         if path.startswith('/api/v3/'):
-            if api_v3.handle_authed(self, 'GET', path):
-                return
+            return api_v3.handle(self, 'GET', path)
         if path == '/api/health':
             # Keep minimal public surface (legacy clients + tests). Details → /api/v3/health
             return self.reply(200, {'service': 'Chelsy AI Host', 'version': VERSION, 'ok': True})
@@ -232,11 +252,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urlsplit(self.path).path
-        if api_v3.handle_public(self, 'POST', path):
-            return
         if path.startswith('/api/v3/'):
-            if api_v3.handle_authed(self, 'POST', path):
-                return
+            return api_v3.handle(self, 'POST', path)
+        if path == '/api/chat' and os.getenv('CHELSY_AUTH_MODE','own') == 'own':
+            return self.reply(426, {'error':'update_required'})
         if path in ('/api/chat', '/api/memory'):
             username = self.user()
             if username:
@@ -252,8 +271,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_DELETE(self):
         path = urlsplit(self.path).path
         if path.startswith('/api/v3/'):
-            if api_v3.handle_authed(self, 'DELETE', path):
-                return
+            return api_v3.handle(self, 'DELETE', path)
         m = re.fullmatch(r'/api/v2/conversations/([0-9a-fA-F-]{36})', path)
         if not m:
             return self.reply(404, {'error': 'Not found'})
@@ -358,10 +376,10 @@ class Handler(BaseHTTPRequestHandler):
                 'service': 'Chelsy AI Host', 'version': VERSION, 'user': username, 'owner': is_owner(username),
                 'ollama': ollama_client.available(), 'models': allowed_models(),
                 'default_model': ollama_client.resolve_model(None, os.environ.get('CHELSY_MODEL') or None),
-                'busy': GENERATION_LOCK.locked(), 'internet': live_tools.internet_available(),
-                'search_configured': SearchManager.configured(), 'knowledge': services()['db'].stats(username),
+                'busy': GENERATION_LOCK.locked(), 'internet': allow_web(username) and live_tools.internet_available(),
+                'search_configured': allow_web(username) and SearchManager.configured(), 'knowledge': services()['db'].stats(username),
                 'legacy_pages': pages, 'legacy_queue': pending,
-                'cloud': 'configured' if sb_config() else 'disabled'})
+                'cloud': 'disabled' if username.startswith('u:') else ('configured' if sb_config() else 'disabled')})
         if path == '/api/v2/models':
             import ollama_client
             return self.reply(200, {'models': allowed_models(), 'recommended': ollama_client.RECOMMENDED,
@@ -382,11 +400,13 @@ class Handler(BaseHTTPRequestHandler):
         if path == '/api/v2/settings':
             from intelligence import ENGINE
             return self.reply(200, {'generation': ENGINE.settings(username),
-                                    'web_search': core.get_setting(username, 'web_search', True),
+                                    'web_search': allow_web(username) and core.get_setting(username, 'web_search', True),
                                     'training_consent': core.get_setting(username, 'training_consent', False)})
         if path == '/api/v2/memory':
             return self.reply(200, {'memory': personal_facts(username)})
         if path == '/api/v2/sync':
+            if username.startswith('u:'):
+                return self.reply(200, {'received':len(core.list_conversations(username)), 'source':'host'})
             return self.legacy_get('/api/sync', username)
         from knowledge import services
         kb = services()
@@ -416,6 +436,9 @@ class Handler(BaseHTTPRequestHandler):
     # ---------------------------------------------------------------- v2 POST
     def v2_post(self, path, username):
         if path == '/api/v2/chat':
+            from mind.jobs import paused
+            if paused.is_set():
+                return self.reply(503, {'error':'maintenance'})
             body = self.body(MAX_CHAT_BODY)
             if body is not None:
                 self.v2_chat(username, body)
@@ -469,6 +492,8 @@ class Handler(BaseHTTPRequestHandler):
         kb = services()
         try:
             if path == '/api/v2/research':
+                if not allow_web(username):
+                    return self.reply(403, {'error': 'web_disabled'})
                 scope = 'shared' if body.get('scope') == 'shared' else username
                 job = kb['scheduler'].submit(username, str(body.get('topic', '')), target_scope=scope,
                                              max_pages=int(body.get('max_pages', 8)), is_owner=is_owner(username),
@@ -516,6 +541,7 @@ class Handler(BaseHTTPRequestHandler):
     # ---------------------------------------------------------------- v2 chat
     def v2_chat(self, username, body):
         from intelligence import ENGINE
+        from mind.jobs import paused
         message = body.get('message', '')
         model = body.get('model') or None
         cid = body.get('conversation_id') or None
@@ -532,16 +558,18 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(400, {'error': 'Invalid attachments'})
         if cid and not core.owns_conversation(username, cid):
             return self.reply(404, {'error': 'Conversation not found'})
-        cid = cid or core.create_conversation(username)
+        truncate_id = None
         regenerate = body.get('regenerate') is True
         edit_id = body.get('edit_message_id')
         if regenerate or edit_id is not None:
+            if not cid:
+                return self.reply(400, {"error": "Conversation required"})
             msgs = core.conversation_messages(username, cid)
             if edit_id is not None:
                 target = next((m for m in msgs if m['id'] == edit_id and m['role'] == 'user'), None)
                 if not target or not message.strip():
                     return self.reply(400, {'error': 'Message to edit not found'})
-                core.truncate_from(username, cid, target['id'])
+                truncate_id = target['id']
                 regenerate = False
             else:
                 last_user = next((m for m in reversed(msgs) if m['role'] == 'user'), None)
@@ -549,22 +577,27 @@ class Handler(BaseHTTPRequestHandler):
                     return self.reply(400, {'error': 'Nothing to regenerate'})
                 later = [m for m in msgs if m['id'] > last_user['id']]
                 if later:
-                    core.truncate_from(username, cid, later[0]['id'])
+                    truncate_id = later[0]['id']
                 message = last_user['content']
         elif not message.strip() and not attachments:
             return self.reply(400, {'error': 'Invalid message'})
         if not permit(username):
             return self.reply(429, {'error': 'Rate limit reached', 'message': 'Слишком много запросов, подожди минуту.'})
-        if not GENERATION_LOCK.acquire(timeout=30):
-            return self.reply(503, {'error': 'Model busy; retry later', 'message': 'Модель занята другим запросом.'})
+        web = body.get('web')
+        web = allow_web(username) and (core.get_setting(username, 'web_search', True) if web is None else bool(web))
         request_id = str(body.get('request_id') or uuid.uuid4())[:64]
         cancel = threading.Event()
-        with ACTIVE_LOCK:
-            ACTIVE[request_id] = (username, cancel)
         stream = body.get('stream') is not False
-        web = body.get('web')
-        web = core.get_setting(username, 'web_search', True) if web is None else bool(web)
+        if not GENERATION_LOCK.acquire(timeout=30):
+            return self.reply(503, {'error': 'Model busy; retry later', 'message': 'Модель занята другим запросом.'})
         try:
+            if paused.is_set():
+                return self.reply(503, {'error': 'maintenance'})
+            cid = cid or core.create_conversation(username)
+            if truncate_id is not None:
+                core.truncate_from(username, cid, truncate_id)
+            with ACTIVE_LOCK:
+                ACTIVE[request_id] = (username, cancel)
             events = ENGINE.respond(message, username, conversation_id=cid, model=model, web_enabled=web,
                                     cancel=cancel, attachments=attachments, regenerate=regenerate)
             if not stream:
@@ -586,6 +619,8 @@ class Handler(BaseHTTPRequestHandler):
                 events.close()
             _background_sync(username, self.token())
         except Exception as exc:
+            if not self.started:
+                return self.reply(503, {'error': 'chat_unavailable'})
             print('[Chat error]', type(exc).__name__, flush=True)
             try:
                 self.wfile.write((json.dumps({'type': 'error', 'message': 'Внутренняя ошибка хоста'}) + '\n').encode())
@@ -609,9 +644,30 @@ def auto_research_loop():
         time.sleep(interval)
 
 
+class HostServer(ThreadingHTTPServer):
+    request_queue_size = 64
+    slots = threading.BoundedSemaphore(48)
+
+    def process_request(self, request, address):
+        if not self.slots.acquire(False):
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, address)
+        except Exception:
+            self.slots.release()
+            raise
+
+    def process_request_thread(self, request, address):
+        try:
+            super().process_request_thread(request, address)
+        finally:
+            self.slots.release()
+
+
 def make_server(port=None):
     port = PORT if port is None else port
-    return ThreadingHTTPServer((BIND, port), Handler)
+    return HostServer((BIND, port), Handler)
 
 
 def serve():
@@ -625,9 +681,9 @@ def serve():
         raise RuntimeError('Configure Supabase Auth before running Chelsy Host. Run ChelsyConfig.')
     if PORT < 1024 or PORT > 65535:
         raise ValueError('Use an unprivileged port between 1024 and 65535')
-    if BIND not in ('127.0.0.1', '::1') and os.environ.get('CHELSY_ALLOW_PUBLIC_BIND') != '1':
+    if BIND not in ('127.0.0.1', '::1') :
         raise RuntimeError(
-            'Публичный bind запрещён без CHELSY_ALLOW_PUBLIC_BIND=1. '
+            'Нужен локальный HTTPS reverse proxy. '
             'Сначала настройте TLS (см. docs/0.9.4/NETWORK_0.9.4_RU.md).'
         )
     import migrations
@@ -636,12 +692,17 @@ def serve():
         from auth import ensure_bootstrap_admins
         with core.db() as conn:
             created = ensure_bootstrap_admins(conn)
+            if conn.execute("SELECT COUNT(*) FROM auth_users WHERE role='admin' AND status='active'").fetchone()[0] != 2:
+                raise RuntimeError('Сначала создайте двух администраторов через setup_host.py')
+        from mind.jobs import recover
+        recover()
         if created:
             print(f'Bootstrap admins created: {len(created)}', flush=True)
     from knowledge import services
-    services()['scheduler'].start(owner_check=is_owner)
-    if os.environ.get('CHELSY_AUTO_CRAWL') == '1':
-        threading.Thread(target=auto_research_loop, daemon=True).start()
+    if auth_mode != 'own' or os.getenv('CHELSY_ALLOW_WEB') == '1':
+        services()['scheduler'].start(owner_check=is_owner)
+        if os.environ.get('CHELSY_AUTO_CRAWL') == '1':
+            threading.Thread(target=auto_research_loop, daemon=True).start()
     print(f'Chelsy AI Host {VERSION} ({auth_mode}) on http://{BIND}:{PORT}', flush=True)
     print('Клиенты: HTTPS-адрес Host + email/пароль (api/v3). Tailscale/Supabase не обязательны.', flush=True)
     try:
@@ -653,11 +714,32 @@ def serve():
         pass
     if BIND in ('127.0.0.1', '::1'):
         print('Локальный bind: для внешнего доступа поставьте reverse-proxy с TLS на этот порт.', flush=True)
-    ThreadingHTTPServer((BIND, PORT), Handler).serve_forever()
+    import signal
+    from mind import jobs
+    with make_server() as server:
+        def stop(*args):
+            jobs.paused.set()
+            threading.Thread(target=server.shutdown,daemon=True).start()
+        signal.signal(signal.SIGTERM,stop)
+        try:
+            server.serve_forever()
+        finally:
+            with ACTIVE_LOCK:
+                for _,cancel in ACTIVE.values():
+                    cancel.set()
+            jobs.shutdown()
 
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    if args == ['--render']:
+        from mind.render import child
+        child()
+        return 0
+    if args == ['--setup-admins']:
+        import setup_host
+        setup_host.main()
+        return 0
     if '--doctor' in args or '--setup-tailscale' in args:
         import host_doctor
         code = host_doctor.setup_tailscale() if '--setup-tailscale' in args else 0

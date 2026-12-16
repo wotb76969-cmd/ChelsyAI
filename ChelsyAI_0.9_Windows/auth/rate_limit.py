@@ -2,6 +2,7 @@
 
 Never permanently lock a victim account from a single attacker IP.
 """
+
 from __future__ import annotations
 
 import threading
@@ -31,11 +32,16 @@ def _prune(q: deque, window: float, now: float) -> None:
 def allow_login_attempt(account_key: str, source: str) -> tuple[bool, float]:
     """Return (allowed, retry_after_seconds)."""
     now = time.monotonic()
-    account_key = (account_key or '').strip().lower() or '_'
-    source = (source or '').strip() or '_'
+    account_key = (account_key or "").strip().lower() or "_"
+    source = (source or "").strip() or "_"
     with _LOCK:
-        aq = _BY_ACCOUNT[account_key]
-        sq = _BY_SOURCE[source]
+        for table, window in ((_BY_ACCOUNT, ACCOUNT_WINDOW), (_BY_SOURCE, SOURCE_WINDOW)):
+            for name in list(table):
+                _prune(table[name], window, now)
+                if not table[name]:
+                    del table[name]
+        aq = _BY_ACCOUNT.get(account_key, deque())
+        sq = _BY_SOURCE.get(source, deque())
         _prune(aq, ACCOUNT_WINDOW, now)
         _prune(sq, SOURCE_WINDOW, now)
         _prune(_GLOBAL, GLOBAL_WINDOW, now)
@@ -53,14 +59,14 @@ def allow_login_attempt(account_key: str, source: str) -> tuple[bool, float]:
 def register_failure(account_key: str, source: str) -> None:
     now = time.monotonic()
     with _LOCK:
-        _BY_ACCOUNT[(account_key or '').strip().lower() or '_'].append(now)
-        _BY_SOURCE[(source or '').strip() or '_'].append(now)
+        _BY_ACCOUNT[(account_key or "").strip().lower() or "_"].append(now)
+        _BY_SOURCE[(source or "").strip() or "_"].append(now)
         _GLOBAL.append(now)
 
 
 def register_success(account_key: str) -> None:
     with _LOCK:
-        _BY_ACCOUNT.pop((account_key or '').strip().lower() or '_', None)
+        _BY_ACCOUNT.pop((account_key or "").strip().lower() or "_", None)
 
 
 def reset_for_tests() -> None:

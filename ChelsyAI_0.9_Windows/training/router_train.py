@@ -41,6 +41,12 @@ def train(epochs: int = 8, lr: float = 0.35) -> dict:
     train_rows = load_jsonl(DATA / 'router_train_v1.jsonl')
     val_rows = load_jsonl(DATA / 'router_val_v1.jsonl')
     test_rows = load_jsonl(DATA / 'router_test_v1.jsonl')
+    from training.acceptance import cases
+    canonical = lambda t:t.casefold().removeprefix('нужно: ').removesuffix(' пожалуйста').strip()
+    splits = [{canonical(row['text']) for row in rows} for rows in (train_rows,val_rows,test_rows)]
+    splits.append({canonical(r['message']) for r in cases()})
+    if any(left & right for i,left in enumerate(splits) for right in splits[i+1:]):
+        raise ValueError('Dataset overlap')
     bias = {r: 0.0 for r in ROUTES}
     weights = {r: defaultdict(float) for r in ROUTES}
 
@@ -95,10 +101,13 @@ def train(epochs: int = 8, lr: float = 0.35) -> dict:
             'test': file_sha(DATA / 'router_test_v1.jsonl'),
         },
     }
+    (DATA/'ROUTER_DATASET_MANIFEST.json').write_text(json.dumps(dict(name='router_tasks_v1',
+        seed=SEED,sha256=payload['dataset_sha256'],counts=dict(train=len(train_rows),val=len(val_rows),test=len(test_rows)),
+        license='synthetic-internal',personal_data=False),indent=2),encoding='utf8')
     out = DATA / 'router_weights_v1.json'
     TaskRouter(payload).save(out)
     (DATA / 'router_train_report.json').write_text(
-        json.dumps(payload['metrics'] | {'weights_path': str(out), 'weights_sha256': file_sha(out)},
+        json.dumps(payload['metrics'] | {'weights_path': out.name, 'weights_sha256': file_sha(out)},
                    ensure_ascii=False, indent=2),
         encoding='utf-8',
     )

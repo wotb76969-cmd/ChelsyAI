@@ -779,14 +779,14 @@
   "seed": 42,
   "metrics": {
     "train_acc": 1.0,
-    "val_acc": 1.0,
-    "test_acc": 1.0,
+    "val_acc": 0.8571,
+    "test_acc": 0.7143,
     "epochs": 8,
     "lr": 0.35
   },
   "dataset_sha256": {
     "train": "3b6e63069a763bf58767ce854b992776b439254f6981bc9d41edb1c6cb37f969",
-    "val": "344ba6698be1a883786856b34038b1dace704c2cd4d9dd5a2b78d41c75b2724f",
-    "test": "24d28832ea0d78222a9cd080e30cc60d70d69383f20a676cdbceb305ea087cb0"
+    "val": "5d137c83d895b701e384c3f95dede8292c07390bbb89e08c15b85eace533753a",
+    "test": "2b49a754a6ce30e26f641d0152d3215376055943c7831c48de5a927be0d09ea0"
   }
 }

@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <!-- The only permission: HTTPS to Supabase Auth and to your Chelsy Host (Tailscale). -->
+    <!-- The only permission: HTTPS to your Chelsy Host. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
