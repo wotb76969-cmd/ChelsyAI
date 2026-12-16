@@ -30,6 +30,8 @@ def collect_pairs(usernames=None):
     users = usernames if usernames is not None else consenting_users()
     pairs = []
     for username in users:
+        if username.startswith(('u:', 'sb:')):
+            continue
         if core.get_setting(username, 'training_consent', False) is not True:
             continue
         with core.DB_LOCK, core.db() as conn:

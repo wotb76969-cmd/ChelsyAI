@@ -15,8 +15,6 @@
   <script defer src="assets/cabinet.js"></script>
 </head>
 <body class="page-cabinet">
-  <div class="ambient ambient-one" aria-hidden="true"></div>
-  <div class="ambient ambient-two" aria-hidden="true"></div>
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="index.html" class="logo" aria-label="Chelsy Group — главная">
@@ -29,12 +27,13 @@
         <a href="account.html" class="nav-link is-active">Кабинет</a>
       </nav>
       <div class="header-actions">
-        <a class="header-login" href="login.html">Войти</a>
+        <a class="header-login" href="history.html">История</a>
         <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Открыть меню" aria-controls="mobile-nav" aria-expanded="false">
           <span class="sr-only">Меню</span>☰
         </button>
       </div>
     </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Меню" hidden><a href="index.html">Главная</a><a href="history.html">История</a></nav>
   </header>
   <main id="main" class="cabinet-layout">
     <aside class="cabinet-nav" aria-label="Разделы кабинета">
@@ -54,7 +53,7 @@
           <h1>Обзор</h1>
           <p class="hero-lead">Состояние Host, квоты и ваши задачи. Недоступность Host не означает удаление истории.</p>
           <div id="cabinet-overview" class="form-card"></div>
-          <div class="account-details" style="margin-top:1rem">
+          <div class="account-details" >
             <div><span>Имя</span><strong id="account-name">—</strong></div>
             <div><span>Email</span><strong id="account-email">—</strong></div>
             <div><span>Тариф анкеты</span><strong id="account-plan">—</strong></div>
@@ -63,30 +62,36 @@
         </div>
         <div class="cabinet-panel" id="panel-profile" hidden>
           <h2>Профиль</h2>
-          <form id="profile-form" class="form-card">
+          <form method="post" id="avatar-form" class="form-card">
+            <img id="avatar" width="72" height="72" alt="Мой аватар" hidden>
+            <label>Аватар до 1 МБ, PNG, JPEG или WebP<input type="file" id="avatar-input" accept="image/png,image/jpeg,image/webp" required></label>
+            <button type="submit" class="btn btn-secondary">Загрузить</button>
+          </form>
+          <form method="post" id="profile-form" class="form-card">
             <label>Отображаемое имя <input name="display_name" maxlength="80" autocomplete="nickname"></label>
             <label>Язык
               <select name="locale"><option value="ru">Русский</option><option value="en">English</option></select>
             </label>
             <label>Часовой пояс <input name="timezone" maxlength="64" placeholder="UTC"></label>
-            <p class="form-microcopy">Аватар: только PNG/JPEG/WebP без EXIF, без SVG. Загрузка через Host API.</p>
+
             <button type="submit" class="btn btn-primary">Сохранить</button>
             <p class="auth-message" id="profile-status" role="status"></p>
           </form>
         </div>
         <div class="cabinet-panel" id="panel-security" hidden>
           <h2>Вход и безопасность</h2>
-          <form id="password-form" class="form-card">
+          <form method="post" id="password-form" class="form-card">
             <h3>Смена пароля</h3>
             <label>Текущий пароль <input type="password" name="current_password" autocomplete="current-password" required minlength="15"></label>
             <label>Новый пароль (≥15) <input type="password" name="new_password" autocomplete="new-password" required minlength="15" maxlength="128"></label>
-            <button type="submit" class="btn btn-primary">Сменить пароль</button>
+            <button type="submit" class="btn btn-primary">Сменить пароль и выйти на всех устройствах</button>
             <p class="auth-message" id="password-status" role="status"></p>
           </form>
-          <form id="email-form" class="form-card">
+          <form method="post" hidden id="email-form" class="form-card">
             <h3>Смена email</h3>
             <label>Пароль <input type="password" name="password" autocomplete="current-password" required></label>
             <label>Новый email <input type="email" name="new_email" autocomplete="email" required></label>
+            <label id="code-label" hidden>Код из письма<input name="code" autocomplete="one-time-code"></label>
             <button type="submit" class="btn btn-secondary">Сменить email</button>
             <p class="auth-message" id="email-status" role="status"></p>
           </form>
@@ -98,9 +103,15 @@
         </div>
         <div class="cabinet-panel" id="panel-memory" hidden>
           <h2>Мои диалоги и память</h2>
-          <p>Поиск, избранное, экспорт и удаление выполняются через клиенты Chelsy и Host API. Здесь — переключатель памяти.</p>
+          <p>Сохраните сведения, которые Челси может использовать в ответах.</p>
           <label class="form-card"><input type="checkbox" id="memory-enabled"> Использовать личную память в ответах</label>
-          <p><a class="btn btn-secondary" href="history.html">История (если доступна)</a></p>
+          <form method="post" class="form-card" id="fact-form">
+            <label>Название<input name="key" maxlength="128" required></label>
+            <label>Значение<input name="value" maxlength="2000" required></label>
+            <button type="submit" class="btn btn-secondary">Запомнить</button>
+            <div id="facts"></div>
+          </form>
+          <p><a class="btn btn-secondary" href="history.html">Открыть историю</a></p>
         </div>
         <div class="cabinet-panel" id="panel-files" hidden>
           <h2>Мои файлы</h2>
@@ -108,25 +119,27 @@
         </div>
         <div class="cabinet-panel" id="panel-tasks" hidden>
           <h2>Мои задачи</h2>
-          <p class="form-microcopy">Очередь и прогресс генерации документов отображаются после запуска задач в клиенте / Mind API.</p>
+          <form method="post" class="form-card" id="task-form">
+            <label>Запрос для Челси<textarea rows="4" id="prompt" required maxlength="8000" placeholder="Например, создай DOCX на три страницы о солнечной энергии"></textarea></label>
+            <button type="submit" class="btn btn-primary">Запустить</button>
+          </form>
           <div id="tasks-list" class="form-card">Нет данных очереди в этой сессии.</div>
         </div>
         <div class="cabinet-panel" id="panel-privacy" hidden>
           <h2>Данные и приватность</h2>
           <ul class="form-card">
             <li>Частные диалоги не используются для обучения общей модели.</li>
-            <li>Экспорт и удаление аккаунта — через запрос администратору Host по политике хранения (до 72 ч в рабочих хранилищах).</li>
+            <li>Выгрузка включает профиль, до 100 фактов и 500 диалогов по 400 последних сообщений. Документы скачиваются отдельно.</li>
+            <li>Host обрабатывает запросы в открытом виде. При утрате пароля доступ к зашифрованным данным может быть потерян.</li>
+            <li><button class="btn btn-secondary" id="export">Скачать JSON</button>
+            <button class="btn btn-secondary" id="delete-account">Запросить удаление аккаунта</button><span id="deletion-state"></span></li>
             <li>Администраторы не читают ваши чаты, файлы и память.</li>
           </ul>
         </div>
         <div class="cabinet-panel" id="panel-settings" hidden>
           <h2>Настройки</h2>
-          <p class="form-microcopy">Показываются только реально поддерживаемые возможности Host 0.9.4.</p>
-          <ul class="form-card">
-            <li>Тема: тёмная (фирменная)</li>
-            <li>Уведомления: через клиентские приложения</li>
-            <li>Параметры ответа: в Desktop / Windows Client / Android</li>
-          </ul>
+          <label class="form-card"><input type="checkbox" id="density"> Компактный вид на этом устройстве</label>
+          <p>Язык и часовой пояс можно изменить в профиле.</p>
         </div>
         <div class="account-actions">
           <button id="signout-button" class="btn btn-primary">Выйти</button>

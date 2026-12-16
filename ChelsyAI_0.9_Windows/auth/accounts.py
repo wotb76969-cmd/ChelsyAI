@@ -36,7 +36,7 @@ def create_user(conn: sqlite3.Connection, email: str, password: str, *,
                 display_name: str = '', role: str = 'user',
                 created_by: str = 'self') -> dict:
     email = _norm_email(email)
-    if not EMAIL_RE.match(email):
+    if len(email) > 254 or not EMAIL_RE.fullmatch(email):
         raise AuthError('Некорректный email')
     try:
         validate_password_policy(password)
@@ -73,6 +73,14 @@ def create_user(conn: sqlite3.Connection, email: str, password: str, *,
     return {'id': user_id, 'email': email, 'role': role, 'display_name': display_name}
 
 
+from functools import lru_cache
+
+
+@lru_cache(maxsize=1)
+def _dummy_hash():
+    return hash_password(str(uuid.uuid4()))
+
+
 def authenticate_user(conn: sqlite3.Connection, email: str, password: str, *,
                       source: str = '') -> dict:
     email_n = _norm_email(email)
@@ -88,13 +96,11 @@ def authenticate_user(conn: sqlite3.Connection, email: str, password: str, *,
         (email_n,),
     ).fetchone()
     # Constant-ish failure path
-    if not row or row[4] in ('deleted', 'disabled'):
+    if not row or row[4] != 'active':
+        verify_password(_dummy_hash(), password)
         rate_limit.register_failure(email_n, source)
         raise AuthError('Неверный email или пароль')
     user_id, email_db, pwd_hash, role, status, display_name, key_wrap = row
-    if status == 'blocked':
-        rate_limit.register_failure(email_n, source)
-        raise AuthError('Неверный email или пароль')
     if not verify_password(pwd_hash, password):
         rate_limit.register_failure(email_n, source)
         raise AuthError('Неверный email или пароль')
@@ -107,6 +113,7 @@ def authenticate_user(conn: sqlite3.Connection, email: str, password: str, *,
     return {
         'id': user_id,
         'email': email_db,
+        '_verified_hash': pwd_hash,
         'role': role,
         'display_name': display_name,
         'is_admin': role == 'admin',
@@ -117,7 +124,7 @@ def authenticate_user(conn: sqlite3.Connection, email: str, password: str, *,
 def get_user(conn: sqlite3.Connection, user_id: str) -> dict | None:
     row = conn.execute(
         '''SELECT id, email, role, status, display_name, created, updated, email_verified,
-                  locale, timezone, memory_enabled, avatar_path, quota_mb_used, quota_mb_limit
+                  locale, timezone, memory_enabled, avatar_path, quota_mb_used, quota_mb_limit, must_change, deletion_requested
            FROM auth_users WHERE id=?''',
         (user_id,),
     ).fetchone()
@@ -129,7 +136,7 @@ def get_user(conn: sqlite3.Connection, user_id: str) -> dict | None:
         'email_verified': bool(row[7]), 'locale': row[8], 'timezone': row[9],
         'memory_enabled': bool(row[10]), 'avatar_path': row[11] or '',
         'quota_mb_used': row[12] or 0, 'quota_mb_limit': row[13] or 512,
-        'is_admin': row[2] == 'admin',
+        'is_admin': row[2] == 'admin', 'must_change': bool(row[14]), 'deletion_requested': row[15],
         'storage_key': storage_key_for(row[0]),
     }
 
@@ -161,12 +168,12 @@ def list_users_admin(conn: sqlite3.Connection, limit: int = 500) -> list[dict]:
 
 def set_user_status(conn: sqlite3.Connection, actor_id: str, user_id: str,
                     status: str, reason: str = '') -> None:
-    if status not in ('active', 'blocked', 'disabled', 'deleted'):
+    if not is_admin(conn, actor_id) or status not in ('active', 'blocked', 'disabled'):
         raise AuthError('Недопустимый статус')
     target = get_user(conn, user_id)
     if not target:
         raise AuthError('Пользователь не найден')
-    if target['role'] == 'admin' and status in ('blocked', 'deleted', 'disabled'):
+    if target['role'] == 'admin':
         # dual confirmation needed for removing admin — soft guard
         raise AuthError('Смена статуса администратора требует совместного подтверждения')
     conn.execute(
@@ -191,6 +198,8 @@ def change_password(conn: sqlite3.Connection, user_id: str, current: str, new: s
         validate_password_policy(new)
     except PasswordError as exc:
         raise AuthError(str(exc)) from exc
+    if current == new:
+        raise AuthError('Выберите другой пароль')
     # Re-wrap content key with new password (need unwrap with old)
     from .crypto_keys import unwrap_user_key, wrap_user_key
     try:
@@ -198,10 +207,14 @@ def change_password(conn: sqlite3.Connection, user_id: str, current: str, new: s
         wrapped = wrap_user_key(key, new)
     except Exception as exc:
         raise AuthError('Не удалось обновить защиту ключа') from exc
-    conn.execute(
-        'UPDATE auth_users SET password_hash=?, key_wrap_json=?, updated=? WHERE id=?',
-        (hash_password(new), json.dumps(wrapped), _now(), user_id),
+    cur = conn.execute(
+        'UPDATE auth_users SET password_hash=?, key_wrap_json=?, must_change=0, updated=? WHERE id=? AND password_hash=?',
+        (hash_password(new), json.dumps(wrapped), _now(), user_id, row[0]),
     )
+    if not cur.rowcount:
+        raise AuthError('Войдите заново')
+    conn.execute('UPDATE auth_sessions SET revoked=1 WHERE user_id=?', (user_id,))
+    conn.execute('DELETE FROM email_challenges WHERE user_id=?', (user_id,))
 
 
 def change_email(conn: sqlite3.Connection, user_id: str, password: str, new_email: str) -> None:
@@ -222,28 +235,28 @@ def change_email(conn: sqlite3.Connection, user_id: str, password: str, new_emai
 
 
 def ensure_bootstrap_admins(conn: sqlite3.Connection) -> list[str]:
-    """Create up to two admin accounts from env CHELSY_ADMIN_EMAILS + CHELSY_ADMIN_PASSWORD.
-
-    Existing users are never auto-promoted from legacy owner accounts (MIG-01).
-    """
-    emails = [e.strip().lower() for e in os.environ.get('CHELSY_ADMIN_EMAILS', '').split(',') if e.strip()]
-    password = os.environ.get('CHELSY_ADMIN_PASSWORD', '')
-    created = []
-    if not emails or not password:
-        return created
-    if len(emails) > MAX_ADMINS:
-        emails = emails[:MAX_ADMINS]
-    for email in emails:
-        row = conn.execute('SELECT id, role FROM auth_users WHERE email=?', (email,)).fetchone()
-        if row:
-            continue
-        try:
-            user = create_user(conn, email, password, display_name='Admin', role='admin',
-                               created_by='bootstrap')
-            created.append(user['id'])
-        except (AuthError, PasswordError):
-            continue
-    return created
+    """Local initial setup only. Both administrators or neither."""
+    if not conn.in_transaction:
+        conn.execute('BEGIN IMMEDIATE')
+    count, = conn.execute("SELECT COUNT(*) FROM auth_users WHERE role='admin' AND status='active'").fetchone()
+    if count == 2:
+        return []
+    emails = [_norm_email(v) for v in os.environ.get('CHELSY_ADMIN_EMAILS', '').split(',')]
+    passwords = [os.environ.get(f'CHELSY_ADMIN_PASSWORD_{i}', '') for i in (1, 2)]
+    if not count and emails == ['']:
+        return []
+    if count or len(emails) != 2 or len(set(emails)) != 2 or len(set(passwords)) != 2:
+        raise AuthError('Нужны два новых адреса и два разных пароля')
+    conn.execute('SAVEPOINT bootstrap')
+    try:
+        ids = [create_user(conn, e, p, role='admin', created_by='bootstrap')['id']
+               for e, p in zip(emails, passwords)]
+        conn.execute('RELEASE bootstrap')
+        return ids
+    except Exception:
+        conn.execute('ROLLBACK TO bootstrap')
+        conn.execute('RELEASE bootstrap')
+        raise
 
 
 def update_profile(conn: sqlite3.Connection, user_id: str, **fields) -> dict:

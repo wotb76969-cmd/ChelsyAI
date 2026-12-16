@@ -102,6 +102,12 @@ class TaskRouter:
         probs = {k: exps[k] / total for k in scores}
         best = max(probs, key=probs.get)
         intent = analyze(text)
+        if intent.format:
+            best = intent.format
+        elif intent.result_type == 'research':
+            best = 'research'
+        elif best not in ('chat','research') and probs[best] < 0.80:
+            best = 'chat'
         return RouterDecision(
             route=best, confidence=float(probs[best]), scores=probs,
             intent_hint=intent.result_type,

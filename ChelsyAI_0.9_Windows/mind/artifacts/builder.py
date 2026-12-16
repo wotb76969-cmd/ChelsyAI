@@ -45,7 +45,9 @@ MIME = {
 
 def safe_filename(title: str, ext: str) -> str:
     base = DANGEROUS_NAME.sub('_', (title or 'document').strip())[:80] or 'document'
-    base = base.replace('..', '_')
+    base = re.sub(r'[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]', '_', base).replace('..', '_').strip('. ') or 'document'
+    if re.fullmatch(r'(?i)(con|prn|aux|nul|com[0-9]|lpt[0-9])',base.split('.')[0]):
+        base = '_' + base
     return f'{base}.{ext}'
 
 
@@ -81,7 +83,9 @@ def _write_docx(spec: ArtifactSpec, path: Path) -> None:
     from docx.oxml.ns import qn
     doc = Document()
     doc.add_heading(spec.title, level=0)
-    for sec in spec.sections:
+    for index, sec in enumerate(spec.sections):
+        if index:
+            doc.add_page_break()
         if sec.get('heading'):
             doc.add_heading(sec['heading'], level=1)
         for p in sec.get('paragraphs') or []:
@@ -123,7 +127,9 @@ def _write_pdf(spec: ArtifactSpec, path: Path) -> None:
             pdf.add_font('Chelsy', '', str(cand))
             unicode_ok = True
             break
-    font = 'Chelsy' if unicode_ok else 'Helvetica'
+    if not unicode_ok:
+        raise ValueError('Missing Unicode font')
+    font = 'Chelsy'
 
     def _txt(s: str) -> str:
         if unicode_ok:
@@ -137,7 +143,9 @@ def _write_pdf(spec: ArtifactSpec, path: Path) -> None:
 
     write(spec.title, size=14, h=8)
     pdf.ln(4)
-    for sec in spec.sections:
+    for index, sec in enumerate(spec.sections):
+        if index:
+            pdf.add_page()
         if sec.get('heading'):
             write(sec['heading'], size=12, h=7)
         for p in sec.get('paragraphs') or []:
@@ -193,18 +201,8 @@ def _write_pptx(spec: ArtifactSpec, path: Path) -> None:
         if notes:
             slide.notes_slide.notes_text_frame.text = str(notes)
     if spec.sources:
-        layout = prs.slide_layouts[1] if len(prs.slide_layouts) > 1 else prs.slide_layouts[0]
-        slide = prs.slides.add_slide(layout)
-        if slide.shapes.title:
-            slide.shapes.title.text = 'Источники' if spec.language == 'ru' else 'Sources'
-        for shape in slide.placeholders:
-            if shape.placeholder_format.idx == 1:
-                tf = shape.text_frame
-                tf.clear()
-                for i, s in enumerate(spec.sources):
-                    p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-                    p.text = str(s)
-                break
+        notes = slide.notes_slide.notes_text_frame
+        notes.text += '\n' + '\n'.join(spec.sources)
     prs.save(path)
 
 
@@ -214,52 +212,36 @@ def _write_xlsx(spec: ArtifactSpec, path: Path) -> None:
     wb = Workbook()
     ws = wb.active
     ws.title = (spec.sheet_name or 'Данные')[:31]
-    tables = spec.tables or []
-    if not tables:
-        # default two-column content dump
-        ws.append(['Раздел', 'Содержание'])
-        ws['A1'].font = Font(bold=True)
-        ws['B1'].font = Font(bold=True)
-        for sec in spec.sections:
-            text = ' '.join(sec.get('paragraphs') or sec.get('bullets') or [])
-            ws.append([sec.get('heading') or '', text])
-    else:
-        for t_i, table in enumerate(tables):
-            if t_i > 0:
-                ws = wb.create_sheet(title=f'Лист{t_i + 1}'[:31])
-            headers = table.get('headers') or []
-            rows = table.get('rows') or []
-            if headers:
-                ws.append([str(h) for h in headers])
-                for cell in ws[1]:
-                    cell.font = Font(bold=True)
-            for row in rows:
-                # Treat formula-like cells as text unless explicitly marked safe
-                out = []
-                for cell in row:
-                    s = str(cell)
-                    if s.startswith('=') and not table.get('allow_formulas'):
-                        s = "'" + s  # force text
-                    out.append(s if not table.get('allow_formulas') else cell)
-                ws.append(out)
-            # Safe SUM example only when requested
-            if table.get('add_total') and headers:
-                col = len(headers)
-                start = 2
-                end = 1 + len(rows)
-                # verified simple SUM only
-                formula = f'=SUM({chr(64 + col)}{start}:{chr(64 + col)}{end})'
-                total_row = [''] * (col - 1) + ['Итого', formula]
-                if col == 1:
-                    total_row = [formula]
-                elif col == 2:
-                    total_row = ['Итого', formula]
-                ws.append(total_row[:col])
+    from openpyxl.utils import get_column_letter
+    from openpyxl.styles import PatternFill
+
+    def append(sheet, row):
+        sheet.append(row)
+        for cell in sheet[sheet.max_row]:
+            if isinstance(cell.value, str):
+                cell.data_type = 's'
+
+    for i, t in enumerate(spec.tables or []):
+        if i:
+            ws = wb.create_sheet('Data ' + str(i+1))
+        headers, rows = t['headers'], t['rows']
+        append(ws,headers)
+        ws.freeze_panes = 'A2'
+        for cell in ws[1]:
+            cell.font = Font(bold=True, color='FFFFFF')
+            cell.fill = PatternFill('solid', fgColor='243253')
+            ws.column_dimensions[cell.column_letter].width = 28
+        for row in rows:
+            append(ws,row)
+        if t.get('add_total') and rows:
+            col = get_column_letter(len(headers))
+            if len(headers)>1:
+                ws.cell(len(rows)+2,1,'Итого' if spec.language=='ru' else 'Total')
+            ws.cell(len(rows)+2,len(headers),f'=SUM({col}2:{col}{len(rows)+1})')
     if spec.sources:
-        src = wb.create_sheet('Источники')
-        src.append(['Источник'])
-        for s in spec.sources:
-            src.append([str(s)])
+        src = wb.create_sheet('Sources')
+        for source in spec.sources:
+            append(src,[source])
     wb.save(path)
 
 
@@ -282,10 +264,12 @@ def build_artifact(spec: ArtifactSpec, dest_dir: Path, *, basename: str | None =
     filename = safe_filename(basename or spec.title, spec.format)
     tmp_path = tmp_dir / filename
     final_path = dest_dir / filename
-    WRITERS[spec.format](spec, tmp_path)
-    # Atomic publish after validation
-    validate_artifact(spec.format, tmp_path)
-    tmp_path.replace(final_path)
+    try:
+        WRITERS[spec.format](spec, tmp_path)
+        validate_artifact(spec.format, tmp_path)
+        tmp_path.replace(final_path)
+    finally:
+        tmp_path.unlink(missing_ok=True)
     digest = _sha256(final_path)
     return BuiltArtifact(
         format=spec.format, mime=MIME[spec.format], filename=filename,
@@ -297,32 +281,58 @@ def validate_artifact(fmt: str, path: Path) -> None:
     path = Path(path)
     if not path.is_file() or path.stat().st_size <= 0:
         raise ValueError('Файл пуст или отсутствует')
+    if path.stat().st_size > 25*1024*1024 or path.suffix.lower() != '.'+fmt:
+        raise ValueError('Invalid size or extension')
     if fmt == 'txt':
         text = path.read_text(encoding='utf-8')
         if not text.strip():
             raise ValueError('Пустой TXT')
         return
     if fmt in ('docx', 'pptx', 'xlsx'):
-        # OOXML must be a valid zip
-        with zipfile.ZipFile(path, 'r') as zf:
-            names = zf.namelist()
-            if '[Content_Types].xml' not in names:
-                raise ValueError(f'Повреждённый {fmt.upper()}')
-            # Reject embedded macros / OLE
+        from defusedxml.ElementTree import fromstring
+        roots = {'docx':'word/document.xml','xlsx':'xl/workbook.xml','pptx':'ppt/presentation.xml'}
+        with zipfile.ZipFile(path) as z:
+            names = z.namelist()
+            if roots[fmt] not in names or '[Content_Types].xml' not in names or len(set(names)) != len(names):
+                raise ValueError('Invalid Office package')
+            if len(names)>1024 or sum(i.file_size for i in z.infolist()) > 40*1024*1024:
+                raise ValueError('Expanded size limit')
             for n in names:
-                lower = n.lower()
-                if lower.endswith('.bin') and 'vba' in lower:
-                    raise ValueError('Макросы запрещены')
-                if 'activex' in lower:
-                    raise ValueError('ActiveX запрещён')
+                # Fixed printer defaults in the python-pptx template only.
+                if n == 'ppt/printerSettings/printerSettings1.bin' and hashlib.sha256(z.read(n)).hexdigest() == 'd7768f87e07d29634782e448ece1cddd05a52b9499254222b1190bc8f6dc579e':
+                    continue
+                if n.startswith('/') or '\\' in n or '..' in n.split('/') or ':' in n or any(
+                        t in n.lower() for t in ('.bin','activex','embedding','externallink','vba','connections','oleobject')):
+                    raise ValueError('Unsafe part '+n)
+                if n.endswith(('.xml','.rels')):
+                    root = fromstring(z.read(n),forbid_dtd=True)
+                    for tag in root.iter():
+                        if tag.get('TargetMode','').lower() == 'external' or 'macroenabled' in tag.get('ContentType','').lower():
+                            raise ValueError('External content')
+                        name = tag.tag.split('}')[-1]
+                        if name in ('instrText','fldSimple','ddeLink','oleLink','externalReference'):
+                            raise ValueError('Active field')
+                        if name == 'f' and not re.fullmatch(r'SUM\(([A-Z]{1,3})2:\1[0-9]{1,5}\)',tag.text or ''):
+                            raise ValueError('Unsafe formula')
+        if fmt == 'docx':
+            from docx import Document
+            Document(path)
+        elif fmt == 'pptx':
+            from pptx import Presentation
+            if not len(Presentation(path).slides):
+                raise ValueError('No slides')
+        else:
+            from openpyxl import load_workbook
+            load_workbook(path).close()
         return
     if fmt == 'pdf':
-        data = path.read_bytes()[:8]
-        if not data.startswith(b'%PDF'):
-            raise ValueError('Некорректный PDF')
-        # Extractable text check — basic
-        raw = path.read_bytes()
-        if b'/JavaScript' in raw or b'/JS' in raw:
-            raise ValueError('PDF с JavaScript запрещён')
+        from pypdf import PdfReader
+        pdf = PdfReader(str(path),strict=True)
+        if isinstance(pdf.root_object.get('/OpenAction'),dict):
+            raise ValueError('Active action')
+        if pdf.is_encrypted or not pdf.pages or not all(p.extract_text().strip() for p in pdf.pages):
+            raise ValueError('Missing page text')
+        if any(tag in path.read_bytes() for tag in (b'/JavaScript',b'/JS ',b'/Launch',b'/EmbeddedFile')):
+            raise ValueError('Active PDF')
         return
-    raise ValueError('Неизвестный формат')
+    raise ValueError('Unknown format')

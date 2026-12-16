@@ -1,7 +1,9 @@
 """Opaque access/refresh sessions stored on Host (SEC-02)."""
 from __future__ import annotations
 
+import os
 import hashlib
+from .vault import envelope
 import json
 import sqlite3
 import time
@@ -9,9 +11,9 @@ from datetime import datetime, timezone
 
 from .passwords import new_token
 
-ACCESS_TTL_SEC = 10 * 60          # 10 minutes
-REFRESH_TTL_SEC = 30 * 24 * 3600  # 30 days
-ADMIN_IDLE_TTL_SEC = 15 * 60      # 15 minutes idle for admin sessions
+ACCESS_TTL_SEC = int(os.getenv("CHELSY_ACCESS_SEC", "600"))          # 10 minutes
+REFRESH_TTL_SEC = min(2592000, int(os.getenv("CHELSY_REFRESH_SEC", "2592000")))  # 30 days
+ADMIN_IDLE_TTL_SEC = int(os.getenv("CHELSY_ADMIN_IDLE_SEC", "900"))      # 15 minutes idle for admin sessions
 
 
 def _now() -> str:
@@ -24,7 +26,7 @@ def _hash(token: str) -> str:
 
 def create_session(conn: sqlite3.Connection, user_id: str, *,
                    is_admin: bool = False, device_label: str = '',
-                   user_agent: str = '', source_ip: str = '') -> dict:
+                   user_agent: str = '', source_ip: str = '', key=None) -> dict:
     access = new_token(24)
     refresh = new_token(32)
     now = time.time()
@@ -40,6 +42,8 @@ def create_session(conn: sqlite3.Connection, user_id: str, *,
          _now(), _now(), device_label[:120], user_agent[:240], source_ip[:64],
          1 if is_admin else 0),
     )
+    if key is not None:
+        _store_wraps(conn, sid, access, refresh, key)
     return {
         'session_id': sid,
         'access_token': access,
@@ -75,53 +79,46 @@ def resolve_access_token(conn: sqlite3.Connection, token: str) -> dict | None:
         if now - last > ADMIN_IDLE_TTL_SEC:
             conn.execute('UPDATE auth_sessions SET revoked=1 WHERE id=?', (sid,))
             return None
-    conn.execute('UPDATE auth_sessions SET last_seen=? WHERE id=?', (_now(), sid))
+    if not conn.execute('UPDATE auth_sessions SET last_seen=? WHERE id=? AND revoked=0 AND access_hash=?', (_now(), sid, _hash(token))).rowcount:
+        return None
     return {'session_id': sid, 'user_id': user_id, 'is_admin': bool(is_admin)}
 
 
+def _store_wraps(conn, sid, access, refresh, key):
+    conn.execute("UPDATE auth_sessions SET access_wrap=?, refresh_wrap=? WHERE id=?",
+                 (envelope(access, sid, key), envelope(refresh, sid, key), sid))
+
+
 def refresh_session(conn: sqlite3.Connection, refresh_token: str) -> dict:
-    """Rotate refresh token; reuse detection revokes the family."""
-    if not refresh_token:
+    if not isinstance(refresh_token, str) or not 20 <= len(refresh_token) <= 200:
         raise ValueError('invalid_refresh')
-    h = _hash(refresh_token)
-    row = conn.execute(
-        '''SELECT id, user_id, refresh_expires, refresh_hash, is_admin, revoked, refresh_family
-           FROM auth_sessions WHERE refresh_hash=? OR previous_refresh_hash=?''',
-        (h, h),
-    ).fetchone()
+    if not conn.in_transaction:
+        conn.execute('BEGIN IMMEDIATE')
+    h, now = _hash(refresh_token), time.time()
+    conn.execute('DELETE FROM spent_refresh WHERE expires<=?', (now,))
+    previous = conn.execute('SELECT session_id FROM spent_refresh WHERE hash=?', (h,)).fetchone()
+    if previous:
+        conn.execute('UPDATE auth_sessions SET revoked=1 WHERE id=?', previous)
+        raise ValueError('refresh_reuse')
+    row = conn.execute("""SELECT s.id,s.user_id,s.refresh_expires,s.last_seen,s.is_admin,s.refresh_wrap
+        FROM auth_sessions s JOIN auth_users u ON u.id=s.user_id
+        WHERE refresh_hash=? AND revoked=0 AND refresh_expires>? AND u.status='active'""", (h, now)).fetchone()
     if not row:
         raise ValueError('invalid_refresh')
-    sid, user_id, refresh_exp, current_hash, is_admin, revoked, family = row
-    if revoked or time.time() > float(refresh_exp):
+    sid, uid, exp, last, admin, blob = row
+    if admin and now - datetime.fromisoformat(last).timestamp() > ADMIN_IDLE_TTL_SEC:
+        revoke_session(conn, sid, uid)
         raise ValueError('invalid_refresh')
-    # Reuse of an already-rotated token → revoke family
-    if h != current_hash:
-        conn.execute(
-            'UPDATE auth_sessions SET revoked=1 WHERE user_id=? AND (id=? OR refresh_family=?)',
-            (user_id, sid, family or sid),
-        )
-        raise ValueError('refresh_reuse')
-    access = new_token(24)
-    new_refresh = new_token(32)
-    now = time.time()
-    family = family or sid
-    conn.execute(
-        '''UPDATE auth_sessions SET access_hash=?, previous_refresh_hash=refresh_hash,
-           refresh_hash=?, access_expires=?, refresh_expires=?, last_seen=?, refresh_family=?
-           WHERE id=?''',
-        (_hash(access), _hash(new_refresh), now + ACCESS_TTL_SEC, now + REFRESH_TTL_SEC,
-         _now(), family, sid),
-    )
-    return {
-        'session_id': sid,
-        'access_token': access,
-        'refresh_token': new_refresh,
-        'access_expires_in': ACCESS_TTL_SEC,
-        'refresh_expires_in': REFRESH_TTL_SEC,
-        'token_type': 'Bearer',
-        'user_id': user_id,
-        'is_admin': bool(is_admin),
-    }
+    access, refresh = new_token(24), new_token(32)
+    if blob:
+        key = envelope(refresh_token, sid, blob=blob)
+        _store_wraps(conn, sid, access, refresh, key)
+    conn.execute('INSERT INTO spent_refresh VALUES(?,?,?)', (h, sid, exp))
+    lifetime = min(ACCESS_TTL_SEC, int(exp - now))
+    conn.execute("""UPDATE auth_sessions SET access_hash=?, refresh_hash=?, access_expires=?,
+                    last_seen=? WHERE id=?""", (_hash(access), _hash(refresh), now+lifetime, _now(), sid))
+    return dict(session_id=sid, user_id=uid, access_token=access, refresh_token=refresh,
+                access_expires_in=lifetime, refresh_expires_in=int(exp-now), token_type='Bearer', is_admin=bool(admin))
 
 
 def revoke_session(conn: sqlite3.Connection, session_id: str, user_id: str) -> bool:

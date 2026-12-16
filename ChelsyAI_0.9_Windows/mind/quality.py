@@ -25,7 +25,7 @@ def validate_text_answer(text: str, intent: Intent) -> QualityReport:
         issues.append('language_mismatch')
     if 'файл готов' in text.lower() and 'http' not in text.lower():
         # suspicious claim without link — engine should not claim readiness without artifact
-        pass
+        issues.append('unsupported_artifact_claim')
     score = 4.0 - len(issues)
     return QualityReport(ok=not issues, score=max(0.0, score), issues=issues)
 

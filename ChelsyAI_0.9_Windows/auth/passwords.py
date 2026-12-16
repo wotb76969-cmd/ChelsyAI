@@ -9,7 +9,7 @@ from pathlib import Path
 from argon2 import PasswordHasher, Type
 from argon2.exceptions import VerifyMismatchError, InvalidHashError
 
-# Measured defaults for a typical Host laptop; owner may tune via env later.
+# Initial defaults for a typical Host laptop; owner may tune via env later.
 _HASHER = PasswordHasher(
     time_cost=3,
     memory_cost=65536,  # 64 MiB
@@ -68,7 +68,8 @@ def validate_password_policy(password: str) -> None:
 
 def hash_password(password: str) -> str:
     validate_password_policy(password)
-    return _HASHER.hash(password)
+    with _VERIFY_SEM:
+        return _HASHER.hash(password)
 
 
 def verify_password(password_hash: str, password: str) -> bool:

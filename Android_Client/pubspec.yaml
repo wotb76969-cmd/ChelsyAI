@@ -1,13 +1,13 @@
 name: chelsy_ai_client
-description: Chelsy AI 0.9.3 - Android client for your private Chelsy Host
+description: Chelsy AI 0.9.4 - Android client for your private Chelsy Host
 publish_to: none
-version: 0.9.3+93
+version: 0.9.4+95
 environment:
   sdk: '>=3.9.0 <4.0.0'
 dependencies:
   flutter:
     sdk: flutter
-  supabase_flutter: ^2.18.3
+  pointycastle: ^4.0.0
   http: ^1.6.0
   shared_preferences: ^2.5.6
   material_ui: ^1.11.0

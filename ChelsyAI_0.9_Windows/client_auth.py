@@ -2,16 +2,21 @@
 from __future__ import annotations
 
 import json
+from transport import direct
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, build_opener, HTTPSHandler
 
 
 class AuthError(Exception):
-    pass
+    status = None
 
 
 def _call(host: str, path: str, body: dict | None = None, bearer: str | None = None, timeout: int = 20) -> dict:
-    host = host.rstrip('/')
+    from client_api import validate_host
+    try:
+        host = validate_host(host)
+    except ValueError as exc:
+        raise AuthError('Некорректный адрес Host') from exc
     data = None if body is None else json.dumps(body).encode('utf-8')
     headers = {'Accept': 'application/json'}
     if data is not None:
@@ -20,7 +25,7 @@ def _call(host: str, path: str, body: dict | None = None, bearer: str | None = N
         headers['Authorization'] = 'Bearer ' + bearer
     req = Request(host + path, data=data, headers=headers, method='POST' if data is not None else 'GET')
     try:
-        with build_opener(HTTPSHandler()).open(req, timeout=timeout) as resp:
+        with direct().open(req, timeout=timeout) as resp:
             return json.load(resp)
     except HTTPError as exc:
         try:
@@ -28,7 +33,9 @@ def _call(host: str, path: str, body: dict | None = None, bearer: str | None = N
             msg = payload.get('message') or payload.get('error') or f'HTTP {exc.code}'
         except Exception:
             msg = f'HTTP {exc.code}'
-        raise AuthError(str(msg)) from exc
+        error = AuthError(str(msg))
+        error.status = exc.code
+        raise error from exc
     except (URLError, TimeoutError, ValueError) as exc:
         raise AuthError('Host недоступен или неверный ответ Auth') from exc
 

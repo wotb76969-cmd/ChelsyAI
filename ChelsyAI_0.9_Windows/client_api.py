@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from transport import direct
 import uuid
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode, urlsplit
@@ -39,7 +40,7 @@ class HostClient:
         self.token_provider = token_provider        # callable(refresh=False) -> access token
         self.timeout = timeout
         # Never send private credentials through a system proxy.
-        self.opener = build_opener(ProxyHandler({}))
+        self.opener = direct()
 
     def _request(self, method, path, payload=None, refresh=False):
         token = self.token_provider(refresh)

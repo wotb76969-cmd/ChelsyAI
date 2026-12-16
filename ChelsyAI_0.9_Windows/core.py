@@ -261,6 +261,9 @@ def _now():
     return datetime.now(timezone.utc).isoformat()
 
 
+from auth import vault
+
+
 def _conversation_row(row):
     cid, title, created, updated, favorite = row
     return {'id': cid, 'title': title, 'created': created, 'updated': updated, 'favorite': bool(favorite)}
@@ -277,7 +280,7 @@ def create_conversation(username, title=DEFAULT_TITLE, conversation_id=None):
         if owner and owner[0] != username:
             raise PermissionError('Conversation belongs to another account')
         conn.execute('INSERT OR IGNORE INTO conversations(id,username,title,created,updated) VALUES(?,?,?,?,?)',
-                     (cid, username, title, stamp, stamp))
+                     (cid, username, vault.seal(username, 'title/'+cid, title), stamp, stamp))
     return cid
 
 
@@ -304,7 +307,7 @@ def list_conversations(username, query='', favorites_only=False, limit=60):
     if favorites_only:
         sql += ' AND favorite=1'
     query = (query or '').strip()[:100]
-    if query:
+    if query and not username.startswith('u:'):
         like = '%' + query.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_') + '%'
         sql += (" AND (title LIKE ? ESCAPE '\\' OR id IN (SELECT conversation_id FROM messages "
                 "WHERE username=? AND deleted=0 AND content LIKE ? ESCAPE '\\'))")
@@ -312,7 +315,13 @@ def list_conversations(username, query='', favorites_only=False, limit=60):
     sql += ' ORDER BY updated DESC LIMIT ?'
     args.append(max(1, min(int(limit), 500)))
     with DB_LOCK, db() as conn:
-        return [_conversation_row(r) for r in conn.execute(sql, args).fetchall()]
+        results = [_conversation_row(r) for r in conn.execute(sql, args).fetchall()]
+    for row in results:
+        row['title'] = vault.read(username, 'title/'+row['id'], row['title'])
+    if username.startswith('u:') and query:
+        results = [r for r in results if query.casefold() in r['title'].casefold() or
+                   any(query.casefold() in m['content'].casefold() for m in conversation_messages(username, r['id']))]
+    return results
 
 
 def rename_conversation(username, conversation_id, title):
@@ -321,7 +330,7 @@ def rename_conversation(username, conversation_id, title):
         raise ValueError('Название не может быть пустым')
     with DB_LOCK, db() as conn:
         conn.execute('UPDATE conversations SET title=?, cloud_synced=0 WHERE id=? AND username=?',
-                     (title, conversation_id, username))
+                     (vault.seal(username, 'title/'+conversation_id, title), conversation_id, username))
 
 
 def set_favorite(username, conversation_id, favorite=True):
@@ -340,10 +349,13 @@ def delete_conversation(username, conversation_id):
 def conversation_messages(username, conversation_id, limit=400):
     with DB_LOCK, db() as conn:
         rows = conn.execute(
-            'SELECT id,role,content,created,meta,rating FROM messages WHERE username=? AND conversation_id=? '
+            'SELECT id,role,content,created,meta,rating,client_id FROM messages WHERE username=? AND conversation_id=? '
             'AND deleted=0 ORDER BY id DESC LIMIT ?', (username, conversation_id, int(limit))).fetchall()
     result = []
-    for mid, role, content, created, meta, rating in reversed(rows):
+    for mid, role, content, created, meta, rating, client_id in reversed(rows):
+        scope = f'{conversation_id}/{client_id}/{role}'
+        content = vault.read(username, scope, content)
+        meta = vault.read(username, 'meta/'+scope, meta or '')
         try:
             parsed = json.loads(meta) if meta else {}
         except ValueError:
@@ -381,16 +393,17 @@ def save_message(username, role, content, conversation_id=None, meta=None, clien
         existing = conn.execute('SELECT id FROM messages WHERE client_id=?', (client_id,)).fetchone()
         if existing:
             return existing[0]  # idempotent retry from a client
+        scope = f'{conversation_id}/{client_id}/{role}'
         cur = conn.execute(
             'INSERT INTO messages(username,role,content,created,conversation_id,client_id,legacy_key,meta) '
             'VALUES (?,?,?,?,?,?,?,?)',
-            (username, role, content, stamp, conversation_id, client_id, 'msg:' + client_id,
-             json.dumps(meta, ensure_ascii=False) if meta else ''))
+            (username, role, vault.seal(username, scope, content), stamp, conversation_id, client_id, 'msg:' + client_id,
+             vault.seal(username, 'meta/'+scope, json.dumps(meta, ensure_ascii=False)) if meta else ''))
         title_update = ''
-        if role == 'user' and owner[1] == DEFAULT_TITLE:
+        if role == 'user' and vault.read(username, 'title/'+conversation_id, owner[1]) == DEFAULT_TITLE:
             title_update = re.sub(r'\s+', ' ', content).strip()[:60] or DEFAULT_TITLE
         conn.execute('UPDATE conversations SET updated=?, cloud_synced=0' + (', title=?' if title_update else '') +
-                     ' WHERE id=?', (stamp, title_update, conversation_id) if title_update else (stamp, conversation_id))
+                     ' WHERE id=?', (stamp, vault.seal(username, 'title/'+conversation_id, title_update), conversation_id) if title_update else (stamp, conversation_id))
         return cur.lastrowid
 
 
@@ -448,22 +461,38 @@ def store_personal_fact(username, memory_key, value):
         raise ValueError('Memory requires a user, key, and value')
     stamp = _now()
     with DB_LOCK, db() as conn:
+        value = value[:2000]
+        if username.startswith('u:'):
+            idx = vault.index(username, memory_key)
+            value = vault.seal(username, 'fact/'+idx, json.dumps([memory_key, value], ensure_ascii=False))
+            conn.execute('DELETE FROM personal_memory WHERE username=? AND memory_key=?', (username, memory_key))
+            memory_key = idx
         conn.execute('INSERT INTO personal_memory(username,memory_key,value,created,updated) VALUES (?,?,?,?,?) '
                      'ON CONFLICT(username,memory_key) DO UPDATE SET value=excluded.value, created=excluded.created, '
                      'updated=excluded.updated',
-                     (username, memory_key, value[:2000], stamp, stamp))
+                     (username, memory_key, value, stamp, stamp))
         conn.execute('INSERT OR IGNORE INTO pending_memory(username,memory_key) VALUES(?,?)', (username, memory_key))
 
 
 def personal_facts(username):
     with DB_LOCK, db() as conn:
-        return dict(conn.execute('SELECT memory_key,value FROM personal_memory WHERE username=? ORDER BY created DESC LIMIT 100', (username,)).fetchall())
+        rows = dict(conn.execute('SELECT memory_key,value FROM personal_memory WHERE username=? ORDER BY created DESC LIMIT 100', (username,)).fetchall())
+
+
+    if username.startswith('u:'):
+        return dict(json.loads(vault.read(username, 'fact/'+k, v)) if v.startswith(vault.PREFIX)
+                    else (k,v) for k,v in rows.items())
+    return rows
 
 
 def delete_personal_fact(username, memory_key):
     with DB_LOCK, db() as conn:
         conn.execute('DELETE FROM personal_memory WHERE username=? AND memory_key=?', (username, memory_key))
         conn.execute('DELETE FROM pending_memory WHERE username=? AND memory_key=?', (username, memory_key))
+        if username.startswith('u:'):
+            params = (username, vault.index(username, memory_key))
+            conn.execute('DELETE FROM personal_memory WHERE username=? AND memory_key=?', params)
+            conn.execute('DELETE FROM pending_memory WHERE username=? AND memory_key=?', params)
 
 
 def recent_personal_facts(username, max_items=15):

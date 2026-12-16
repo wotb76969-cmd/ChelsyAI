@@ -27,7 +27,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-SCHEMA_VERSION = 6
+SCHEMA_VERSION = 7
 MAX_BACKUPS = 30
 
 
@@ -436,7 +436,41 @@ def _m6_down(conn):
         conn.execute(f'DROP TABLE IF EXISTS {table}')
 
 
+def _m7_vault(conn):
+    _add_column(conn, 'auth_users', 'must_change', 'INTEGER NOT NULL DEFAULT 0')
+    _add_column(conn, 'auth_users', 'deletion_requested', 'TEXT')
+    _add_column(conn, 'auth_users', 'avatar', 'BLOB')
+    for column in ('access_wrap', 'refresh_wrap'):
+        _add_column(conn, 'auth_sessions', column, 'TEXT')
+    _add_column(conn, 'mind_artifacts', 'payload', 'BLOB')
+    _script(conn, """
+    CREATE TABLE IF NOT EXISTS spent_refresh (
+        hash TEXT PRIMARY KEY, session_id TEXT NOT NULL, expires REAL NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS admin_votes (
+        outgoing TEXT PRIMARY KEY, incoming TEXT UNIQUE NOT NULL, actor TEXT NOT NULL, expires REAL NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS email_challenges (
+        user_id TEXT PRIMARY KEY, address TEXT NOT NULL, digest TEXT NOT NULL, expires REAL NOT NULL
+    )
+    """)
+    # Old sessions have no key envelope. Reauthentication preserves user UUIDs.
+    conn.execute("UPDATE auth_sessions SET revoked=1 WHERE access_wrap IS NULL")
+
+
+def _m7_down(conn):
+    if conn.execute("SELECT 1 FROM auth_users LIMIT 1").fetchone():
+        raise RuntimeError("Encrypted accounts present. Use a verified snapshot for rollback.")
+    for name in ('spent_refresh','admin_votes','email_challenges'):
+        conn.execute(f'DROP TABLE {name}')
+    for table, names in [('auth_users',['must_change','deletion_requested','avatar']),
+                         ('auth_sessions',['access_wrap','refresh_wrap']),('mind_artifacts',['payload'])]:
+        for name in names:
+            conn.execute(f'ALTER TABLE {table} DROP COLUMN {name}')
+
+
 MIGRATIONS = {
+    7: ('Session envelopes and encrypted artifacts', _m7_vault, _m7_down),
     1: ('Baseline schema of Chelsy 0.9.2', _m1_baseline, None),
     2: ('Conversations, stable message ids, feedback, user settings', _m2_conversations, _m2_down),
     3: ('Knowledge Engine and research storage', _m3_knowledge, _m3_down),
@@ -470,7 +504,7 @@ def backup(path, label='manual'):
 
 
 def _has_user_data(conn):
-    for table in ('messages', 'personal_memory', 'pages'):
+    for table in ('messages', 'personal_memory', 'pages', 'auth_users', 'mind_artifacts', 'conversations', 'kb_documents'):
         if table in tables(conn) and conn.execute(f'SELECT 1 FROM {table} LIMIT 1').fetchone():
             return True
     return False

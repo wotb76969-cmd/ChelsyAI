@@ -25,11 +25,9 @@ class TestPrivateNetwork(unittest.TestCase):
         self.assertFalse(host_server.permit('test',now=12))
         self.assertTrue(host_server.permit('test',now=62))
     def test_loopback_only_source(self):
-        import inspect
-        src = inspect.getsource(host_server.serve)
-        # 0.9.4: default BIND is 127.0.0.1; public bind requires CHELSY_ALLOW_PUBLIC_BIND
-        self.assertIn('CHELSY_ALLOW_PUBLIC_BIND', src)
-        self.assertIn('BIND', src)
+        with patch.object(host_server, 'BIND', '0.0.0.0'), patch.dict('os.environ', CHELSY_ALLOW_PUBLIC_BIND='1'):
+            with self.assertRaises(RuntimeError):
+                host_server.serve()
         self.assertEqual(host_server.BIND, '127.0.0.1')
 
 if __name__=='__main__':unittest.main()

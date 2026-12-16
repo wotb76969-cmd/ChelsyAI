@@ -71,7 +71,8 @@ class Session:
         self.refresh_token = None
         self.email = ''
         self.host = ''
-        self.lock = threading.Lock()
+        self.lock = threading.RLock()
+        self.uid = ''
         self._access_expires = 0
 
     def login(self, email, password, remember, host=''):
@@ -81,10 +82,12 @@ class Session:
         result = host_login(host, email, password)
         with self.lock:
             self.host = host
+            self.uid = result['user']['id']
             self.access = result['access_token']
             self.refresh_token = result.get('refresh_token')
             self.email = (result.get('user') or {}).get('email') or email
             self._access_expires = time.time() + int(result.get('access_expires_in') or 600) - 30
+        secure_store.clear()
         if remember and self.refresh_token:
             secure_store.save(json.dumps({'refresh': self.refresh_token, 'host': host}))
         return result
@@ -99,11 +102,16 @@ class Session:
             if not token or not host:
                 return False
             result = host_refresh(host, token)
-        except (AuthError, ValueError, TypeError):
+        except AuthError as exc:
+            if exc.status == 401:
+                secure_store.clear()
+            return False
+        except (ValueError, TypeError):
             secure_store.clear()
             return False
         with self.lock:
             self.host = host
+            self.uid = result['user']['id']
             self.access = result['access_token']
             self.refresh_token = result.get('refresh_token', token)
             self.email = ((result.get('user') or {}).get('email') or self.email)
@@ -114,24 +122,28 @@ class Session:
     def token(self, force_refresh=False):
         with self.lock:
             access, refresh, host, exp = self.access, self.refresh_token, self.host, self._access_expires
-        if not access:
-            raise Unauthorized('Нужно войти')
-        if force_refresh or time.time() >= exp:
-            if not refresh or not host:
-                raise Unauthorized('Сессия истекла')
-            result = host_refresh(host, refresh)
-            with self.lock:
-                self.access = result['access_token']
-                self.refresh_token = result.get('refresh_token', refresh)
-                self._access_expires = time.time() + int(result.get('access_expires_in') or 600) - 30
-            if secure_store.load():
-                secure_store.save(json.dumps({'refresh': self.refresh_token, 'host': host}))
-            return self.access
-        return access
+            if not access:
+                raise Unauthorized('Нужно войти')
+            if force_refresh or time.time() >= exp:
+                if not refresh or not host:
+                    raise Unauthorized('Сессия истекла')
+                result = host_refresh(host, refresh)
+                with self.lock:
+                    self.access = result['access_token']
+                    self.refresh_token = result.get('refresh_token', refresh)
+                    self._access_expires = time.time() + int(result.get('access_expires_in') or 600) - 30
+                if secure_store.load():
+                    secure_store.save(json.dumps({'refresh': self.refresh_token, 'host': host}))
+                return self.access
+            return access
 
     def logout(self):
         with self.lock:
+            access,host = self.access,self.host
             self.access = self.refresh_token = None
+            self.uid = ''
+        if access:
+            threading.Thread(target=host_logout,args=(host,access),daemon=True).start()
         secure_store.clear()
 
 
@@ -415,7 +427,10 @@ class ChelsyClientApp:
 
         def job():
             try:
-                self.session.login(email, password, remember, host=host)
+                result = self.session.login(email, password, remember, host=host)
+                if result['user'].get('must_change'):
+                    self.session.logout()
+                    raise AuthError('Сначала смените временный пароль в кабинете Host.')
                 self.events.put(('logged-in', host))
             except AuthError as exc:
                 self.events.put(('login-error', 'Не удалось войти: проверь Host, email и пароль. (' + str(exc) + ')'))
@@ -427,7 +442,7 @@ class ChelsyClientApp:
         except ValueError:
             return
         if self.session.resume():
-            self.events.put(('logged-in', host))
+            self.events.put(('logged-in', self.session.host))
 
     # ------------------------------------------------------------------ main
     def _main_view(self):
@@ -707,7 +722,7 @@ class ChelsyClientApp:
 
     # ------------------------------------------------------------------ data
     def _account(self):
-        return self.session.email or self.saved.get('email', '')
+        return self.session.host + '/' + self.session.uid if self.session.uid else ''
 
     def _cached_conversations(self, query):
         """Host first; on network failure fall back to the local offline copy."""
