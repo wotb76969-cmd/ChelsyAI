@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 : "${CHELSY_IOS_ORG:?Provide reverse-DNS organisation registered with Apple}"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-flutter create --platforms ios --org "$CHELSY_IOS_ORG" --project-name chelsy_ai_client "$work/mobile"
+flutter create --platforms ios --no-pub --org "$CHELSY_IOS_ORG" --project-name chelsy_ai_client "$work/mobile"
 rm -f "$work/mobile/test/widget_test.dart"
 cp -R Android_Client/{lib,fonts,test,pubspec.yaml,chelsy_logo.png} "$work/mobile/"
 out="$PWD/iOS_Client/dist"
@@ -17,6 +17,7 @@ if [ -f ios/Podfile ]; then
 fi
 /usr/libexec/PlistBuddy -c 'Set :CFBundleDisplayName Chelsy AI' ios/Runner/Info.plist
 flutter pub get
+flutter precache --ios
 flutter analyze
 flutter test
 if [ "${1:-}" = "--archive" ]; then

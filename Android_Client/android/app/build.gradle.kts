@@ -53,14 +53,6 @@ android {
         release {
             if (hasReleaseSigning) {
                 signingConfig = signingConfigs.getByName("release")
-            } else if (project.findProperty("chelsy.allowDebugSigning") == "true") {
-                // Local smoke tests only. Never distribute debug-signed builds.
-                signingConfig = signingConfigs.getByName("debug")
-            } else {
-                throw GradleException(
-                    "Release signing is not configured. Create android/key.properties or set " +
-                    "CHELSY_KEYSTORE_PATH / CHELSY_KEYSTORE_PASSWORD / CHELSY_KEY_ALIAS / CHELSY_KEY_PASSWORD."
-                )
             }
             isMinifyEnabled = true
             isShrinkResources = true
@@ -78,4 +70,10 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+tasks.configureEach {
+    if (!hasReleaseSigning && name == "preReleaseBuild") {
+        doFirst { throw GradleException("Release requires the established Chelsy signing key.") }
+    }
 }

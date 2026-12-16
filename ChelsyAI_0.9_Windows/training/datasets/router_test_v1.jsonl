@@ -1,17 +1,14 @@
-{"text": "Что такое API", "route": "chat", "lang": "ru"}
-{"text": "Describe REST пожалуйста", "route": "chat", "lang": "en"}
-{"text": "Нужно: Make a Word document outline", "route": "docx", "lang": "en"}
-{"text": "Изучи открытые источники по Kubernetes", "route": "research", "lang": "ru"}
-{"text": "Нужно: Подготовь документ Word с отчётом", "route": "docx", "lang": "ru"}
-{"text": "Нужно: Make pdf summary", "route": "pdf", "lang": "en"}
-{"text": "Сделай таблицу excel расходов пожалуйста", "route": "xlsx", "lang": "ru"}
-{"text": "Research public docs on OAuth2", "route": "research", "lang": "en"}
-{"text": "Create a plain text file пожалуйста", "route": "txt", "lang": "en"}
-{"text": "Сделай реферат в docx", "route": "docx", "lang": "ru"}
-{"text": "Сделай PDF инструкцию", "route": "pdf", "lang": "ru"}
-{"text": "Make pdf summary", "route": "pdf", "lang": "en"}
-{"text": "Make txt notes", "route": "txt", "lang": "en"}
-{"text": "Создай pdf на две страницы пожалуйста", "route": "pdf", "lang": "ru"}
-{"text": "Как работает JSON", "route": "chat", "lang": "ru"}
-{"text": "Find sources about SQLite WAL", "route": "research", "lang": "en"}
-{"text": "Нужно: Make a PowerPoint with 6 slides", "route": "pptx", "lang": "en"}
+{"text": "Что такое энтропия", "route": "chat", "lang": "ru"}
+{"text": "Describe photosynthesis", "route": "chat", "lang": "en"}
+{"text": "Изучи источники про карст", "route": "research", "lang": "ru"}
+{"text": "Research education in Canada", "route": "research", "lang": "en"}
+{"text": "Подготовь документ про колесо", "route": "docx", "lang": "ru"}
+{"text": "Make a Word handout for parents", "route": "docx", "lang": "en"}
+{"text": "Подготовь презентацию про Луну", "route": "pptx", "lang": "ru"}
+{"text": "Prepare PowerPoint on birds", "route": "pptx", "lang": "en"}
+{"text": "Составь смету ремонта", "route": "xlsx", "lang": "ru"}
+{"text": "Prepare Excel attendance tracker", "route": "xlsx", "lang": "en"}
+{"text": "Сохрани PDF по итогам года", "route": "pdf", "lang": "ru"}
+{"text": "Write a PDF with cycling rules", "route": "pdf", "lang": "en"}
+{"text": "Сделай TXT объявление", "route": "txt", "lang": "ru"}
+{"text": "Save plain text shopping list", "route": "txt", "lang": "en"}

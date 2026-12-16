@@ -1,12 +1,15 @@
 {
   "name": "router_tasks_v1",
   "seed": 42,
-  "sha256": "057caad55bbe97e88109e7c17dc385de594c359ec1df55a01b8ab21a3c6efa30",
+  "sha256": {
+    "train": "3b6e63069a763bf58767ce854b992776b439254f6981bc9d41edb1c6cb37f969",
+    "val": "5d137c83d895b701e384c3f95dede8292c07390bbb89e08c15b85eace533753a",
+    "test": "2b49a754a6ce30e26f641d0152d3215376055943c7831c48de5a927be0d09ea0"
+  },
   "counts": {
-    "all": 108,
     "train": 75,
-    "val": 16,
-    "test": 17
+    "val": 14,
+    "test": 14
   },
   "license": "synthetic-internal",
   "personal_data": false

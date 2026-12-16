@@ -12,6 +12,9 @@ on:
     branches: ['main', 'claude/**']
     tags: ['v*']
   pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - '*.md'
 permissions:
   contents: read
 concurrency:
@@ -124,6 +127,9 @@ jobs:
           flutter pub get
           flutter analyze
           flutter test
+      - name: Compile Android debug variant for CI only
+        working-directory: Android_Client
+        run: flutter build apk --debug
       - name: Check release signing
         id: signing
         env:
@@ -179,3 +185,19 @@ jobs:
           name: ChelsyAI-0.9.4-Android-symbols
           path: Android_Client/build/symbols/
           retention-days: 30
+
+  ios:
+    name: iOS 17 simulator (unsigned)
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.0'
+          cache: true
+      - name: Compile Flutter Runner for simulator
+        env:
+          CHELSY_IOS_ORG: ai.chelsy
+        run: bash iOS_Client/build.sh

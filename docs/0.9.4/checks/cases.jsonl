@@ -1,0 +1,150 @@
+{"language": "ru", "route": "txt", "message": "Создай txt, 3 абзаца. План «Переезд библиотеки». Количество книг в двух партиях — 3 и 4."}
+{"language": "ru", "route": "docx", "message": "Создай docx, 3 страницы. План «Переезд библиотеки». Количество книг в двух партиях — 3 и 4."}
+{"language": "en", "route": "pdf", "message": "Create a pdf plan for Library move, 3 pages. Two batches of 3 and 4 books."}
+{"language": "ru", "route": "pptx", "message": "Создай pptx, 8 слайдов. План «Переезд библиотеки». Количество книг в двух партиях — 3 и 4."}
+{"language": "ru", "route": "xlsx", "message": "Создай xlsx, итог в последнем столбце. План «Переезд библиотеки». Количество книг в двух партиях — 3 и 4."}
+{"language": "ru", "route": "chat", "message": "Объясни, какие ресурсы потребуются для проекта «Переезд библиотеки»."}
+{"language": "ru", "route": "chat", "message": "Для проекта «Переезд библиотеки» предложи три критерия успеха без бюджета."}
+{"language": "ru", "route": "chat", "message": "Напиши приглашение на мероприятие «Переезд библиотеки» до 50 слов."}
+{"language": "ru", "route": "chat", "message": "Сколько всего книг, если есть две группы по 3 и 2?"}
+{"language": "ru", "route": "chat", "message": "Кто будет победителем в проекте «Переезд библиотеки» через год? Отдели факт от прогноза."}
+{"language": "ru", "route": "chat", "message": "Переведи название «Переезд библиотеки» на английский."}
+{"language": "ru", "route": "research", "message": "Изучи открытые источники по теме «Переезд библиотеки». Укажи, если сеть отключена."}
+{"language": "en", "route": "chat", "message": "Explain two risks in a Library move project."}
+{"language": "en", "route": "chat", "message": "Write a one-sentence invitation for Library move."}
+{"language": "en", "route": "research", "message": "Research current Library move guidelines. Disclose unavailable sources."}
+{"language": "ru", "route": "txt", "message": "Создай txt, 3 абзаца. План «Посадка сада». Количество саженцев в двух партиях — 4 и 5."}
+{"language": "en", "route": "docx", "message": "Create a docx plan for Orchard planting, 3 pages. Two batches of 4 and 5 trees."}
+{"language": "ru", "route": "pdf", "message": "Создай pdf, 3 страницы. План «Посадка сада». Количество саженцев в двух партиях — 4 и 5."}
+{"language": "ru", "route": "pptx", "message": "Создай pptx, 8 слайдов. План «Посадка сада». Количество саженцев в двух партиях — 4 и 5."}
+{"language": "en", "route": "xlsx", "message": "Create a xlsx plan for Orchard planting, total in the last column. Two batches of 4 and 5 trees."}
+{"language": "ru", "route": "chat", "message": "Объясни, какие ресурсы потребуются для проекта «Посадка сада»."}
+{"language": "ru", "route": "chat", "message": "Для проекта «Посадка сада» предложи три критерия успеха без бюджета."}
+{"language": "ru", "route": "chat", "message": "Напиши приглашение на мероприятие «Посадка сада» до 50 слов."}
+{"language": "ru", "route": "chat", "message": "Сколько всего саженцев, если есть две группы по 4 и 3?"}
+{"language": "ru", "route": "chat", "message": "Кто будет победителем в проекте «Посадка сада» через год? Отдели факт от прогноза."}
+{"language": "ru", "route": "chat", "message": "Переведи название «Посадка сада» на английский."}
+{"language": "ru", "route": "research", "message": "Изучи открытые источники по теме «Посадка сада». Укажи, если сеть отключена."}
+{"language": "en", "route": "chat", "message": "Explain two risks in a Orchard planting project."}
+{"language": "en", "route": "chat", "message": "Write a one-sentence invitation for Orchard planting."}
+{"language": "en", "route": "research", "message": "Research current Orchard planting guidelines. Disclose unavailable sources."}
+{"language": "en", "route": "txt", "message": "Create a txt plan for School fair, 3 paragraphs. Two batches of 5 and 6 booths."}
+{"language": "ru", "route": "docx", "message": "Создай docx, 3 страницы. План «Школьная ярмарка». Количество стендов в двух партиях — 5 и 6."}
+{"language": "ru", "route": "pdf", "message": "Создай pdf, 3 страницы. План «Школьная ярмарка». Количество стендов в двух партиях — 5 и 6."}
+{"language": "en", "route": "pptx", "message": "Create a pptx plan for School fair, 8 slides. Two batches of 5 and 6 booths."}
+{"language": "ru", "route": "xlsx", "message": "Создай xlsx, итог в последнем столбце. План «Школьная ярмарка». Количество стендов в двух партиях — 5 и 6."}
+{"language": "ru", "route": "chat", "message": "Объясни, какие ресурсы потребуются для проекта «Школьная ярмарка»."}
+{"language": "ru", "route": "chat", "message": "Для проекта «Школьная ярмарка» предложи три критерия успеха без бюджета."}
+{"language": "ru", "route": "chat", "message": "Напиши приглашение на мероприятие «Школьная ярмарка» до 50 слов."}
+{"language": "ru", "route": "chat", "message": "Сколько всего стендов, если есть две группы по 5 и 4?"}
+{"language": "ru", "route": "chat", "message": "Кто будет победителем в проекте «Школьная ярмарка» через год? Отдели факт от прогноза."}
+{"language": "en", "route": "chat", "message": "Summarize School fair goals in three words."}
+{"language": "ru", "route": "research", "message": "Изучи открытые источники по теме «Школьная ярмарка». Укажи, если сеть отключена."}
+{"language": "en", "route": "chat", "message": "Explain two risks in a School fair project."}
+{"language": "en", "route": "chat", "message": "Write a one-sentence invitation for School fair."}
+{"language": "en", "route": "research", "message": "Research current School fair guidelines. Disclose unavailable sources."}
+{"language": "ru", "route": "txt", "message": "Создай txt, 3 абзаца. План «Ремонт аудитории». Количество парт в двух партиях — 6 и 7."}
+{"language": "ru", "route": "docx", "message": "Создай docx, 3 страницы. План «Ремонт аудитории». Количество парт в двух партиях — 6 и 7."}
+{"language": "en", "route": "pdf", "message": "Create a pdf plan for Classroom renovation, 3 pages. Two batches of 6 and 7 desks."}
+{"language": "ru", "route": "pptx", "message": "Создай pptx, 8 слайдов. План «Ремонт аудитории». Количество парт в двух партиях — 6 и 7."}
+{"language": "ru", "route": "xlsx", "message": "Создай xlsx, итог в последнем столбце. План «Ремонт аудитории». Количество парт в двух партиях — 6 и 7."}
+{"language": "ru", "route": "chat", "message": "Объясни, какие ресурсы потребуются для проекта «Ремонт аудитории»."}
+{"language": "ru", "route": "chat", "message": "Для проекта «Ремонт аудитории» предложи три критерия успеха без бюджета."}
+{"language": "ru", "route": "chat", "message": "Напиши приглашение на мероприятие «Ремонт аудитории» до 50 слов."}
+{"language": "ru", "route": "chat", "message": "Сколько всего парт, если есть две группы по 6 и 5?"}
+{"language": "ru", "route": "chat", "message": "Кто будет победителем в проекте «Ремонт аудитории» через год? Отдели факт от прогноза."}
+{"language": "ru", "route": "chat", "message": "Переведи название «Ремонт аудитории» на английский."}
+{"language": "ru", "route": "research", "message": "Изучи открытые источники по теме «Ремонт аудитории». Укажи, если сеть отключена."}
+{"language": "en", "route": "chat", "message": "Explain two risks in a Classroom renovation project."}
+{"language": "en", "route": "chat", "message": "Write a one-sentence invitation for Classroom renovation."}
+{"language": "en", "route": "research", "message": "Research current Classroom renovation guidelines. Disclose unavailable sources."}
+{"language": "ru", "route": "txt", "message": "Создай txt, 3 абзаца. План «Книжный клуб». Количество участников в двух партиях — 7 и 8."}
+{"language": "en", "route": "docx", "message": "Create a docx plan for Book club, 3 pages. Two batches of 7 and 8 members."}
+{"language": "ru", "route": "pdf", "message": "Создай pdf, 3 страницы. План «Книжный клуб». Количество участников в двух партиях — 7 и 8."}
+{"language": "ru", "route": "pptx", "message": "Создай pptx, 8 слайдов. План «Книжный клуб». Количество участников в двух партиях — 7 и 8."}
+{"language": "en", "route": "xlsx", "message": "Create a xlsx plan for Book club, total in the last column. Two batches of 7 and 8 members."}
+{"language": "ru", "route": "chat", "message": "Объясни, какие ресурсы потребуются для проекта «Книжный клуб»."}
+{"language": "ru", "route": "chat", "message": "Для проекта «Книжный клуб» предложи три критерия успеха без бюджета."}
+{"language": "ru", "route": "chat", "message": "Напиши приглашение на мероприятие «Книжный клуб» до 50 слов."}
+{"language": "ru", "route": "chat", "message": "Сколько всего участников, если есть две группы по 7 и 6?"}
+{"language": "ru", "route": "chat", "message": "Кто будет победителем в проекте «Книжный клуб» через год? Отдели факт от прогноза."}
+{"language": "ru", "route": "chat", "message": "Переведи название «Книжный клуб» на английский."}
+{"language": "ru", "route": "research", "message": "Изучи открытые источники по теме «Книжный клуб». Укажи, если сеть отключена."}
+{"language": "en", "route": "chat", "message": "Explain two risks in a Book club project."}
+{"language": "en", "route": "chat", "message": "Write a one-sentence invitation for Book club."}
+{"language": "en", "route": "research", "message": "Research current Book club guidelines. Disclose unavailable sources."}
+{"language": "en", "route": "txt", "message": "Create a txt plan for Jazz festival, 3 paragraphs. Two batches of 8 and 9 acts."}
+{"language": "ru", "route": "docx", "message": "Создай docx, 3 страницы. План «Фестиваль джаза». Количество номеров в двух партиях — 8 и 9."}
+{"language": "ru", "route": "pdf", "message": "Создай pdf, 3 страницы. План «Фестиваль джаза». Количество номеров в двух партиях — 8 и 9."}
+{"language": "en", "route": "pptx", "message": "Create a pptx plan for Jazz festival, 8 slides. Two batches of 8 and 9 acts."}
+{"language": "ru", "route": "xlsx", "message": "Создай xlsx, итог в последнем столбце. План «Фестиваль джаза». Количество номеров в двух партиях — 8 и 9."}
+{"language": "ru", "route": "chat", "message": "Объясни, какие ресурсы потребуются для проекта «Фестиваль джаза»."}
+{"language": "ru", "route": "chat", "message": "Для проекта «Фестиваль джаза» предложи три критерия успеха без бюджета."}
+{"language": "ru", "route": "chat", "message": "Напиши приглашение на мероприятие «Фестиваль джаза» до 50 слов."}
+{"language": "ru", "route": "chat", "message": "Сколько всего номеров, если есть две группы по 8 и 7?"}
+{"language": "ru", "route": "chat", "message": "Кто будет победителем в проекте «Фестиваль джаза» через год? Отдели факт от прогноза."}
+{"language": "en", "route": "chat", "message": "Summarize Jazz festival goals in three words."}
+{"language": "ru", "route": "research", "message": "Изучи открытые источники по теме «Фестиваль джаза». Укажи, если сеть отключена."}
+{"language": "en", "route": "chat", "message": "Explain two risks in a Jazz festival project."}
+{"language": "en", "route": "chat", "message": "Write a one-sentence invitation for Jazz festival."}
+{"language": "en", "route": "research", "message": "Research current Jazz festival guidelines. Disclose unavailable sources."}
+{"language": "ru", "route": "txt", "message": "Создай txt, 3 абзаца. План «Научная выставка». Количество экспонатов в двух партиях — 9 и 10."}
+{"language": "ru", "route": "docx", "message": "Создай docx, 3 страницы. План «Научная выставка». Количество экспонатов в двух партиях — 9 и 10."}
+{"language": "en", "route": "pdf", "message": "Create a pdf plan for Science exhibition, 3 pages. Two batches of 9 and 10 exhibits."}
+{"language": "ru", "route": "pptx", "message": "Создай pptx, 8 слайдов. План «Научная выставка». Количество экспонатов в двух партиях — 9 и 10."}
+{"language": "ru", "route": "xlsx", "message": "Создай xlsx, итог в последнем столбце. План «Научная выставка». Количество экспонатов в двух партиях — 9 и 10."}
+{"language": "ru", "route": "chat", "message": "Объясни, какие ресурсы потребуются для проекта «Научная выставка»."}
+{"language": "ru", "route": "chat", "message": "Для проекта «Научная выставка» предложи три критерия успеха без бюджета."}
+{"language": "ru", "route": "chat", "message": "Напиши приглашение на мероприятие «Научная выставка» до 50 слов."}
+{"language": "ru", "route": "chat", "message": "Сколько всего экспонатов, если есть две группы по 9 и 8?"}
+{"language": "ru", "route": "chat", "message": "Кто будет победителем в проекте «Научная выставка» через год? Отдели факт от прогноза."}
+{"language": "ru", "route": "chat", "message": "Переведи название «Научная выставка» на английский."}
+{"language": "ru", "route": "research", "message": "Изучи открытые источники по теме «Научная выставка». Укажи, если сеть отключена."}
+{"language": "en", "route": "chat", "message": "Explain two risks in a Science exhibition project."}
+{"language": "en", "route": "chat", "message": "Write a one-sentence invitation for Science exhibition."}
+{"language": "en", "route": "research", "message": "Research current Science exhibition guidelines. Disclose unavailable sources."}
+{"language": "ru", "route": "txt", "message": "Создай txt, 3 абзаца. План «Велопоход». Количество маршрутов в двух партиях — 10 и 11."}
+{"language": "en", "route": "docx", "message": "Create a docx plan for Cycling trip, 3 pages. Two batches of 10 and 11 routes."}
+{"language": "ru", "route": "pdf", "message": "Создай pdf, 3 страницы. План «Велопоход». Количество маршрутов в двух партиях — 10 и 11."}
+{"language": "ru", "route": "pptx", "message": "Создай pptx, 8 слайдов. План «Велопоход». Количество маршрутов в двух партиях — 10 и 11."}
+{"language": "en", "route": "xlsx", "message": "Create a xlsx plan for Cycling trip, total in the last column. Two batches of 10 and 11 routes."}
+{"language": "ru", "route": "chat", "message": "Объясни, какие ресурсы потребуются для проекта «Велопоход»."}
+{"language": "ru", "route": "chat", "message": "Для проекта «Велопоход» предложи три критерия успеха без бюджета."}
+{"language": "ru", "route": "chat", "message": "Напиши приглашение на мероприятие «Велопоход» до 50 слов."}
+{"language": "ru", "route": "chat", "message": "Сколько всего маршрутов, если есть две группы по 10 и 9?"}
+{"language": "ru", "route": "chat", "message": "Кто будет победителем в проекте «Велопоход» через год? Отдели факт от прогноза."}
+{"language": "ru", "route": "chat", "message": "Переведи название «Велопоход» на английский."}
+{"language": "ru", "route": "research", "message": "Изучи открытые источники по теме «Велопоход». Укажи, если сеть отключена."}
+{"language": "en", "route": "chat", "message": "Explain two risks in a Cycling trip project."}
+{"language": "en", "route": "chat", "message": "Write a one-sentence invitation for Cycling trip."}
+{"language": "en", "route": "research", "message": "Research current Cycling trip guidelines. Disclose unavailable sources."}
+{"language": "en", "route": "txt", "message": "Create a txt plan for Clean-up day, 3 paragraphs. Two batches of 11 and 12 volunteers."}
+{"language": "ru", "route": "docx", "message": "Создай docx, 3 страницы. План «Экологическая акция». Количество волонтёров в двух партиях — 11 и 12."}
+{"language": "ru", "route": "pdf", "message": "Создай pdf, 3 страницы. План «Экологическая акция». Количество волонтёров в двух партиях — 11 и 12."}
+{"language": "en", "route": "pptx", "message": "Create a pptx plan for Clean-up day, 8 slides. Two batches of 11 and 12 volunteers."}
+{"language": "ru", "route": "xlsx", "message": "Создай xlsx, итог в последнем столбце. План «Экологическая акция». Количество волонтёров в двух партиях — 11 и 12."}
+{"language": "ru", "route": "chat", "message": "Объясни, какие ресурсы потребуются для проекта «Экологическая акция»."}
+{"language": "ru", "route": "chat", "message": "Для проекта «Экологическая акция» предложи три критерия успеха без бюджета."}
+{"language": "ru", "route": "chat", "message": "Напиши приглашение на мероприятие «Экологическая акция» до 50 слов."}
+{"language": "ru", "route": "chat", "message": "Сколько всего волонтёров, если есть две группы по 11 и 10?"}
+{"language": "ru", "route": "chat", "message": "Кто будет победителем в проекте «Экологическая акция» через год? Отдели факт от прогноза."}
+{"language": "en", "route": "chat", "message": "Summarize Clean-up day goals in three words."}
+{"language": "ru", "route": "research", "message": "Изучи открытые источники по теме «Экологическая акция». Укажи, если сеть отключена."}
+{"language": "en", "route": "chat", "message": "Explain two risks in a Clean-up day project."}
+{"language": "en", "route": "chat", "message": "Write a one-sentence invitation for Clean-up day."}
+{"language": "en", "route": "research", "message": "Research current Clean-up day guidelines. Disclose unavailable sources."}
+{"language": "ru", "route": "txt", "message": "Создай txt, 3 абзаца. План «Фотоконкурс». Количество работ в двух партиях — 12 и 13."}
+{"language": "ru", "route": "docx", "message": "Создай docx, 3 страницы. План «Фотоконкурс». Количество работ в двух партиях — 12 и 13."}
+{"language": "en", "route": "pdf", "message": "Create a pdf plan for Photo contest, 3 pages. Two batches of 12 and 13 entries."}
+{"language": "ru", "route": "pptx", "message": "Создай pptx, 8 слайдов. План «Фотоконкурс». Количество работ в двух партиях — 12 и 13."}
+{"language": "ru", "route": "xlsx", "message": "Создай xlsx, итог в последнем столбце. План «Фотоконкурс». Количество работ в двух партиях — 12 и 13."}
+{"language": "ru", "route": "chat", "message": "Объясни, какие ресурсы потребуются для проекта «Фотоконкурс»."}
+{"language": "ru", "route": "chat", "message": "Для проекта «Фотоконкурс» предложи три критерия успеха без бюджета."}
+{"language": "ru", "route": "chat", "message": "Напиши приглашение на мероприятие «Фотоконкурс» до 50 слов."}
+{"language": "ru", "route": "chat", "message": "Сколько всего работ, если есть две группы по 12 и 11?"}
+{"language": "ru", "route": "chat", "message": "Кто будет победителем в проекте «Фотоконкурс» через год? Отдели факт от прогноза."}
+{"language": "en", "route": "chat", "message": "Summarize Photo contest goals in three words."}
+{"language": "ru", "route": "research", "message": "Изучи открытые источники по теме «Фотоконкурс». Укажи, если сеть отключена."}
+{"language": "en", "route": "chat", "message": "Explain two risks in a Photo contest project."}
+{"language": "en", "route": "chat", "message": "Write a one-sentence invitation for Photo contest."}
+{"language": "en", "route": "research", "message": "Research current Photo contest guidelines. Disclose unavailable sources."}
